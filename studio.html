@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>기린의돈길 | 검색량·조회수 우선 에디토리얼 스튜디오 PRO</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303c75a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E🦒%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="기린의돈길(giraffemoneyroad) 검색량·조회수 우선 네이버 블로그 에디토리얼 스튜디오! 기발행 112편 실시간 동기화 중복 차단, 월간 검색량 최우선 정렬, 고체류 정보성 본문, 무텍스트 고화질 실사 4장, AI 리라이팅 프롬프트를 한 번에 제공합니다." />
+  <meta name="description" content="기린의돈길(giraffemoneyroad) 검색량·조회수 우선 네이버 블로그 에디토리얼 스튜디오! 기발행 112편 실시간 동기화 중복 차단, 월간 검색량 최우선 정렬, 고체류 정보성 본문, 무텍스트 1280~1600px 고화질 실사 4장(완전 비중복), AI 리라이팅 프롬프트를 한 번에 제공합니다." />
   <style>
 :root {
   --bg-app: #eef2f6;
@@ -2258,81 +2258,14 @@ button {
   border-color: #fb923c;
 }
 
-.sidebar-sort-bar {
-  display: flex;
-  gap: 4px;
-  margin-top: 6px;
-}
-.sb-sort-chip {
-  flex: 1;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #475569;
-  border-radius: 6px;
-  padding: 4px 4px;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.14s ease;
-  text-align: center;
-}
-.sb-sort-chip:hover {
-  border-color: var(--naver-green);
-  color: var(--naver-green-dark);
-}
-.sb-sort-chip.active {
-  background: #0f172a;
-  color: #ffffff;
-  border-color: #0f172a;
-}
-.sb-vol-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: #fff1f2;
-  color: #be123c;
-  font-size: 10.5px;
-  font-weight: 800;
-  border: 1px solid #fecdd3;
-}
-.vol-highlight-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #fff1f2;
-  color: #be123c;
-  border: 1px solid #fecdd3;
-  font-size: 11.5px;
-  font-weight: 800;
-}
-.ai-prompt-box {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.ai-prompt-pre {
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-family: 'Pretendard', 'Noto Sans KR', monospace;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: #1e293b;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 12px;
-  max-height: 520px;
-  overflow-y: auto;
-  user-select: text;
-}
+.sidebar-sort-bar { display: flex; gap: 4px; margin-top: 6px; }
+.sb-sort-chip { flex: 1; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; border-radius: 6px; padding: 4px 4px; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; text-align: center; }
+.sb-sort-chip:hover { border-color: var(--naver-green); color: var(--naver-green-dark); }
+.sb-sort-chip.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+.sb-vol-pill { display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px; border-radius: 5px; background: #fff1f2; color: #be123c; font-size: 10.5px; font-weight: 800; border: 1px solid #fecdd3; }
+.vol-highlight-pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; font-size: 11.5px; font-weight: 800; }
+.ai-prompt-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ai-prompt-pre { white-space: pre-wrap; word-break: break-word; font-family: 'Pretendard', 'Noto Sans KR', monospace; font-size: 12.5px; line-height: 1.65; color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; max-height: 520px; overflow-y: auto; user-select: text; }
 
 </style>
 </head>
@@ -2355,7 +2288,7 @@ button {
       <nav class="main-nav" aria-label="앱 메인 탭">
         <button type="button" id="nav-tab-writer" class="nav-tab" onclick="setActiveView('writer')">
           ✍️ 스튜디오
-          <span id="nav-current-kw" class="nav-kw-pill">연말정산 간소화·누락 영수증</span>
+          <span id="nav-current-kw" class="nav-kw-pill">2027 공휴일·황금연휴 달력</span>
         </button>
         <button type="button" id="nav-tab-radar" class="nav-tab" onclick="setActiveView('radar')">
           🎯 키워드 레이더
@@ -2434,11 +2367,11 @@ button {
             <div class="studio-context-left">
               <span class="writer-kw-badge">
                 <span>🎯</span>
-                <span id="writer-active-kw">2026 연말정산 간소화서비스 일정·누락 영수증 5종</span>
+                <span id="writer-active-kw">2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜</span>
               </span>
-              <span id="writer-active-cat" class="card-cat-tag">재테크·지원금</span>
+              <span id="writer-active-cat" class="card-cat-tag">생활·꿀팁</span>
               <span id="writer-active-score" class="card-badge-tag">홈판 99점</span>
-              <span id="writer-active-volbadge" class="vol-highlight-pill">🔥 월간 검색 312,000</span>
+              <span id="writer-active-volbadge" class="vol-highlight-pill">🔥 월간 검색 342,000</span>
               <span id="writer-active-pubstatus" class="pub-status-pill is-fresh">✨ 미발행</span>
               <button type="button" id="btn-mark-current-written" class="btn-outline btn-xs writer-written-btn" onclick="markKeywordWrittenAndRefresh(currentKeywordItem.keyword)">
                 ✅ 발행완료 · 지우기
@@ -2563,14 +2496,14 @@ button {
             <div class="hero-top-row" style="margin-bottom:8px;">
               <h1 class="hero-title" style="margin:0;">🔥 검색량·조회수 우선 키워드 레이더 <span id="hero-published-chip" class="sidebar-count-pill">112편 제외</span></h1>
               <div class="hero-stats">
-                <span class="stat-chip"><strong>검색 최우선 16편 + 리저브 13편 (총 29편)</strong></span>
+                <span class="stat-chip"><strong>검색 최우선 16편 + 리저브 14편 (총 30편 · 완전 비중복)</strong></span>
                 <span class="stat-chip" id="hero-photo-dedup-chip"><strong>고화질 실사 3~4장 · 중복차단 ON</strong></span>
               </div>
             </div>
 
             <form class="finder-form-grid" onsubmit="event.preventDefault(); runKeywordDiscovery();">
               <input id="discovery-seed-input" type="text" class="finder-input"
-                     placeholder="사람들이 많이 검색하는 주제 입력 (예: 연말정산 간소화, 2027 최저임금, 독감 무료접종, 전기요금 누진제)" aria-label="키워드 입력" />
+                     placeholder="사람들이 많이 검색하는 주제 입력 (예: 2027 공휴일, 운전면허 갱신, 여권 재발급, 보조배터리 기내 반입)" aria-label="키워드 입력" />
               <select id="discovery-cat-select" class="finder-select" aria-label="카테고리 선택">
                 <option value="AUTO">카테고리 자동</option>
                 <option value="생활·꿀팁">생활·꿀팁</option>
@@ -2723,7 +2656,7 @@ button {
   <div id="toast-popup" class="toast-popup" role="status" aria-live="polite"></div>
 
   <script>
-  var STUDIO_PHOTOS = window.STUDIO_PHOTOS = {"cc0": {"down_jacket_wash": {"dataUrl": "photos/down_jacket_wash.jpg", "label": "건조대 위 블랙 구스다운 패딩과 LG 세탁기·울샴푸 중성세제 실사"}, "car_windshield_frost": {"dataUrl": "photos/car_windshield_frost.jpg", "label": "겨울 아침 아파트 주차장 자동차 앞유리 성에 제거 실사"}, "electric_mat_bed": {"dataUrl": "photos/electric_mat_bed.jpg", "label": "침대 위 전기장판·온열매트와 분리된 온도조절기 커넥터 실사"}, "ind_clean_wipe": {"dataUrl": "photos/ind_clean_wipe.jpg", "label": "극세사 흰색 행주로 인덕션 세라믹 상판을 닦는 실사"}, "kettle_spotless_inside": {"dataUrl": "photos/kettle_spotless_inside.jpg", "label": "구연산 세척 후 석회질 없이 깨끗해진 스테인리스 전기포트 내부 실사"}, "yearend_card_deduction_kr": {"dataUrl": "photos/yearend_card_deduction_kr.jpg", "label": "노트북·계산기·카드로 맞벌이 부부 연말정산 카드·의료비 점검 실사"}, "deposit_protection_bankbook": {"dataUrl": "photos/deposit_protection_bankbook.jpg", "label": "예금자보호한도 1억 원 기준 금융기관별 예적금 통장 분산 점검 실사"}, "parental_benefit_nursery_kr": {"dataUrl": "photos/parental_benefit_nursery_kr.jpg", "label": "아기방 배냇저고리·젖병·저금통으로 부모급여 월 100만 신청 준비 실사"}, "nps_retro_pay_pension_kr": {"dataUrl": "photos/nps_retro_pay_pension_kr.jpg", "label": "달력·연금 노트·계산기로 경력단절 국민연금 추납 손익 계산 실사"}, "parking_cma_bankbook_kr": {"dataUrl": "photos/parking_cma_bankbook_kr.jpg", "label": "예적금 통장과 모바일 금융 차트·계산기로 비상금 파킹통장 한도 비교 실사"}, "yellow_umbrella_tax": {"dataUrl": "photos/yellow_umbrella_tax.jpg", "label": "노란우산공제 소득공제 장부와 계산기 자영업자 세무 설계 실사"}, "mvno_esim_saving_kr": {"dataUrl": "photos/mvno_esim_saving_kr.jpg", "label": "스마트폰·유심 트레이·유심핀과 계산기로 알뜰폰 번호이동 준비 실사"}, "gerd_left_sleep_tea_kr": {"dataUrl": "photos/gerd_left_sleep_tea_kr.jpg", "label": "역류성식도염 완화 경사 베개와 무카페인 허브차를 둔 편안한 침실 실사"}, "cholesterol_healthy_meal": {"dataUrl": "photos/cholesterol_healthy_meal.jpg", "label": "귀리보리밥·고등어구이·아보카도·채소·견과류 LDL 관리 식단 실사"}, "ts_hd_tax_desk_01": {"dataUrl": "photos/ts_hd_tax_desk_01.jpg", "label": "노트북·서류·펜으로 연말정산 간소화 일정과 자료를 정리하는 책상 실사"}, "ts_hd_tax_receipt_07": {"dataUrl": "photos/ts_hd_tax_receipt_07.jpg", "label": "영수증과 세무 서류를 하나씩 대조하며 누락 항목을 점검하는 실사"}, "ts_hd_tax_review_06": {"dataUrl": "photos/ts_hd_tax_review_06.jpg", "label": "노트북 화면과 서류로 연말정산 공제 내역을 꼼꼼히 검토하는 실사"}, "ts_hd_tax_calc_02": {"dataUrl": "photos/ts_hd_tax_calc_02.jpg", "label": "계산기와 세무 문서로 환급 예상액을 확인하는 실사"}, "ts_hd_career_doc_33": {"dataUrl": "photos/ts_hd_career_doc_33.jpg", "label": "근로계약서와 급여 명세 기준을 확인하는 직장인 책상 실사"}, "ts_hd_asian_work_29": {"dataUrl": "photos/ts_hd_asian_work_29.jpg", "label": "사무실 책상에서 노트북으로 새해 급여와 업무 일정을 점검하는 직장인 실사"}, "ts_hd_tax_budget_08": {"dataUrl": "photos/ts_hd_tax_budget_08.jpg", "label": "가계부 노트와 계산기로 월급 실수령액과 4대보험 공제를 계산하는 실사"}, "ts_hd_doc_check_50": {"dataUrl": "photos/ts_hd_doc_check_50.jpg", "label": "계약 서류 항목과 숫자를 펜으로 체크하는 실사"}, "flu_vaccine_clinic": {"dataUrl": "photos/flu_vaccine_clinic.jpg", "label": "겨울철 동네 병원에서 인플루엔자 예방접종을 준비하는 깔끔한 진료실 실사"}, "ts_hd_car_smartkey_46": {"dataUrl": "photos/ts_hd_car_smartkey_46.jpg", "label": "자동차 스마트키와 차량 관리 서류를 함께 둔 실사"}, "ts_hd_car_dash_55": {"dataUrl": "photos/ts_hd_car_dash_55.jpg", "label": "겨울철 주행 전 깔끔하게 정돈된 자동차 계기판과 대시보드 실사"}, "ts_hd_car_cockpit_66": {"dataUrl": "photos/ts_hd_car_cockpit_66.jpg", "label": "운전석에서 차량 상태와 관리 일정을 확인하는 실내 실사"}, "ts_hd_car_road_14": {"dataUrl": "photos/ts_hd_car_road_14.jpg", "label": "겨울 맑은 도심을 달리는 승용차와 도로 전경 실사"}, "ts_hd_card_table_15": {"dataUrl": "photos/ts_hd_card_table_15.jpg", "label": "테이블 위 신용카드와 체크카드를 나란히 두고 공제 비율을 비교하는 실사"}, "ts_hd_card_flat_16": {"dataUrl": "photos/ts_hd_card_flat_16.jpg", "label": "결제 수단별 연말정산 공제율 비교를 위한 카드 정리 실사"}, "ts_hd_card_wallet_17": {"dataUrl": "photos/ts_hd_card_wallet_17.jpg", "label": "가죽 지갑에서 체크카드와 신용카드를 구분해 사용하는 실사"}, "ts_hd_wallet_clean_48": {"dataUrl": "photos/ts_hd_wallet_clean_48.jpg", "label": "깔끔하게 정리된 지갑과 카드·영수증 관리 실사"}, "ts_hd_house_key_10": {"dataUrl": "photos/ts_hd_house_key_10.jpg", "label": "집 열쇠와 임대차·대출 서류로 주택자금 공제 요건을 확인하는 실사"}, "ts_hd_house_model_09": {"dataUrl": "photos/ts_hd_house_model_09.jpg", "label": "주택 모형과 계산기로 전세대출·주담대 공제 한도를 계산하는 실사"}, "ts_hd_house_hand_11": {"dataUrl": "photos/ts_hd_house_hand_11.jpg", "label": "내 집 마련과 주거 금융 계획을 점검하는 손과 주택 모형 실사"}, "ts_hd_apt_ext_13": {"dataUrl": "photos/ts_hd_apt_ext_13.jpg", "label": "맑은 하늘 아래 깔끔한 한국 아파트 단지 전경 실사"}, "ts_hd_senior_tea_44": {"dataUrl": "photos/ts_hd_senior_tea_44.jpg", "label": "따뜻한 차를 두고 노후 연금과 기초연금 서류를 함께 살펴보는 실사"}, "ts_hd_consult_doc_52": {"dataUrl": "photos/ts_hd_consult_doc_52.jpg", "label": "연금 수급 자격과 소득인정액 안내 문서를 상담하며 확인하는 실사"}, "ts_hd_family_young_64": {"dataUrl": "photos/ts_hd_family_young_64.jpg", "label": "거실에서 어린 자녀와 함께 시간을 보내는 젊은 부모 가족 실사"}, "ts_hd_family_home_63": {"dataUrl": "photos/ts_hd_family_home_63.jpg", "label": "따뜻한 집 안에서 가족 돌봄과 휴직 계획을 함께 나누는 실사"}, "ts_hd_family_sofa_62": {"dataUrl": "photos/ts_hd_family_sofa_62.jpg", "label": "소파에 앉아 자녀와 여유롭게 대화하는 가정 일상 실사"}, "ts_hd_family_laptop_61": {"dataUrl": "photos/ts_hd_family_laptop_61.jpg", "label": "집에서 노트북으로 고용24 육아휴직급여 신청을 확인하는 부모 실사"}, "ts_hd_mobile_sun_23": {"dataUrl": "photos/ts_hd_mobile_sun_23.jpg", "label": "햇살 드는 창가에서 스마트폰으로 통신비 미환급액을 조회하는 실사"}, "ts_hd_mobile_tab_25": {"dataUrl": "photos/ts_hd_mobile_tab_25.jpg", "label": "스마트폰과 태블릿으로 통신 요금제와 부가서비스를 점검하는 실사"}, "ts_hd_sim_tray_21": {"dataUrl": "photos/ts_hd_sim_tray_21.jpg", "label": "스마트폰과 유심 트레이를 두고 번호이동 정산 내역을 확인하는 실사"}, "ts_hd_mobile_home_26": {"dataUrl": "photos/ts_hd_mobile_home_26.jpg", "label": "집에서 모바일 앱으로 유료 부가서비스와 소액결제 내역을 정리하는 실사"}, "ts_hd_tax_pen_04": {"dataUrl": "photos/ts_hd_tax_pen_04.jpg", "label": "만년필과 세무 노트로 기부금 세액공제 한도를 체크하는 실사"}, "ts_hd_tax_wood_03": {"dataUrl": "photos/ts_hd_tax_wood_03.jpg", "label": "원목 책상 위 깔끔하게 정리된 기부금 영수증과 연말정산 파일 실사"}, "ts_hd_tax_home_05": {"dataUrl": "photos/ts_hd_tax_home_05.jpg", "label": "집 책상에서 연말 절세 항목과 기부금 공제율을 점검하는 실사"}, "ts_hd_legal_pen_42": {"dataUrl": "photos/ts_hd_legal_pen_42.jpg", "label": "공식 증빙 서류와 고유번호증 확인 절차를 정리하는 실사"}, "ts_hd_plan_week_34": {"dataUrl": "photos/ts_hd_plan_week_34.jpg", "label": "주간 플래너와 달력으로 아이 학원 스케줄과 교육비 내역을 정리하는 실사"}, "ts_hd_plan_glass_35": {"dataUrl": "photos/ts_hd_plan_glass_35.jpg", "label": "안경과 노트북·수첩으로 자녀 교육비 세액공제 한도를 계산하는 실사"}, "ts_hd_desk_note_36": {"dataUrl": "photos/ts_hd_desk_note_36.jpg", "label": "책상 위 필기 노트와 계산기로 연간 학원비 지출을 정리하는 실사"}, "ts_hd_sign_desk_43": {"dataUrl": "photos/ts_hd_sign_desk_43.jpg", "label": "교육비 납입증명서와 제출 서류를 깔끔하게 챙기는 책상 실사"}}, "pexels": {"14755927": {"dataUrl": "https://images.pexels.com/photos/14755927/pexels-photo-14755927.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 아침 유리창 표면에 맺힌 촘촘한 결로 물방울"}, "31435403": {"dataUrl": "https://images.pexels.com/photos/31435403/pexels-photo-31435403.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스퀴지로 유리창 습기와 물방울을 깔끔하게 밀어 닦기"}, "16227620": {"dataUrl": "https://images.pexels.com/photos/16227620/pexels-photo-16227620.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "한파 바깥 공기와 맞닿아 차가워진 실내 유리창 결로"}, "11956997": {"dataUrl": "https://images.pexels.com/photos/11956997/pexels-photo-11956997.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "낮 햇볕이 들고 공기가 순환되는 밝은 실내 창문"}, "30374453": {"dataUrl": "https://images.pexels.com/photos/30374453/pexels-photo-30374453.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "빵빵한 공기층이 살아있는 겨울 패딩 질감"}, "19846398": {"dataUrl": "https://images.pexels.com/photos/19846398/pexels-photo-19846398.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "드럼세탁기와 건조기가 나란히 놓인 깔끔한 세탁실"}, "7703660": {"dataUrl": "https://images.pexels.com/photos/7703660/pexels-photo-7703660.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "세탁 후 실내 건조대에 눕혀 말리고 정리하는 의류"}, "37396753": {"dataUrl": "https://images.pexels.com/photos/37396753/pexels-photo-37396753.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 아침 자동차 전면 점검과 워셔액 보충 준비"}, "35069866": {"dataUrl": "https://images.pexels.com/photos/35069866/pexels-photo-35069866.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "눈 내린 겨울 도로 운전석에서 바라본 맑은 앞유리 시야"}, "4913754": {"dataUrl": "https://images.pexels.com/photos/4913754/pexels-photo-4913754.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "폭신한 매트리스 토퍼 위 순면 침구와 베개"}, "5998043": {"dataUrl": "https://images.pexels.com/photos/5998043/pexels-photo-5998043.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "따뜻한 겨울 극세사 담요와 햇살 드는 침실"}, "7019020": {"dataUrl": "https://images.pexels.com/photos/7019020/pexels-photo-7019020.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "취침 전 안전하고 아늑하게 정돈된 겨울 침실"}, "5591908": {"dataUrl": "https://images.pexels.com/photos/5591908/pexels-photo-5591908.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "주방 장갑을 끼고 부드러운 스펀지로 조리대 얼룩 불림 닦기"}, "7214453": {"dataUrl": "https://images.pexels.com/photos/7214453/pexels-photo-7214453.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "기스 없이 깔끔하게 관리된 화이트 주방 인덕션 상판"}, "6980571": {"dataUrl": "https://images.pexels.com/photos/6980571/pexels-photo-6980571.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "모던 빌트인 전기레인지·주방 조리대 공간"}, "39338456": {"dataUrl": "https://images.pexels.com/photos/39338456/pexels-photo-39338456.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "싱크대 옆 조리대 위 무선 전기포트와 수전"}, "1271940": {"dataUrl": "https://images.pexels.com/photos/1271940/pexels-photo-1271940.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "창가 주방에서 커피·차 준비 전 관리하는 주전자와 기기"}, "4682110": {"dataUrl": "https://images.pexels.com/photos/4682110/pexels-photo-4682110.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "전자레인지가 설치된 밝고 정돈된 가정 주방"}, "8290093": {"dataUrl": "https://images.pexels.com/photos/8290093/pexels-photo-8290093.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "천연 레몬 즙과 스팀으로 기름때·냄새 제거 준비"}, "18071814": {"dataUrl": "https://images.pexels.com/photos/18071814/pexels-photo-18071814.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "전자레인지 옆 깔끔하게 유지되는 주방 소형 가전"}, "5951356": {"dataUrl": "https://images.pexels.com/photos/5951356/pexels-photo-5951356.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "따뜻한 커피잔 옆에 놓인 안경과 김서림 일상"}, "1435405": {"dataUrl": "https://images.pexels.com/photos/1435405/pexels-photo-1435405.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "멀티코팅이 맑게 관리된 안경 렌즈와 책상"}, "7657885": {"dataUrl": "https://images.pexels.com/photos/7657885/pexels-photo-7657885.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "깨끗하게 닦아 정돈한 안경과 휴대 소품"}, "5591205": {"dataUrl": "https://images.pexels.com/photos/5591205/pexels-photo-5591205.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "자녀와 스마트폰으로 가족 혜택과 정보를 함께 확인하는 부모님"}, "33175673": {"dataUrl": "https://images.pexels.com/photos/33175673/pexels-photo-33175673.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "안경·계산기·소득명세서로 부모님 연소득 100만 원 조건 확인"}, "7580760": {"dataUrl": "https://images.pexels.com/photos/7580760/pexels-photo-7580760.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "서류 노트 위 계산기로 인적공제 세액 절감액 점검"}, "39191614": {"dataUrl": "https://images.pexels.com/photos/39191614/pexels-photo-39191614.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "고향 집 소파에서 노후 연금과 가족 부양 문제를 상의하는 부모님"}, "16139628": {"dataUrl": "https://images.pexels.com/photos/16139628/pexels-photo-16139628.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "노트북과 가계부 노트·계산기로 연봉 문턱(25%·3%) 계산"}, "6214458": {"dataUrl": "https://images.pexels.com/photos/6214458/pexels-photo-6214458.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "배우자별 신용·체크카드 분리 결제 내역 비교"}, "20552572": {"dataUrl": "https://images.pexels.com/photos/20552572/pexels-photo-20552572.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "재무 그래프와 계산기로 맞벌이 절세 안내 시뮬레이션 확인"}, "1602726": {"dataUrl": "https://images.pexels.com/photos/1602726/pexels-photo-1602726.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "금융사별 한도에 맞춰 저축 자금을 나눠 담기"}, "5942707": {"dataUrl": "https://images.pexels.com/photos/5942707/pexels-photo-5942707.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "노트북·계산기·현금으로 예금 원금 9,500만 원과 만기 이자 합산 계산"}, "3833052": {"dataUrl": "https://images.pexels.com/photos/3833052/pexels-photo-3833052.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "투명한 자산 보호 기준 아래 모은 목돈 관리"}, "971435": {"dataUrl": "https://images.pexels.com/photos/971435/pexels-photo-971435.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "아기 침대에서 편안하게 잠든 생후 0세 영아"}, "29234756": {"dataUrl": "https://images.pexels.com/photos/29234756/pexels-photo-29234756.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "신생아 육아를 위해 준비한 깔끔한 배냇 이불과 바구니"}, "7937990": {"dataUrl": "https://images.pexels.com/photos/7937990/pexels-photo-7937990.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "어린이집 입소 전 가정양육 돌봄을 준비하는 아기방"}, "20142092": {"dataUrl": "https://images.pexels.com/photos/20142092/pexels-photo-20142092.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "노트북과 장부로 연금개혁 요율 인상 전후 추납 원금 비교"}, "6972631": {"dataUrl": "https://images.pexels.com/photos/6972631/pexels-photo-6972631.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "가정에서 노후 연금 수령액과 납부 계획을 함께 상의하는 부부"}, "12357530": {"dataUrl": "https://images.pexels.com/photos/12357530/pexels-photo-12357530.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "노후 연금 가입 기간을 꾸준히 채워가는 장기 저축 습관"}, "6693646": {"dataUrl": "https://images.pexels.com/photos/6693646/pexels-photo-6693646.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "통장 금리 구간과 우대조건 내역을 대조해 보는 금융 정리"}, "11009960": {"dataUrl": "https://images.pexels.com/photos/11009960/pexels-photo-11009960.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스마트폰 뱅킹과 카드로 수시입출금 비상금 이체 관리"}, "4349960": {"dataUrl": "https://images.pexels.com/photos/4349960/pexels-photo-4349960.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "매장 카운터에서 노트북으로 세금·공제 내역을 확인하는 소상공인"}, "4350050": {"dataUrl": "https://images.pexels.com/photos/4350050/pexels-photo-4350050.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "사업자 장부와 부금 내 대출 가능 한도를 함께 점검하는 모습"}, "8296991": {"dataUrl": "https://images.pexels.com/photos/8296991/pexels-photo-8296991.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "종합소득세 공제 한도를 계산하는 창가 책상 노트북"}, "33277478": {"dataUrl": "https://images.pexels.com/photos/33277478/pexels-photo-33277478.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "번호이동 셀프개통을 위한 유심(USIM) 카드와 유심 핀"}, "28920287": {"dataUrl": "https://images.pexels.com/photos/28920287/pexels-photo-28920287.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "자급제 스마트폰과 나노 유심 트레이 교체 타이밍"}, "8478228": {"dataUrl": "https://images.pexels.com/photos/8478228/pexels-photo-8478228.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "자동차 보닛을 열고 12V 배터리 단자와 접지 위치 점검"}, "8985458": {"dataUrl": "https://images.pexels.com/photos/8985458/pexels-photo-8985458.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "한파 아침 시동 불량 시 엔진룸과 배터리 연결 확인"}, "8985969": {"dataUrl": "https://images.pexels.com/photos/8985969/pexels-photo-8985969.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "차량 정비 상태에서 배터리 충전 및 전압 점검"}, "3825008": {"dataUrl": "https://images.pexels.com/photos/3825008/pexels-photo-3825008.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 한파 눈길 안전 주행으로 배터리 충분히 충전하기"}, "35612805": {"dataUrl": "https://images.pexels.com/photos/35612805/pexels-photo-35612805.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "자동차 휠과 타이어 측벽 공기압 상태 클로즈업"}, "7403875": {"dataUrl": "https://images.pexels.com/photos/7403875/pexels-photo-7403875.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 도로 주행 전 TPMS 경고등 해제 및 안전 운전"}, "36556346": {"dataUrl": "https://images.pexels.com/photos/36556346/pexels-photo-36556346.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "정차 냉간 상태에서 점검하는 승용차 타이어와 트레드"}, "18932546": {"dataUrl": "https://images.pexels.com/photos/18932546/pexels-photo-18932546.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "습기 차기 쉬운 어두운 창가 결로 상태"}, "35633289": {"dataUrl": "https://images.pexels.com/photos/35633289/pexels-photo-35633289.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울철 베란다 외벽과 창틀 모서리 환기 점검"}, "13242088": {"dataUrl": "https://images.pexels.com/photos/13242088/pexels-photo-13242088.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "물기 제거 후 창문을 열어 실내 습기 완전히 말리기"}, "32046769": {"dataUrl": "https://images.pexels.com/photos/32046769/pexels-photo-32046769.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "가구 5cm 이상 띄우고 햇빛 통풍 시키는 쾌적한 베란다"}, "5591640": {"dataUrl": "https://images.pexels.com/photos/5591640/pexels-photo-5591640.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "흰 상의를 세탁기에 분리 세탁하기 위해 분류하는 모습"}, "28576623": {"dataUrl": "https://images.pexels.com/photos/28576623/pexels-photo-28576623.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "얼룩 없이 맑은 화이트 톤을 되찾은 깔끔한 흰 셔츠"}, "8889703": {"dataUrl": "https://images.pexels.com/photos/8889703/pexels-photo-8889703.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "햇볕 아래 통풍시키며 보송하게 건조하는 흰 옷"}, "8141960": {"dataUrl": "https://images.pexels.com/photos/8141960/pexels-photo-8141960.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "타일 바닥과 벽 줄눈이 정갈하게 관리된 욕실"}, "6587851": {"dataUrl": "https://images.pexels.com/photos/6587851/pexels-photo-6587851.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "백시멘트 줄눈 손상 없이 관리하는 샤워 부스 타일"}, "19991812": {"dataUrl": "https://images.pexels.com/photos/19991812/pexels-photo-19991812.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "물기 제거 후 분홍 물때 없이 뽀송한 세면대 욕실"}, "5591933": {"dataUrl": "https://images.pexels.com/photos/5591933/pexels-photo-5591933.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "냉장고 도어 고무패킹과 표면을 부드러운 천으로 닦는 모습"}, "8805274": {"dataUrl": "https://images.pexels.com/photos/8805274/pexels-photo-8805274.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "해동 작업을 위해 냉장고 문을 열고 식품 정리하기"}, "9031976": {"dataUrl": "https://images.pexels.com/photos/9031976/pexels-photo-9031976.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "공간 70% 비율에 맞춰 깔끔하게 수납한 냉장고 내부"}, "4846458": {"dataUrl": "https://images.pexels.com/photos/4846458/pexels-photo-4846458.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "아침 기상 후 이불을 젖혀 매트리스 수분을 건조시키는 모습"}, "28536452": {"dataUrl": "https://images.pexels.com/photos/28536452/pexels-photo-28536452.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "햇볕과 통풍으로 습기를 날리는 깔끔한 침구"}, "16497537": {"dataUrl": "https://images.pexels.com/photos/16497537/pexels-photo-16497537.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "55℃ 온수 세탁을 마친 뽀송한 면 침구와 베개"}, "34185861": {"dataUrl": "https://images.pexels.com/photos/34185861/pexels-photo-34185861.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "카페인 자극 없이 속을 달래는 따뜻한 허브차 한 잔"}, "34271013": {"dataUrl": "https://images.pexels.com/photos/34271013/pexels-photo-34271013.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "식후 3시간 여유를 두고 마시는 따뜻한 무카페인 차"}, "8178597": {"dataUrl": "https://images.pexels.com/photos/8178597/pexels-photo-8178597.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "위산 자극을 줄이는 순한 잎차와 편안한 저녁 루틴"}, "15913503": {"dataUrl": "https://images.pexels.com/photos/15913503/pexels-photo-15913503.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "연어·아보카도·채소가 담긴 불포화지방 균형 식단"}, "15913467": {"dataUrl": "https://images.pexels.com/photos/15913467/pexels-photo-15913467.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "포화지방을 줄이고 식이섬유를 늘린 한 끼 포케 식단"}, "11654303": {"dataUrl": "https://images.pexels.com/photos/11654303/pexels-photo-11654303.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "신선 채소와 아보카도로 구성한 혈관 건강 식탁"}, "19569232": {"dataUrl": "https://images.pexels.com/photos/19569232/pexels-photo-19569232.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 아침 유리창 없는 야외에서 맑은 햇빛 쬐기 산책"}, "17891283": {"dataUrl": "https://images.pexels.com/photos/17891283/pexels-photo-17891283.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "식사 직후 섭취를 위해 식탁 위에 챙겨 둔 비타민 보충제"}, "17820733": {"dataUrl": "https://images.pexels.com/photos/17820733/pexels-photo-17820733.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "오일과 함께 흡수되는 지용성 비타민D 연질 캡슐"}, "33175667": {"dataUrl": "https://images.pexels.com/photos/33175667/pexels-photo-33175667.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "노트북·계산기·보고서 재무 분석 데스크"}, "8296948": {"dataUrl": "https://images.pexels.com/photos/8296948/pexels-photo-8296948.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "문서 폴더와 계산기로 연말 정산 내역 점검"}, "7948036": {"dataUrl": "https://images.pexels.com/photos/7948036/pexels-photo-7948036.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스마트폰 계산기와 수첩 세액 시뮬레이션"}, "7414218": {"dataUrl": "https://images.pexels.com/photos/7414218/pexels-photo-7414218.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "지출 내역표와 계산기로 가계 예산 정리"}, "6694916": {"dataUrl": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "가계 장부와 현금·계산기 자산 확인"}, "6927337": {"dataUrl": "https://images.pexels.com/photos/6927337/pexels-photo-6927337.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "저축 플래너와 동전·계산기"}, "6779226": {"dataUrl": "https://images.pexels.com/photos/6779226/pexels-photo-6779226.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "재무 서류와 노트북 자산 관리"}, "9122014": {"dataUrl": "https://images.pexels.com/photos/9122014/pexels-photo-9122014.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "카드 결제와 공제 실적 관리"}, "7621140": {"dataUrl": "https://images.pexels.com/photos/7621140/pexels-photo-7621140.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스마트폰 간편결제 및 계좌 조회"}, "3943727": {"dataUrl": "https://images.pexels.com/photos/3943727/pexels-photo-3943727.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "장기 적금과 현금 자산 모으기"}, "8346226": {"dataUrl": "https://images.pexels.com/photos/8346226/pexels-photo-8346226.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "깨끗하게 세탁해 개어 둔 의류"}, "7790205": {"dataUrl": "https://images.pexels.com/photos/7790205/pexels-photo-7790205.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 외투·코트 걸이와 난방 실내"}, "28576617": {"dataUrl": "https://images.pexels.com/photos/28576617/pexels-photo-28576617.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "정돈된 세탁실과 다림질된 흰 셔츠"}, "7703654": {"dataUrl": "https://images.pexels.com/photos/7703654/pexels-photo-7703654.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "건조대 빨래 접기와 의류 보관"}, "30474840": {"dataUrl": "https://images.pexels.com/photos/30474840/pexels-photo-30474840.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울철 자동차 휠·타이어 트레드 점검"}, "1921673": {"dataUrl": "https://images.pexels.com/photos/1921673/pexels-photo-1921673.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "주방 조리대 위 클래식 전기주전자"}, "4240993": {"dataUrl": "https://images.pexels.com/photos/4240993/pexels-photo-4240993.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "냉장고 내부 깔끔한 수납 정리"}, "15591111": {"dataUrl": "https://images.pexels.com/photos/15591111/pexels-photo-15591111.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "물기 없이 깨끗한 세면대와 욕실 타일"}, "19916745": {"dataUrl": "https://images.pexels.com/photos/19916745/pexels-photo-19916745.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "청결하게 관리된 욕실 세면대 및 거울"}, "38480605": {"dataUrl": "https://images.pexels.com/photos/38480605/pexels-photo-38480605.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "아침 햇살이 내리쬐는 공원 산책로"}, "35460207": {"dataUrl": "https://images.pexels.com/photos/35460207/pexels-photo-35460207.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "맑은 아침 공원 숲길 걷기"}, "15782638": {"dataUrl": "https://images.pexels.com/photos/15782638/pexels-photo-15782638.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "구운 연어와 채소 건강 식단"}, "28701120": {"dataUrl": "https://images.pexels.com/photos/28701120/pexels-photo-28701120.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "올리브오일과 신선 채소 샐러드 볼"}, "4563759": {"dataUrl": "https://images.pexels.com/photos/4563759/pexels-photo-4563759.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "유리 머그잔에 우려낸 따뜻한 허브차"}, "8178600": {"dataUrl": "https://images.pexels.com/photos/8178600/pexels-photo-8178600.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "햇살 창가에서 즐기는 편안한 무카페인 차"}, "12034871": {"dataUrl": "https://images.pexels.com/photos/12034871/pexels-photo-12034871.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "깨끗한 흰 벽면에 설치된 화이트 대류형 라디에이터 난방기"}, "36818203": {"dataUrl": "https://images.pexels.com/photos/36818203/pexels-photo-36818203.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "에코 절전 난방 온도를 맞추는 스마트 디지털 온도조절기"}, "6045338": {"dataUrl": "https://images.pexels.com/photos/6045338/pexels-photo-6045338.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "공기 순환 대류 방식 핀 구조 컨벡터 히터 측면"}, "35147280": {"dataUrl": "https://images.pexels.com/photos/35147280/pexels-photo-35147280.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "거실 바닥 위를 자율 주행하는 화이트 LiDAR 올인원 로봇청소기"}, "7641488": {"dataUrl": "https://images.pexels.com/photos/7641488/pexels-photo-7641488.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "주방·현관 타일 바닥을 꼼꼼히 닦고 있는 로봇청소기"}, "8566426": {"dataUrl": "https://images.pexels.com/photos/8566426/pexels-photo-8566426.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "원목 마루 위 먼지 흡입과 물걸레질을 수행하는 로봇청소기"}, "8566448": {"dataUrl": "https://images.pexels.com/photos/8566448/pexels-photo-8566448.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "가족이 소파에서 쉬는 사이 바닥을 자동 청소 중인 모습"}, "10821243": {"dataUrl": "https://images.pexels.com/photos/10821243/pexels-photo-10821243.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "따뜻하고 균일한 수증기를 뿜어내는 가습기 분무"}, "32737485": {"dataUrl": "https://images.pexels.com/photos/32737485/pexels-photo-32737485.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "실내 습도·온도 제어 디지털 디스플레이 패널"}, "6941312": {"dataUrl": "https://images.pexels.com/photos/6941312/pexels-photo-6941312.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "취침 전 건조한 침실 습도를 채워주는 가습 케어"}, "10565603": {"dataUrl": "https://images.pexels.com/photos/10565603/pexels-photo-10565603.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울철 실내 빨래건조대 주변 제습기 습기 케어 환경"}, "38310827": {"dataUrl": "https://images.pexels.com/photos/38310827/pexels-photo-38310827.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "고온 살균 건조 후 뽀득하게 정리된 흰 접시 식기"}, "7512869": {"dataUrl": "https://images.pexels.com/photos/7512869/pexels-photo-7512869.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "주방 조리대 위 음식물 찌꺼기 위생 분리 정리"}, "4112728": {"dataUrl": "https://images.pexels.com/photos/4112728/pexels-photo-4112728.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "식기세척기 선반에 그릇을 차곡차곡 수납하는 모습"}, "5018049": {"dataUrl": "https://images.pexels.com/photos/5018049/pexels-photo-5018049.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "세척·열풍 건조가 완료되어 물기 없는 대용량 식기세척기 내부"}, "6975965": {"dataUrl": "https://images.pexels.com/photos/6975965/pexels-photo-6975965.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "따뜻한 거실 소파에서 편안하게 휴식 중인 부모님 부부"}, "6703095": {"dataUrl": "https://images.pexels.com/photos/6703095/pexels-photo-6703095.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "굳은 목과 승모근 피로를 부드럽게 풀어주는 홈 마사지"}, "29508373": {"dataUrl": "https://images.pexels.com/photos/29508373/pexels-photo-29508373.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "좁은 거실 인테리어와 잘 어우러지는 컴팩트 1인용 리클라이너 체어"}, "29873585": {"dataUrl": "https://images.pexels.com/photos/29873585/pexels-photo-29873585.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "연말연시·명절 감사 마음을 담은 고급 선물 패키지"}, "13096241": {"dataUrl": "https://images.pexels.com/photos/13096241/pexels-photo-13096241.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "주방 홈카페 바에서 갓 에스프레소를 추출하는 커피머신"}, "31918436": {"dataUrl": "https://images.pexels.com/photos/31918436/pexels-photo-31918436.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "머그컵·에스프레소 샷잔이 정갈하게 세팅된 홈카페 공간"}, "4349831": {"dataUrl": "https://images.pexels.com/photos/4349831/pexels-photo-4349831.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "포터필터와 그라인더를 갖춘 반자동 바리스타 머신"}, "32206208": {"dataUrl": "https://images.pexels.com/photos/32206208/pexels-photo-32206208.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "조리대 공간을 아끼는 감각적인 홈카페 커피머신"}, "4107284": {"dataUrl": "https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "거실 러그와 카펫 위 깊은 먼지를 흡입하는 청소기 헤드"}, "4401538": {"dataUrl": "https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "전용 침구·소파 노즐로 패브릭 미세먼지를 제거하는 모습"}, "6496046": {"dataUrl": "https://images.pexels.com/photos/6496046/pexels-photo-6496046.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "가벼운 무선 청소기로 소파 쿠션과 패브릭 틈새를 청소하는 모습"}, "4792771": {"dataUrl": "https://images.pexels.com/photos/4792771/pexels-photo-4792771.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "마루 바닥과 걸레받이 구석 먼지를 깔끔하게 흡입하는 모습"}, "19961775": {"dataUrl": "https://images.pexels.com/photos/19961775/pexels-photo-19961775.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "손목 위 스마트워치로 심박수와 수면·건강 지표를 실시간 확인"}, "41005813": {"dataUrl": "https://images.pexels.com/photos/41005813/pexels-photo-41005813.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "정식 인증 가정용 상완식 자동 혈압계와 커프 세트"}, "7801341": {"dataUrl": "https://images.pexels.com/photos/7801341/pexels-photo-7801341.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "아침 공복에 체중·체성분을 기록하는 디지털 스마트 체중계"}, "8088865": {"dataUrl": "https://images.pexels.com/photos/8088865/pexels-photo-8088865.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "가정 내 정확한 혈압 측정을 위한 디지털 혈압 모니터"}, "6712467": {"dataUrl": "https://images.pexels.com/photos/6712467/pexels-photo-6712467.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스타일러스 펜과 함께 필기·인강 학습에 쓰는 태블릿PC"}, "11660268": {"dataUrl": "https://images.pexels.com/photos/11660268/pexels-photo-11660268.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "눈 부심 없이 종이책처럼 읽는 E-Ink 전자책 이북리더기"}, "8546475": {"dataUrl": "https://images.pexels.com/photos/8546475/pexels-photo-8546475.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "무반사 디스플레이로 전자도서관·구독앱 독서 중인 화면"}, "35658291": {"dataUrl": "https://images.pexels.com/photos/35658291/pexels-photo-35658291.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "자료 리딩과 자기계발 학습을 동시에 진행하는 책상 셋업"}, "10558192": {"dataUrl": "https://images.pexels.com/photos/10558192/pexels-photo-10558192.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "옷걸이에 건 셔츠의 구김을 2분 만에 펴는 핸디 스팀다리미"}, "3735641": {"dataUrl": "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스팀 살균·구김 케어 후 뽀송하게 정리된 셔츠와 겨울 외투"}, "10558201": {"dataUrl": "https://images.pexels.com/photos/10558201/pexels-photo-10558201.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "드레스룸 행거에서 바로 고압 스팀 분사로 주름을 펴는 모습"}, "5901623": {"dataUrl": "https://images.pexels.com/photos/5901623/pexels-photo-5901623.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "외출 전 바지 칼주름과 정장 셔츠 소매를 깔끔히 다리는 모습"}, "6857798": {"dataUrl": "https://images.pexels.com/photos/6857798/pexels-photo-6857798.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "정수 필터를 거친 깨끗한 식수를 유리컵에 따르는 모습"}, "27176108": {"dataUrl": "https://images.pexels.com/photos/27176108/pexels-photo-27176108.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "싱크대 직수 수전에서 텀블러에 정수된 물을 받는 모습"}, "33768875": {"dataUrl": "https://images.pexels.com/photos/33768875/pexels-photo-33768875.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "조리대 공간 차지 없이 주방에서 깨끗한 직수 물을 따르는 모습"}, "10223846": {"dataUrl": "https://images.pexels.com/photos/10223846/pexels-photo-10223846.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "플라스틱 생수병 없이 유지하는 투명 유리 정수 저그"}, "4148576": {"dataUrl": "https://images.pexels.com/photos/4148576/pexels-photo-4148576.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "대기전력 자동 차단·전력량을 측정하는 콘센트 스마트 플러그"}, "35747335": {"dataUrl": "https://images.pexels.com/photos/35747335/pexels-photo-35747335.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "열효율 90%로 가스비·조리시간을 줄이는 모던 인덕션 주방"}, "18071812": {"dataUrl": "https://images.pexels.com/photos/18071812/pexels-photo-18071812.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스테인리스 냄비를 빠르게 가열하는 고화력 전기 인덕션 레인지"}, "16886332": {"dataUrl": "https://images.pexels.com/photos/16886332/pexels-photo-16886332.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "멀티탭 대기전력 낭비 없이 깔끔하게 제어하는 콘센트 플러그"}, "30319695": {"dataUrl": "https://images.pexels.com/photos/30319695/pexels-photo-30319695.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "아침 1분 쾌속 가열로 김이 모락모락 올라오는 분유·티포트"}, "35679305": {"dataUrl": "https://images.pexels.com/photos/35679305/pexels-photo-35679305.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "원하는 차 적정 온도로 세팅한 따뜻한 물 따르기"}, "8266975": {"dataUrl": "https://images.pexels.com/photos/8266975/pexels-photo-8266975.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "깔끔한 드립·미온수 케어를 돕는 전기주전자 추출 장면"}, "4940617": {"dataUrl": "https://images.pexels.com/photos/4940617/pexels-photo-4940617.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "기름 튐·연기를 줄여 구워내는 가정용 전기 멀티그릴"}, "29461935": {"dataUrl": "https://images.pexels.com/photos/29461935/pexels-photo-29461935.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "주방 조리대 위 복합 열풍 오븐·홈파티 베이킹 세팅"}, "35285814": {"dataUrl": "https://images.pexels.com/photos/35285814/pexels-photo-35285814.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겉바속촉 고온 열풍으로 완성한 홈파티 치킨 바베큐"}, "9967259": {"dataUrl": "https://images.pexels.com/photos/9967259/pexels-photo-9967259.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "외식비 절반으로 집에서 차려낸 연말 홈파티 메인 요리"}, "3755585": {"dataUrl": "https://images.pexels.com/photos/3755585/pexels-photo-3755585.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "경추 C커브와 체압 분산을 받쳐주는 포근한 수면 베개·침구"}, "12277124": {"dataUrl": "https://images.pexels.com/photos/12277124/pexels-photo-12277124.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "숙면을 돕는 정갈하고 아늑한 겨울 침실 환경"}, "32390803": {"dataUrl": "https://images.pexels.com/photos/32390803/pexels-photo-32390803.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "체온을 지켜주는 포근한 매트리스 토퍼·수면 용품"}, "40006615": {"dataUrl": "https://images.pexels.com/photos/40006615/pexels-photo-40006615.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "실내에서 날씨 상관없이 안전하게 걷는 워킹패드·트레드밀"}, "7174396": {"dataUrl": "https://images.pexels.com/photos/7174396/pexels-photo-7174396.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "집 안 한켠에 깔끔하게 세팅한 컴팩트 홈트 공간"}, "6453427": {"dataUrl": "https://images.pexels.com/photos/6453427/pexels-photo-6453427.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "층간소음 방지 매트 위 유산소 전후 스트레칭 루틴"}, "6207527": {"dataUrl": "https://images.pexels.com/photos/6207527/pexels-photo-6207527.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "걷기·홈트 후 종아리 근육통을 풀어주는 근막 마사지 케어"}, "32282232": {"dataUrl": "https://images.pexels.com/photos/32282232/pexels-photo-32282232.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "한파 차량 12V 배터리 단자에 안전 클램프를 물린 점프 스타트"}, "5562431": {"dataUrl": "https://images.pexels.com/photos/5562431/pexels-photo-5562431.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "역접속 방지 회로가 적용된 차량 비상 점프 케이블 연결 준비"}, "12996982": {"dataUrl": "https://images.pexels.com/photos/12996982/pexels-photo-12996982.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "TPMS 경고등 발생 시 바로 수치를 맞추는 디지털 휴대 에어펌프"}, "3807450": {"dataUrl": "https://images.pexels.com/photos/3807450/pexels-photo-3807450.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 장거리 주행 전 타이어 공기압 35~38PSI 적정 주입 점검"}, "31198914": {"dataUrl": "https://images.pexels.com/photos/31198914/pexels-photo-31198914.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "노트북과 4K 모니터를 USB-C 원케이블로 연결한 데스크 셋업"}, "5208826": {"dataUrl": "https://images.pexels.com/photos/5208826/pexels-photo-5208826.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "멀티탭 선을 확 줄여주는 100W급 초고속 GaN 충전기·C케이블"}, "26256439": {"dataUrl": "https://images.pexels.com/photos/26256439/pexels-photo-26256439.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "멀티페어링·저소음 타건감으로 손목 피로를 줄인 무선 키보드"}, "19554896": {"dataUrl": "https://images.pexels.com/photos/19554896/pexels-photo-19554896.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "자료 조사와 문서 편집을 동시 분할 작업하는 고해상도 모니터"}, "36077581": {"dataUrl": "https://images.pexels.com/photos/36077581/pexels-photo-36077581.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스마트 실내 난방·절전 타이머 조절 화면"}, "7616651": {"dataUrl": "https://images.pexels.com/photos/7616651/pexels-photo-7616651.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "벽면 디지털 실내 온도조절기"}, "12644994": {"dataUrl": "https://images.pexels.com/photos/12644994/pexels-photo-12644994.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "라디에이터 난방 강도 조절 다이얼"}, "844874": {"dataUrl": "https://images.pexels.com/photos/844874/pexels-photo-844874.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "원목 마루 바닥 청소 중인 원형 로봇청소기"}, "7417506": {"dataUrl": "https://images.pexels.com/photos/7417506/pexels-photo-7417506.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스툴 위 은은한 수증기가 퍼지는 디자인 가습기"}, "7703664": {"dataUrl": "https://images.pexels.com/photos/7703664/pexels-photo-7703664.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "겨울 실내 빨래건조대와 보송한 의류"}, "7512975": {"dataUrl": "https://images.pexels.com/photos/7512975/pexels-photo-7512975.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "싱크대 하부장 깔끔한 음식물 정리 공간"}, "7545245": {"dataUrl": "https://images.pexels.com/photos/7545245/pexels-photo-7545245.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "거실 소파에서 대화하며 쉬시는 시니어 부부"}, "10278973": {"dataUrl": "https://images.pexels.com/photos/10278973/pexels-photo-10278973.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "정성스럽게 포장한 연말연시 효도 선물 상자"}, "6205591": {"dataUrl": "https://images.pexels.com/photos/6205591/pexels-photo-6205591.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "홈카페 에스프레소 탬핑 추출 준비"}, "7833021": {"dataUrl": "https://images.pexels.com/photos/7833021/pexels-photo-7833021.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "전자저울로 신선한 홀빈 원두 계량하기"}, "30238384": {"dataUrl": "https://images.pexels.com/photos/30238384/pexels-photo-30238384.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "소파 틈새 핸디 무선청소기 케어"}, "28485962": {"dataUrl": "https://images.pexels.com/photos/28485962/pexels-photo-28485962.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "커피 한 잔과 함께 태블릿으로 전자책 읽기"}, "6712481": {"dataUrl": "https://images.pexels.com/photos/6712481/pexels-photo-6712481.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "태블릿 위 스타일러스 펜 손필기 학습"}, "8030178": {"dataUrl": "https://images.pexels.com/photos/8030178/pexels-photo-8030178.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스팀 살균 후 말끔하게 걸어둔 정장 셔츠"}, "29461930": {"dataUrl": "https://images.pexels.com/photos/29461930/pexels-photo-29461930.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "스팀·컨벡션 오븐으로 홈베이킹 구워내기"}, "18156191": {"dataUrl": "https://images.pexels.com/photos/18156191/pexels-photo-18156191.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "고급 기계식 키보드와 마우스 데스크 패드"}, "28350926": {"dataUrl": "https://images.pexels.com/photos/28350926/pexels-photo-28350926.jpeg?auto=compress&cs=tinysrgb&w=1200", "label": "생산성을 높이는 깔끔한 와이드 모니터 책상"}}};
+  var STUDIO_PHOTOS = window.STUDIO_PHOTOS = {"cc0": {"sr_flu_clinic_hd": {"dataUrl": "photos/sr_flu_clinic_hd.jpg", "label": "진료실 트레이·체온계·청진기가 준비된 겨울 독감 예방접종 클리닉 고화질 실사"}, "sr_flu_rest_hd": {"dataUrl": "photos/sr_flu_rest_hd.jpg", "label": "침실 협탁 위 체온계와 따뜻한 물이 놓인 독감 회복 휴식 공간 고화질 실사"}, "sr_noro_wash_hd": {"dataUrl": "photos/sr_noro_wash_hd.jpg", "label": "흐르는 맑은 물과 비누 거품으로 30초 이상 손을 씻는 위생 관리 고화질 실사"}, "sr_noro_porridge_hd": {"dataUrl": "photos/sr_noro_porridge_hd.jpg", "label": "장염 회복 중 속을 편안하게 달래주는 따뜻한 흰죽과 보리차 상차림 고화질 실사"}, "sr_passport_travel_hd": {"dataUrl": "photos/sr_passport_travel_hd.jpg", "label": "캐리어와 네이비 여권 케이스를 챙겨 해외 출국을 준비하는 책상 고화질 실사"}, "sr_powerbank_bag_hd": {"dataUrl": "photos/sr_powerbank_bag_hd.jpg", "label": "투명 지퍼백에 개별 밀봉한 보조배터리와 기내 백팩 준비 고화질 실사"}, "sr_airport_cabin_hd": {"dataUrl": "photos/sr_airport_cabin_hd.jpg", "label": "비행기 창가 좌석 앞 주머니와 기내 수납 파우치 실사"}, "sr_sleep_clinic_hd": {"dataUrl": "photos/sr_sleep_clinic_hd.jpg", "label": "차분하고 쾌적한 수면다원검사 전용 병원 수면 검사실 고화질 실사"}, "sr_sleep_pillow_hd": {"dataUrl": "photos/sr_sleep_pillow_hd.jpg", "label": "경추를 받쳐주는 인체공학 베개와 은은한 조명의 숙면 침실 고화질 실사"}, "sr_winter_heater_hd": {"dataUrl": "photos/sr_winter_heater_hd.jpg", "label": "겨울철 아파트 거실 바닥에 둔 전기 난방가전과 에너지 관리 환경 고화질 실사"}, "sr_static_knit_hd": {"dataUrl": "photos/sr_static_knit_hd.jpg", "label": "겨울 니트와 순면 이너 티셔츠, 핸드크림으로 정전기를 관리하는 실사"}, "sr_kettle_clean_hd": {"dataUrl": "photos/sr_kettle_clean_hd.jpg", "label": "구연산과 레몬으로 물때 없이 말끔하게 관리한 스테인리스 전기포트 고화질 실사"}, "sr_parking_bank_hd": {"dataUrl": "photos/sr_parking_bank_hd.jpg", "label": "통장·계산기·스마트폰으로 비상금 파킹통장 한도를 점검하는 책상 고화질 실사"}, "ts_hd_plan_week_34": {"dataUrl": "photos/ts_hd_plan_week_34.jpg", "label": "주간 달력과 플래너로 2027년 공휴일·대체공휴일 일정을 표시하는 실사"}, "ts_hd_asian_plan_31": {"dataUrl": "photos/ts_hd_asian_plan_31.jpg", "label": "노트북과 캘린더로 황금연휴 연차 휴가 계획을 세우는 실사"}, "ts_hd_desk_coffee_58": {"dataUrl": "photos/ts_hd_desk_coffee_58.jpg", "label": "커피 한 잔과 함께 새해 일정과 여행 계획을 정리하는 책상 실사"}, "ts_hd_desk_minimal_59": {"dataUrl": "photos/ts_hd_desk_minimal_59.jpg", "label": "미니멀하게 정돈된 작업 공간에서 월별 휴일 달력을 점검하는 실사"}, "ts_hd_tax_desk_01": {"dataUrl": "photos/ts_hd_tax_desk_01.jpg", "label": "노트북·서류·펜으로 연말정산 간소화 일정과 자료를 정리하는 책상 실사"}, "ts_hd_tax_receipt_07": {"dataUrl": "photos/ts_hd_tax_receipt_07.jpg", "label": "영수증과 세무 서류를 하나씩 대조하며 누락 항목을 점검하는 실사"}, "ts_hd_tax_review_06": {"dataUrl": "photos/ts_hd_tax_review_06.jpg", "label": "노트북 화면과 서류로 연말정산 공제 내역을 꼼꼼히 검토하는 실사"}, "ts_hd_tax_calc_02": {"dataUrl": "photos/ts_hd_tax_calc_02.jpg", "label": "계산기와 세무 문서로 환급 예상액을 확인하는 실사"}, "ts_hd_career_doc_33": {"dataUrl": "photos/ts_hd_career_doc_33.jpg", "label": "근로계약서와 급여 명세 기준을 확인하는 직장인 책상 실사"}, "ts_hd_asian_work_29": {"dataUrl": "photos/ts_hd_asian_work_29.jpg", "label": "사무실 책상에서 노트북으로 새해 급여와 업무 일정을 점검하는 직장인 실사"}, "ts_hd_tax_budget_08": {"dataUrl": "photos/ts_hd_tax_budget_08.jpg", "label": "가계부 노트와 계산기로 월급 실수령액과 4대보험 공제를 계산하는 실사"}, "ts_hd_doc_check_50": {"dataUrl": "photos/ts_hd_doc_check_50.jpg", "label": "계약 서류 항목과 숫자를 펜으로 체크하는 실사"}, "ts_hd_car_cockpit_66": {"dataUrl": "photos/ts_hd_car_cockpit_66.jpg", "label": "운전석에서 안전운전과 면허 갱신 일정을 점검하는 차량 실내 실사"}, "ts_hd_car_smartkey_46": {"dataUrl": "photos/ts_hd_car_smartkey_46.jpg", "label": "자동차 스마트키와 운전 관리 서류를 함께 둔 실사"}, "ts_hd_car_dash_55": {"dataUrl": "photos/ts_hd_car_dash_55.jpg", "label": "출발 전 깔끔하게 정돈된 자동차 계기판과 대시보드 실사"}, "ts_hd_car_road_14": {"dataUrl": "photos/ts_hd_car_road_14.jpg", "label": "겨울 맑은 도심을 달리는 승용차와 도로 전경 실사"}, "ts_hd_desk_glasses_57": {"dataUrl": "photos/ts_hd_desk_glasses_57.jpg", "label": "안경과 수첩을 두고 해외 출국 여권 유효기간을 확인하는 책상 실사"}, "ts_hd_sign_blue_49": {"dataUrl": "photos/ts_hd_sign_blue_49.jpg", "label": "온라인 민원 신청 서류와 체크 항목을 정리하는 실사"}, "ts_hd_sign_clean_51": {"dataUrl": "photos/ts_hd_sign_clean_51.jpg", "label": "여권 수령 전 구비 서류와 신분증을 점검하는 깔끔한 데스크 실사"}, "ts_hd_desk_white_38": {"dataUrl": "photos/ts_hd_desk_white_38.jpg", "label": "출국 전 전자기기·충전 케이블·소지품을 깔끔히 분류한 책상 실사"}, "ts_hd_tablet_mug_28": {"dataUrl": "photos/ts_hd_tablet_mug_28.jpg", "label": "기내에서 사용할 태블릿과 휴대 소품을 정돈한 여행 준비 실사"}, "ts_hd_house_key_10": {"dataUrl": "photos/ts_hd_house_key_10.jpg", "label": "집 열쇠와 임대차·대출 서류로 주택자금 공제 요건을 확인하는 실사"}, "ts_hd_house_model_09": {"dataUrl": "photos/ts_hd_house_model_09.jpg", "label": "주택 모형과 계산기로 전세대출·주담대 공제 한도를 계산하는 실사"}, "ts_hd_house_hand_11": {"dataUrl": "photos/ts_hd_house_hand_11.jpg", "label": "내 집 마련과 주거 금융 계획을 점검하는 손과 주택 모형 실사"}, "ts_hd_apt_ext_13": {"dataUrl": "photos/ts_hd_apt_ext_13.jpg", "label": "맑은 하늘 아래 깔끔한 한국 아파트 단지 전경 실사"}, "ts_hd_senior_tea_44": {"dataUrl": "photos/ts_hd_senior_tea_44.jpg", "label": "따뜻한 차를 두고 노후 연금과 기초연금 서류를 함께 살펴보는 실사"}, "ts_hd_consult_doc_52": {"dataUrl": "photos/ts_hd_consult_doc_52.jpg", "label": "연금 수급 자격과 소득인정액 안내 문서를 상담하며 확인하는 실사"}, "ts_hd_home_dining_40": {"dataUrl": "photos/ts_hd_home_dining_40.jpg", "label": "따뜻한 거실 식탁에서 가족과 노후 재무 계획을 상의하는 실사"}, "ts_hd_family_young_64": {"dataUrl": "photos/ts_hd_family_young_64.jpg", "label": "거실에서 어린 자녀와 함께 시간을 보내는 젊은 부모 가족 실사"}, "ts_hd_family_home_63": {"dataUrl": "photos/ts_hd_family_home_63.jpg", "label": "따뜻한 집 안에서 가족 돌봄과 휴직 계획을 함께 나누는 실사"}, "ts_hd_family_sofa_62": {"dataUrl": "photos/ts_hd_family_sofa_62.jpg", "label": "소파에 앉아 자녀와 여유롭게 대화하는 가정 일상 실사"}, "ts_hd_family_laptop_61": {"dataUrl": "photos/ts_hd_family_laptop_61.jpg", "label": "집에서 노트북으로 고용24 육아휴직급여 신청을 확인하는 부모 실사"}, "ts_hd_mobile_sun_23": {"dataUrl": "photos/ts_hd_mobile_sun_23.jpg", "label": "햇살 드는 창가에서 스마트폰으로 통신비 미환급액을 조회하는 실사"}, "ts_hd_mobile_tab_25": {"dataUrl": "photos/ts_hd_mobile_tab_25.jpg", "label": "스마트폰과 태블릿으로 통신 요금제와 부가서비스를 점검하는 실사"}, "ts_hd_sim_tray_21": {"dataUrl": "photos/ts_hd_sim_tray_21.jpg", "label": "스마트폰과 유심 트레이를 두고 번호이동 정산 내역을 확인하는 실사"}, "ts_hd_mobile_home_26": {"dataUrl": "photos/ts_hd_mobile_home_26.jpg", "label": "집에서 모바일 앱으로 유료 부가서비스와 소액결제 내역을 정리하는 실사"}, "ts_hd_apt_living_41": {"dataUrl": "photos/ts_hd_apt_living_41.jpg", "label": "아침 햇살이 드는 쾌적한 아파트 거실과 숙면 후 상쾌한 실내 실사"}, "ts_hd_desk_calm_37": {"dataUrl": "photos/ts_hd_desk_calm_37.jpg", "label": "낮 동안 집중력을 유지하는 깔끔한 휴식·업무 공간 실사"}, "ts_hd_plan_glass_35": {"dataUrl": "photos/ts_hd_plan_glass_35.jpg", "label": "안경과 노트북·수첩으로 자녀 교육비 세액공제 한도를 계산하는 실사"}, "ts_hd_desk_note_36": {"dataUrl": "photos/ts_hd_desk_note_36.jpg", "label": "책상 위 필기 노트와 계산기로 연간 학원비 지출을 정리하는 실사"}, "ts_hd_sign_desk_43": {"dataUrl": "photos/ts_hd_sign_desk_43.jpg", "label": "교육비 납입증명서와 제출 서류를 깔끔하게 챙기는 책상 실사"}, "ts_hd_desk_note_60": {"dataUrl": "photos/ts_hd_desk_note_60.jpg", "label": "맞벌이 교육비 공제 항목을 꼼꼼히 정리하는 노트 실사"}, "ts_hd_piggy_save_39": {"dataUrl": "photos/ts_hd_piggy_save_39.jpg", "label": "저금통과 노후 연금 추납 손익을 계산하는 재무 책상 실사"}, "ts_hd_tablet_tea_27": {"dataUrl": "photos/ts_hd_tablet_tea_27.jpg", "label": "취침 전 따뜻한 무카페인 차 한 잔과 편안한 저녁 휴식 실사"}}, "pexels": {"39338456": {"dataUrl": "https://images.pexels.com/photos/39338456/pexels-photo-39338456.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "싱크대 옆 조리대 위 무선 전기포트와 수전"}, "1271940": {"dataUrl": "https://images.pexels.com/photos/1271940/pexels-photo-1271940.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "창가 주방에서 커피·차 준비 전 관리하는 주전자와 기기"}, "4682110": {"dataUrl": "https://images.pexels.com/photos/4682110/pexels-photo-4682110.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "전자레인지가 설치된 밝고 정돈된 가정 주방"}, "8290093": {"dataUrl": "https://images.pexels.com/photos/8290093/pexels-photo-8290093.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "천연 레몬 즙과 스팀으로 기름때·냄새 제거 준비"}, "18071814": {"dataUrl": "https://images.pexels.com/photos/18071814/pexels-photo-18071814.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "전자레인지 옆 깔끔하게 유지되는 주방 소형 가전"}, "20142092": {"dataUrl": "https://images.pexels.com/photos/20142092/pexels-photo-20142092.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "노트북과 장부로 연금개혁 요율 인상 전후 추납 원금 비교"}, "6972631": {"dataUrl": "https://images.pexels.com/photos/6972631/pexels-photo-6972631.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "가정에서 노후 연금 수령액과 납부 계획을 함께 상의하는 부부"}, "12357530": {"dataUrl": "https://images.pexels.com/photos/12357530/pexels-photo-12357530.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "노후 연금 가입 기간을 꾸준히 채워가는 장기 저축 습관"}, "6693646": {"dataUrl": "https://images.pexels.com/photos/6693646/pexels-photo-6693646.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "통장 금리 구간과 우대조건 내역을 대조해 보는 금융 정리"}, "11009960": {"dataUrl": "https://images.pexels.com/photos/11009960/pexels-photo-11009960.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스마트폰 뱅킹과 카드로 수시입출금 비상금 이체 관리"}, "8478228": {"dataUrl": "https://images.pexels.com/photos/8478228/pexels-photo-8478228.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "자동차 보닛을 열고 12V 배터리 단자와 접지 위치 점검"}, "8985458": {"dataUrl": "https://images.pexels.com/photos/8985458/pexels-photo-8985458.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "한파 아침 시동 불량 시 엔진룸과 배터리 연결 확인"}, "8985969": {"dataUrl": "https://images.pexels.com/photos/8985969/pexels-photo-8985969.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "차량 정비 상태에서 배터리 충전 및 전압 점검"}, "3825008": {"dataUrl": "https://images.pexels.com/photos/3825008/pexels-photo-3825008.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울 한파 눈길 안전 주행으로 배터리 충분히 충전하기"}, "35612805": {"dataUrl": "https://images.pexels.com/photos/35612805/pexels-photo-35612805.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울 주행 전 승용차 타이어 외관 및 압력 점검"}, "7403875": {"dataUrl": "https://images.pexels.com/photos/7403875/pexels-photo-7403875.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울 도로 주행 전 TPMS 경고등 해제 및 안전 운전"}, "36556346": {"dataUrl": "https://images.pexels.com/photos/36556346/pexels-photo-36556346.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "정차 냉간 상태에서 점검하는 승용차 타이어와 트레드"}, "18932546": {"dataUrl": "https://images.pexels.com/photos/18932546/pexels-photo-18932546.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "습기 차기 쉬운 어두운 창가 결로 상태"}, "35633289": {"dataUrl": "https://images.pexels.com/photos/35633289/pexels-photo-35633289.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울철 베란다 외벽과 창틀 모서리 환기 점검"}, "13242088": {"dataUrl": "https://images.pexels.com/photos/13242088/pexels-photo-13242088.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "물기 제거 후 창문을 열어 실내 습기 완전히 말리기"}, "32046769": {"dataUrl": "https://images.pexels.com/photos/32046769/pexels-photo-32046769.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "가구 5cm 이상 띄우고 햇빛 통풍 시키는 쾌적한 베란다"}, "5591640": {"dataUrl": "https://images.pexels.com/photos/5591640/pexels-photo-5591640.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "흰 상의를 세탁기에 분리 세탁하기 위해 분류하는 모습"}, "28576623": {"dataUrl": "https://images.pexels.com/photos/28576623/pexels-photo-28576623.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "얼룩 없이 맑은 화이트 톤을 되찾은 깔끔한 흰 셔츠"}, "8889703": {"dataUrl": "https://images.pexels.com/photos/8889703/pexels-photo-8889703.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "햇볕 아래 통풍시키며 보송하게 건조하는 흰 옷"}, "8141960": {"dataUrl": "https://images.pexels.com/photos/8141960/pexels-photo-8141960.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "타일 바닥과 벽 줄눈이 정갈하게 관리된 욕실"}, "6587851": {"dataUrl": "https://images.pexels.com/photos/6587851/pexels-photo-6587851.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "백시멘트 줄눈 손상 없이 관리하는 샤워 부스 타일"}, "19991812": {"dataUrl": "https://images.pexels.com/photos/19991812/pexels-photo-19991812.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "물기 제거 후 분홍 물때 없이 뽀송한 세면대 욕실"}, "5591933": {"dataUrl": "https://images.pexels.com/photos/5591933/pexels-photo-5591933.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "냉장고 도어 고무패킹과 표면을 부드러운 천으로 닦는 모습"}, "8805274": {"dataUrl": "https://images.pexels.com/photos/8805274/pexels-photo-8805274.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "해동 작업을 위해 냉장고 문을 열고 식품 정리하기"}, "9031976": {"dataUrl": "https://images.pexels.com/photos/9031976/pexels-photo-9031976.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "공간 70% 비율에 맞춰 깔끔하게 수납한 냉장고 내부"}, "4846458": {"dataUrl": "https://images.pexels.com/photos/4846458/pexels-photo-4846458.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "아침 기상 후 이불을 젖혀 매트리스 수분을 건조시키는 모습"}, "28536452": {"dataUrl": "https://images.pexels.com/photos/28536452/pexels-photo-28536452.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "햇볕과 통풍으로 습기를 날리는 깔끔한 침구"}, "34185861": {"dataUrl": "https://images.pexels.com/photos/34185861/pexels-photo-34185861.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "카페인 자극 없이 속을 달래는 따뜻한 허브차 한 잔"}, "34271013": {"dataUrl": "https://images.pexels.com/photos/34271013/pexels-photo-34271013.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "식후 3시간 여유를 두고 마시는 따뜻한 무카페인 차"}, "8178597": {"dataUrl": "https://images.pexels.com/photos/8178597/pexels-photo-8178597.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "위산 자극을 줄이는 순한 잎차와 편안한 저녁 루틴"}, "15913503": {"dataUrl": "https://images.pexels.com/photos/15913503/pexels-photo-15913503.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "연어·아보카도·채소가 담긴 불포화지방 균형 식단"}, "15913467": {"dataUrl": "https://images.pexels.com/photos/15913467/pexels-photo-15913467.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "포화지방을 줄이고 식이섬유를 늘린 한 끼 포케 식단"}, "11654303": {"dataUrl": "https://images.pexels.com/photos/11654303/pexels-photo-11654303.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "신선 채소와 아보카도로 구성한 혈관 건강 식탁"}, "19569232": {"dataUrl": "https://images.pexels.com/photos/19569232/pexels-photo-19569232.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울 아침 유리창 없는 야외에서 맑은 햇빛 쬐기 산책"}, "17891283": {"dataUrl": "https://images.pexels.com/photos/17891283/pexels-photo-17891283.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "식사 직후 섭취를 위해 식탁 위에 챙겨 둔 비타민 보충제"}, "17820733": {"dataUrl": "https://images.pexels.com/photos/17820733/pexels-photo-17820733.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "오일과 함께 흡수되는 지용성 비타민D 연질 캡슐"}, "33175667": {"dataUrl": "https://images.pexels.com/photos/33175667/pexels-photo-33175667.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "노트북·계산기·보고서 재무 분석 데스크"}, "8296948": {"dataUrl": "https://images.pexels.com/photos/8296948/pexels-photo-8296948.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "문서 폴더와 계산기로 연말 정산 내역 점검"}, "7948036": {"dataUrl": "https://images.pexels.com/photos/7948036/pexels-photo-7948036.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스마트폰 계산기와 수첩 세액 시뮬레이션"}, "7414218": {"dataUrl": "https://images.pexels.com/photos/7414218/pexels-photo-7414218.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "지출 내역표와 계산기로 가계 예산 정리"}, "6694916": {"dataUrl": "https://images.pexels.com/photos/6694916/pexels-photo-6694916.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "가계 장부와 현금·계산기 자산 확인"}, "6927337": {"dataUrl": "https://images.pexels.com/photos/6927337/pexels-photo-6927337.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "저축 플래너와 동전·계산기"}, "6779226": {"dataUrl": "https://images.pexels.com/photos/6779226/pexels-photo-6779226.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "재무 서류와 노트북 자산 관리"}, "9122014": {"dataUrl": "https://images.pexels.com/photos/9122014/pexels-photo-9122014.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "카드 결제와 공제 실적 관리"}, "7621140": {"dataUrl": "https://images.pexels.com/photos/7621140/pexels-photo-7621140.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스마트폰 간편결제 및 계좌 조회"}, "3943727": {"dataUrl": "https://images.pexels.com/photos/3943727/pexels-photo-3943727.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "장기 적금과 현금 자산 모으기"}, "8346226": {"dataUrl": "https://images.pexels.com/photos/8346226/pexels-photo-8346226.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "깨끗하게 세탁해 개어 둔 의류"}, "7790205": {"dataUrl": "https://images.pexels.com/photos/7790205/pexels-photo-7790205.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울 외투·코트 걸이와 난방 실내"}, "28576617": {"dataUrl": "https://images.pexels.com/photos/28576617/pexels-photo-28576617.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "정돈된 세탁실과 다림질된 흰 셔츠"}, "7703654": {"dataUrl": "https://images.pexels.com/photos/7703654/pexels-photo-7703654.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "건조대 빨래 접기와 의류 보관"}, "30474840": {"dataUrl": "https://images.pexels.com/photos/30474840/pexels-photo-30474840.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울철 자동차 휠·타이어 트레드 점검"}, "1921673": {"dataUrl": "https://images.pexels.com/photos/1921673/pexels-photo-1921673.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "주방 조리대 위 클래식 전기주전자"}, "4240993": {"dataUrl": "https://images.pexels.com/photos/4240993/pexels-photo-4240993.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "냉장고 내부 깔끔한 수납 정리"}, "15591111": {"dataUrl": "https://images.pexels.com/photos/15591111/pexels-photo-15591111.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "물기 없이 깨끗한 세면대와 욕실 타일"}, "19916745": {"dataUrl": "https://images.pexels.com/photos/19916745/pexels-photo-19916745.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "청결하게 관리된 욕실 세면대 및 거울"}, "38480605": {"dataUrl": "https://images.pexels.com/photos/38480605/pexels-photo-38480605.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "아침 햇살이 내리쬐는 공원 산책로"}, "35460207": {"dataUrl": "https://images.pexels.com/photos/35460207/pexels-photo-35460207.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "맑은 아침 공원 숲길 걷기"}, "15782638": {"dataUrl": "https://images.pexels.com/photos/15782638/pexels-photo-15782638.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "구운 연어와 채소 건강 식단"}, "28701120": {"dataUrl": "https://images.pexels.com/photos/28701120/pexels-photo-28701120.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "올리브오일과 신선 채소 샐러드 볼"}, "4563759": {"dataUrl": "https://images.pexels.com/photos/4563759/pexels-photo-4563759.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "유리 머그잔에 우려낸 따뜻한 허브차"}, "8178600": {"dataUrl": "https://images.pexels.com/photos/8178600/pexels-photo-8178600.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "햇살 창가에서 즐기는 편안한 무카페인 차"}, "36077581": {"dataUrl": "https://images.pexels.com/photos/36077581/pexels-photo-36077581.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스마트 실내 난방·절전 타이머 조절 화면"}, "7616651": {"dataUrl": "https://images.pexels.com/photos/7616651/pexels-photo-7616651.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "벽면 디지털 실내 온도조절기"}, "12644994": {"dataUrl": "https://images.pexels.com/photos/12644994/pexels-photo-12644994.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "라디에이터 난방 강도 조절 다이얼"}, "844874": {"dataUrl": "https://images.pexels.com/photos/844874/pexels-photo-844874.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "원목 마루 바닥 청소 중인 원형 로봇청소기"}, "7417506": {"dataUrl": "https://images.pexels.com/photos/7417506/pexels-photo-7417506.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스툴 위 은은한 수증기가 퍼지는 디자인 가습기"}, "7703664": {"dataUrl": "https://images.pexels.com/photos/7703664/pexels-photo-7703664.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "겨울 실내 빨래건조대와 보송한 의류"}, "7512975": {"dataUrl": "https://images.pexels.com/photos/7512975/pexels-photo-7512975.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "싱크대 하부장 깔끔한 음식물 정리 공간"}, "7545245": {"dataUrl": "https://images.pexels.com/photos/7545245/pexels-photo-7545245.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "거실 소파에서 대화하며 쉬시는 시니어 부부"}, "10278973": {"dataUrl": "https://images.pexels.com/photos/10278973/pexels-photo-10278973.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "정성스럽게 포장한 연말연시 효도 선물 상자"}, "6205591": {"dataUrl": "https://images.pexels.com/photos/6205591/pexels-photo-6205591.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "홈카페 에스프레소 탬핑 추출 준비"}, "7833021": {"dataUrl": "https://images.pexels.com/photos/7833021/pexels-photo-7833021.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "전자저울로 신선한 홀빈 원두 계량하기"}, "30238384": {"dataUrl": "https://images.pexels.com/photos/30238384/pexels-photo-30238384.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "소파 틈새 핸디 무선청소기 케어"}, "28485962": {"dataUrl": "https://images.pexels.com/photos/28485962/pexels-photo-28485962.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "커피 한 잔과 함께 태블릿으로 전자책 읽기"}, "6712481": {"dataUrl": "https://images.pexels.com/photos/6712481/pexels-photo-6712481.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "태블릿 위 스타일러스 펜 손필기 학습"}, "8030178": {"dataUrl": "https://images.pexels.com/photos/8030178/pexels-photo-8030178.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스팀 살균 후 말끔하게 걸어둔 정장 셔츠"}, "29461930": {"dataUrl": "https://images.pexels.com/photos/29461930/pexels-photo-29461930.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "스팀·컨벡션 오븐으로 홈베이킹 구워내기"}, "18156191": {"dataUrl": "https://images.pexels.com/photos/18156191/pexels-photo-18156191.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "고급 기계식 키보드와 마우스 데스크 패드"}, "28350926": {"dataUrl": "https://images.pexels.com/photos/28350926/pexels-photo-28350926.jpeg?auto=compress&cs=tinysrgb&w=1600", "label": "생산성을 높이는 깔끔한 와이드 모니터 책상"}}};
 
     window.DEFAULT_INITIAL_VIEW = "writer";
 
@@ -2747,9 +2680,12 @@ function getDefaultSourceNote(keyword, category) {
   if (s.match(/부모급여|아동수당|행복출산|복지로/i)) return '보건복지부 · 복지로';
   if (s.match(/국민연금|추납|노령연금/i)) return '국민연금공단(NPS)';
   if (s.match(/알뜰폰|번호이동|유심/i)) return '과기부 알뜰폰허브 · KTOA';
+  if (s.match(/공휴일|대체공휴일|달력/)) return '우주항공청 · 법제처';
+  if (s.match(/운전면허|적성검사/)) return '한국도로교통공단 안전운전 통합민원';
+  if (s.match(/여권/)) return '외교부 여권안내 · 정부24';
+  if (s.match(/보조배터리|기내|비행기/)) return '국토교통부 · 항공사 공식 규정';
   if (s.match(/최저임금|육아휴직|고용24|단기/)) return '고용노동부 · 고용24';
   if (s.match(/기초연금/)) return '보건복지부 · 복지로';
-  if (s.match(/자동차세|위택스|이택스/)) return '행정안전부 위택스 · 지자체';
   if (s.match(/통신비|스마트초이스|부가서비스/)) return '한국통신사업자연합회(스마트초이스)';
   if (s.match(/전기요금|누진제|온풍기/)) return '한국전력공사(KEPCO)';
   if (s.match(/독감|노로바이러스|수면다원검사|수면무호흡|역류성식도염|콜레스테롤|LDL|비타민D|건강검진/)) return '질병관리청 · 보건복지부';
@@ -2775,222 +2711,919 @@ function loadImageElement(src) {
   });
 }
 
-const STORAGE_USED_PHOTOS_KEY = 'giraffe_search_used_photos_v1';
+const STORAGE_USED_PHOTOS_KEY = 'giraffe_search_used_photos_v2';
 const MANUAL_SLOT_OVERRIDES = {}; // { [kwNorm]: { [slotIdx]: photoId } }
 let GLOBAL_PHOTO_ALLOC_CACHE = { sig: '', plan: null };
 
 const PUBLISHED_USED_PHOTO_META = {
-  // 2026-12-02 ~ 12-06 Newly Published Posts Archive (Strictly Excluded)
-  'photos/nhis_refund_mobile_kr.jpg': { postTitle: '건강보험료환급금조회 (224506224334)', postDate: '2026-12-06' },
-  'cc0:nhis_refund_mobile_kr': { postTitle: '건강보험료환급금조회 (224506224334)', postDate: '2026-12-06' },
-  'photos/res_naeil_card_app.jpg': { postTitle: '국민내일배움카드신청 (224506019149)', postDate: '2026-12-06' },
-  'cc0:res_naeil_card_app': { postTitle: '국민내일배움카드신청 (224506019149)', postDate: '2026-12-06' },
-  'photos/res_naeil_card_form.jpg': { postTitle: '국민내일배움카드신청 (224506019149)', postDate: '2026-12-06' },
-  'cc0:res_naeil_card_form': { postTitle: '국민내일배움카드신청 (224506019149)', postDate: '2026-12-06' },
-  'photos/housing_pension_home_kr.jpg': { postTitle: '주택연금수령액계산 (224505195823)', postDate: '2026-12-05' },
-  'cc0:housing_pension_home_kr': { postTitle: '주택연금수령액계산 (224505195823)', postDate: '2026-12-05' },
-  'photos/onnuri_market_pay.jpg': { postTitle: '온누리상품권할인구매 (224505004135)', postDate: '2026-12-05' },
-  'cc0:onnuri_market_pay': { postTitle: '온누리상품권할인구매 (224505004135)', postDate: '2026-12-05' },
-  'photos/mortgage_prepayment_fee_kr.jpg': { postTitle: '중도상환수수료면제조건 (224504372488)', postDate: '2026-12-04' },
-  'cc0:mortgage_prepayment_fee_kr': { postTitle: '중도상환수수료면제조건 (224504372488)', postDate: '2026-12-04' },
-  'photos/confirmed_date_lease_kr.jpg': { postTitle: '전입신고인터넷신청 (224504114188)', postDate: '2026-12-04' },
-  'cc0:confirmed_date_lease_kr': { postTitle: '전입신고인터넷신청 (224504114188)', postDate: '2026-12-04' },
-  'photos/monthly_rent_tax_credit_kr.jpg': { postTitle: '계약갱신청구권행사방법 (224502775952)', postDate: '2026-12-03' },
-  'cc0:monthly_rent_tax_credit_kr': { postTitle: '계약갱신청구권행사방법 (224502775952)', postDate: '2026-12-03' },
-  'photos/newborn_housing_loan_kr.jpg': { postTitle: '신생아특례대출조건 (224502479806)', postDate: '2026-12-03' },
-  'cc0:newborn_housing_loan_kr': { postTitle: '신생아특례대출조건 (224502479806)', postDate: '2026-12-03' },
-  'photos/dividend_stock_calendar_kr.jpg': { postTitle: '배당주연말배당기준일 (224501879828)', postDate: '2026-12-02' },
-  'cc0:dividend_stock_calendar_kr': { postTitle: '배당주연말배당기준일 (224501879828)', postDate: '2026-12-02' },
-  'photos/costco_membership_card_kr.jpg': { postTitle: '코스트코연회비할인카드 (224501220279)', postDate: '2026-12-02' },
-  'cc0:costco_membership_card_kr': { postTitle: '코스트코연회비할인카드 (224501220279)', postDate: '2026-12-02' },
-  'photos/flu_vaccine_clinic.jpg': { postTitle: '독감예방접종 (기존 사용 제외)', postDate: '2026-12-01' },
-  'cc0:flu_vaccine_clinic': { postTitle: '독감예방접종 (기존 사용 제외)', postDate: '2026-12-01' },
-  // Low-res 600px legacy images replaced by 1200px Pexels:
-  'photos/condensation_window.jpg': '저해상도 대체 제외',
-  'photos/ind_burnt_stain.jpg': '저해상도 대체 제외',
-  'photos/ind_scraper_tool.jpg': '저해상도 대체 제외',
-  'photos/ind_soak_pack.jpg': '저해상도 대체 제외',
-  'photos/kettle_limescale_inside.jpg': '저해상도 대체 제외',
-  'photos/kettle_power_base_sep.jpg': '저해상도 대체 제외',
-  'photos/kettle_citric_prep.jpg': '저해상도 대체 제외',
-  'photos/car_battery_jumper.jpg': '저해상도 대체 제외',
-
-  'photos/silson24_hospital_receipt_kr.jpg': { postTitle: '금융위 실손24 앱 1분 터치 보험금 자동 청구 5단계 (224500872861)', postDate: '2026-12-02' },
-  'cc0:silson24_hospital_receipt_kr': { postTitle: '금융위 실손24 앱 1분 터치 보험금 자동 청구 5단계 (224500872861)', postDate: '2026-12-02' },
-  'photos/us_stock_tax_saving_kr.jpg': { postTitle: '미국주식양도소득세절세 T+2일 연 250만 원 비과세 손익통산 (224500451819)', postDate: '2026-12-01' },
-  'cc0:us_stock_tax_saving_kr': { postTitle: '미국주식양도소득세절세 T+2일 연 250만 원 비과세 손익통산 (224500451819)', postDate: '2026-12-01' },
-  'photos/travel_card_exchange_kr.jpg': { postTitle: '트래블로그트래블월렛비교 100% 환율우대 & 해외 ATM 수수료 면제 (224500185558)', postDate: '2026-12-01' },
-  'cc0:travel_card_exchange_kr': { postTitle: '트래블로그트래블월렛비교 100% 환율우대 & 해외 ATM 수수료 면제 (224500185558)', postDate: '2026-12-01' },
-  'photos/climate_kpass_transit_kr.jpg': { postTitle: '기후동행카드청년할인신청 월 55,000원 무제한 충전 & 사후환급법 (224499904951)', postDate: '2026-12-01' },
-  'cc0:climate_kpass_transit_kr': { postTitle: '기후동행카드청년할인신청 월 55,000원 무제한 충전 & 사후환급법 (224499904951)', postDate: '2026-12-01' },
-  'photos/naver_plus_membership_kr.jpg': { postTitle: '네이버플러스멤버십혜택 월 4,900원 넷플릭스 무료 관람 & 패밀리 공유 (224498977619)', postDate: '2026-12-01' },
-  'cc0:naver_plus_membership_kr': { postTitle: '네이버플러스멤버십혜택 월 4,900원 넷플릭스 무료 관람 & 패밀리 공유 (224498977619)', postDate: '2026-12-01' },
-  'photos/nhis_dependent_family_kr.jpg': { postTitle: '건강보험피부양자자격조건 연소득 2,000만 원·재산과표 5.4억 기준 (224498730541)', postDate: '2026-11-30' },
-  'photos/mnuri_culture_card_kr.jpg': { postTitle: '문화누리카드잔액조회 안 하면 12월 31일 전액 자동 소멸 (224498287488)', postDate: '2026-11-30' },
-  'photos/dormant_deposit_lookup_kr.jpg': { postTitle: '휴면예금찾아줌조회 안 하면 내 통장 돈 그냥 잠듭니다 (224497383226)', postDate: '2026-11-29' },
-  'photos/car_tax_wetax_kr.jpg': { postTitle: '자동차세연납신청 안 하면 매년 세금 다 냅니다 (224497119978)', postDate: '2026-11-29' },
-  'cc0:hidden_insurance_check': '숨은보험금찾기조회 (기발행)',
-  'cc0:res_glucometer_kit': '혈당스파이크증상 (기발행)',
-  'cc0:health_blood_walk': '혈당스파이크증상 (기발행)',
-  'cc0:health_fasting_tea': '혈당스파이크증상 (기발행)',
-  'cc0:card_point_cashout_kr': '신용카드소멸포인트조회 (기발행)',
-  'cc0:res_car_smartkey_bat': '스마트키 건전지 단품 (문맥 부적합 제외)',
-  'cc0:credit_desk': '서구권 인물 스톡 (문맥 부적합 제외)',
-  'cc0:unemp_desk': '서구권 인물 스톡 (문맥 부적합 제외)',
-  'cc0:res_dehum_living': '구형 제습기 단품 (문맥 부적합 제외)',
-  'cc0:res_bath_squeegee_tile': '욕실 배수구 단품 (문맥 부적합 제외)',
-  'cc0:res_baby_feeding': '서구권 영아 클로즈업 (문맥 부적합 제외)',
-  'cc0:res_moving_boxes_room': '서구권 카펫 방 스톡 (문맥 부적합 제외)',
-  'cc0:res_glasses_case': '안경케이스 단품 (문맥 부적합 제외)',
-  'cc0:res_glasses_pink_cloth': '서구권 인물 안경 스톡 (문맥 부적합 제외)',
-  'cc0:car_tire_pressure': '수동 게이지 단품 (문맥 부적합 제외)',
-  'cc0:micro_door_open_vent': '서구권 인물 전자레인지 스톡 (문맥 부적합 제외)',
-  'cc0:micro_lemon_vinegar_prep': '초록수세미 포함 컷 (문맥 부적합 제외)',
-  'cc0:phone_usim_tray': '통신비선택약정25할인 (기발행)',
-  'cc0:res_kepco_bill': '한전에너지캐시백신청 (기발행)',
-  'cc0:res_elec_meter_box': '한전에너지캐시백신청 (기발행)',
-  'cc0:sev_irp': '개인형IRP세액공제 (기발행)',
-  'cc0:sev_calc': '연말정산미리보기 (기발행)',
-  'cc0:res_windmill_calendar': '연말정산미리보기 (기발행)',
-  'cc0:gas_meter_box': '도시가스절약캐시백 (기발행)',
-  'cc0:hometown_apples': '고향사랑기부제연말정산 (기발행)',
-  'cc0:res_krw_50000': '청년미래적금 (기발행)',
-  'cc0:housing_sub_passbook': '주택청약종합저축금리 (기발행)',
-  'cc0:kr_lease_contract_desk': '주택임대차신고방법 (기발행)',
-  'cc0:jeonse_special_clause': '주택임대차신고방법 (기발행)',
-  'cc0:jeonse_mobile_check': '주택임대차신고방법 (기발행)',
-  'cc0:jeonse_registry_papers': '주택임대차신고방법 (기발행)',
-  'cc0:rent_keys1': '전월세·임대차계약 (기발행)',
-  'cc0:isa_kr_mobile_desk': 'ISA계좌장단점 (기발행)',
-  'cc0:isa_kr_netting_calc': 'ISA계좌장단점 (기발행)',
-  'cc0:isa_kr_etf_mobile': 'ISA계좌장단점 (기발행)',
-  'cc0:isa_kr_pension_calc': 'ISA계좌장단점 (기발행)',
-  'cc0:walk_kr_park_brisk': '걷기운동다이어트 (기발행)',
-  'cc0:walk_park1': '걷기운동다이어트 (기발행)',
-  'cc0:walk_park2': '걷기운동다이어트 (기발행)',
-  'cc0:walk_calf_wall_stretch': '걷기운동다이어트 (기발행)',
-  'cc0:neck_side_posture_kr': '거북목교정운동 (기발행)',
-  'cc0:desk_stand1': '거북목교정운동 (기발행)',
-  'cc0:neck_chintuck_2step': '거북목교정운동 (기발행)',
-  'cc0:neck_ortho_spine_kr': '거북목교정운동 (기발행)',
-  'cc0:kpass_seoul1': 'K패스교통카드신청 (기발행)',
-  'cc0:kpass_gate1': 'K패스교통카드신청 (기발행)',
-  'cc0:kpass_card_tag_kr': 'K패스교통카드신청 (기발행)',
-  'cc0:kpass_train2': 'K패스교통카드신청 (기발행)',
-  'cc0:rent_kr_apt_exterior': '월세세액공제조건 (기발행)',
-  'cc0:rent_tax_receipt': '월세세액공제조건 (기발행)',
-  'cc0:rent_hometax_laptop': '월세세액공제조건 (기발행)',
-  'cc0:rent_studio_interior': '월세세액공제조건 (기발행)',
-  'cc0:unemp_laptop': '실업급여신청방법 (기발행)',
-  'cc0:unemp_resume': '실업급여신청방법 (기발행)',
-  'cc0:unemp_mobile': '실업급여신청방법 (기발행)',
-  'cc0:unemp_contract': '실업급여신청방법 (기발행)',
-  'cc0:youth_nh_term_done': '청년도약계좌중도해지 (기발행)',
-  'cc0:youth_nh_special_term': '청년도약계좌중도해지 (기발행)',
-  'cc0:youth_app': '청년도약계좌중도해지 (기발행)',
-  'cc0:youth_sign': '청년도약계좌중도해지 (기발행)',
-  'cc0:youth_coins': '청년도약계좌중도해지 (기발행)',
-  'cc0:youth_piggy': '청년도약계좌중도해지 (기발행)',
-  'cc0:juhyu_cafe': '주휴수당계산법 (기발행)',
-  'cc0:juhyu_barista': '주휴수당계산법 (기발행)',
-  'cc0:juhyu_chart': '주휴수당계산법 (기발행)',
-  'cc0:juhyu_notes': '주휴수당계산법 (기발행)',
-  'cc0:money_card': '신용점수올리는법 (기발행)',
-  'cc0:credit_tap': '신용점수올리는법 (기발행)',
-  'cc0:fin_calc': '신용점수올리는법·청년도약 (기발행)',
-  'cc0:fin_laptop': '청년도약계좌중도해지 (기발행)',
-  'cc0:credit_work': '신용점수올리는법 (기발행)',
-  'cc0:tumbler_brush': '텀블러물때제거 (기발행)',
-  'cc0:tumbler_kit': '텀블러물때제거 (기발행)',
-  'cc0:tumbler_soap': '텀블러물때제거 (기발행)',
-  'cc0:tumbler_steel': '텀블러물때제거 (기발행)',
-  'cc0:tumbler_wood': '텀블러물때제거 (기발행)',
-  'airfryer:0': '에어프라이어기름때 (기발행)',
-  'airfryer:1': '에어프라이어기름때 (기발행)',
-  'eitc:0': '근로장려금 (기발행)',
-  'sink:0': '싱크대하수구냄새 (기발행)',
-  'sink:1': '싱크대하수구냄새 (기발행)',
-  'sink:2': '싱크대하수구냄새 (기발행)',
-  'sink:3': '싱크대하수구냄새 (기발행)',
-  'cc0:sink_faucet_rinse': '싱크대하수구냄새 (기발행)',
-  'cc0:sink_overflow_brush': '싱크대하수구냄새 (기발행)',
-  'dryer:0': '건조기청소 (기발행)',
-  'dryer:1': '건조기청소 (기발행)',
-  'dryer:2': '건조기청소 (기발행)',
-  'dryer:3': '건조기청소 (기발행)',
-  'cc0:dryer_filter_shade_dry': '건조기청소 (기발행)',
-  'cc0:dryer_humidity_sensor': '건조기청소 (기발행)',
-  'washer:0': '삼성세탁기청소 (기발행)',
-  'washer:1': '삼성세탁기청소 (기발행)',
-  'washer:2': '삼성세탁기청소 (기발행)',
-  'washer:3': '삼성세탁기청소 (기발행)',
-  'cc0:washer_control_panel': '삼성세탁기청소 (기발행)',
-  'cc0:ac_indoor': '시스템에어컨청소 (기발행)',
-  'cc0:ac_open': '시스템에어컨청소 (기발행)'
-
+  "photos/nhis_refund_mobile_kr.jpg": {
+    "postTitle": "건강보험료환급금조회 (224506224334)",
+    "postDate": "2026-12-06"
+  },
+  "cc0:nhis_refund_mobile_kr": {
+    "postTitle": "건강보험료환급금조회 (224506224334)",
+    "postDate": "2026-12-06"
+  },
+  "photos/res_naeil_card_app.jpg": {
+    "postTitle": "국민내일배움카드신청 (224506019149)",
+    "postDate": "2026-12-06"
+  },
+  "cc0:res_naeil_card_app": {
+    "postTitle": "국민내일배움카드신청 (224506019149)",
+    "postDate": "2026-12-06"
+  },
+  "photos/res_naeil_card_form.jpg": {
+    "postTitle": "국민내일배움카드신청 (224506019149)",
+    "postDate": "2026-12-06"
+  },
+  "cc0:res_naeil_card_form": {
+    "postTitle": "국민내일배움카드신청 (224506019149)",
+    "postDate": "2026-12-06"
+  },
+  "photos/housing_pension_home_kr.jpg": {
+    "postTitle": "주택연금수령액계산 (224505195823)",
+    "postDate": "2026-12-05"
+  },
+  "cc0:housing_pension_home_kr": {
+    "postTitle": "주택연금수령액계산 (224505195823)",
+    "postDate": "2026-12-05"
+  },
+  "photos/onnuri_market_pay.jpg": {
+    "postTitle": "온누리상품권할인구매 (224505004135)",
+    "postDate": "2026-12-05"
+  },
+  "cc0:onnuri_market_pay": {
+    "postTitle": "온누리상품권할인구매 (224505004135)",
+    "postDate": "2026-12-05"
+  },
+  "photos/mortgage_prepayment_fee_kr.jpg": {
+    "postTitle": "중도상환수수료면제조건 (224504372488)",
+    "postDate": "2026-12-04"
+  },
+  "cc0:mortgage_prepayment_fee_kr": {
+    "postTitle": "중도상환수수료면제조건 (224504372488)",
+    "postDate": "2026-12-04"
+  },
+  "photos/confirmed_date_lease_kr.jpg": {
+    "postTitle": "전입신고인터넷신청 (224504114188)",
+    "postDate": "2026-12-04"
+  },
+  "cc0:confirmed_date_lease_kr": {
+    "postTitle": "전입신고인터넷신청 (224504114188)",
+    "postDate": "2026-12-04"
+  },
+  "photos/monthly_rent_tax_credit_kr.jpg": {
+    "postTitle": "계약갱신청구권행사방법 (224502775952)",
+    "postDate": "2026-12-03"
+  },
+  "cc0:monthly_rent_tax_credit_kr": {
+    "postTitle": "계약갱신청구권행사방법 (224502775952)",
+    "postDate": "2026-12-03"
+  },
+  "photos/newborn_housing_loan_kr.jpg": {
+    "postTitle": "신생아특례대출조건 (224502479806)",
+    "postDate": "2026-12-03"
+  },
+  "cc0:newborn_housing_loan_kr": {
+    "postTitle": "신생아특례대출조건 (224502479806)",
+    "postDate": "2026-12-03"
+  },
+  "photos/dividend_stock_calendar_kr.jpg": {
+    "postTitle": "배당주연말배당기준일 (224501879828)",
+    "postDate": "2026-12-02"
+  },
+  "cc0:dividend_stock_calendar_kr": {
+    "postTitle": "배당주연말배당기준일 (224501879828)",
+    "postDate": "2026-12-02"
+  },
+  "photos/costco_membership_card_kr.jpg": {
+    "postTitle": "코스트코연회비할인카드 (224501220279)",
+    "postDate": "2026-12-02"
+  },
+  "cc0:costco_membership_card_kr": {
+    "postTitle": "코스트코연회비할인카드 (224501220279)",
+    "postDate": "2026-12-02"
+  },
+  "photos/flu_vaccine_clinic.jpg": {
+    "postTitle": "독감예방접종 (기존 사용 제외)",
+    "postDate": "2026-12-01"
+  },
+  "cc0:flu_vaccine_clinic": {
+    "postTitle": "독감예방접종 (기존 사용 제외)",
+    "postDate": "2026-12-01"
+  },
+  "photos/condensation_window.jpg": "저해상도 대체 제외",
+  "photos/ind_burnt_stain.jpg": "저해상도 대체 제외",
+  "photos/ind_scraper_tool.jpg": "저해상도 대체 제외",
+  "photos/ind_soak_pack.jpg": "저해상도 대체 제외",
+  "photos/kettle_limescale_inside.jpg": "저해상도 대체 제외",
+  "photos/kettle_power_base_sep.jpg": "저해상도 대체 제외",
+  "photos/kettle_citric_prep.jpg": "저해상도 대체 제외",
+  "photos/car_battery_jumper.jpg": "저해상도 대체 제외",
+  "photos/silson24_hospital_receipt_kr.jpg": {
+    "postTitle": "금융위 실손24 앱 1분 터치 보험금 자동 청구 5단계 (224500872861)",
+    "postDate": "2026-12-02"
+  },
+  "cc0:silson24_hospital_receipt_kr": {
+    "postTitle": "금융위 실손24 앱 1분 터치 보험금 자동 청구 5단계 (224500872861)",
+    "postDate": "2026-12-02"
+  },
+  "photos/us_stock_tax_saving_kr.jpg": {
+    "postTitle": "미국주식양도소득세절세 T+2일 연 250만 원 비과세 손익통산 (224500451819)",
+    "postDate": "2026-12-01"
+  },
+  "cc0:us_stock_tax_saving_kr": {
+    "postTitle": "미국주식양도소득세절세 T+2일 연 250만 원 비과세 손익통산 (224500451819)",
+    "postDate": "2026-12-01"
+  },
+  "photos/travel_card_exchange_kr.jpg": {
+    "postTitle": "트래블로그트래블월렛비교 100% 환율우대 & 해외 ATM 수수료 면제 (224500185558)",
+    "postDate": "2026-12-01"
+  },
+  "cc0:travel_card_exchange_kr": {
+    "postTitle": "트래블로그트래블월렛비교 100% 환율우대 & 해외 ATM 수수료 면제 (224500185558)",
+    "postDate": "2026-12-01"
+  },
+  "photos/climate_kpass_transit_kr.jpg": {
+    "postTitle": "기후동행카드청년할인신청 월 55,000원 무제한 충전 & 사후환급법 (224499904951)",
+    "postDate": "2026-12-01"
+  },
+  "cc0:climate_kpass_transit_kr": {
+    "postTitle": "기후동행카드청년할인신청 월 55,000원 무제한 충전 & 사후환급법 (224499904951)",
+    "postDate": "2026-12-01"
+  },
+  "photos/naver_plus_membership_kr.jpg": {
+    "postTitle": "네이버플러스멤버십혜택 월 4,900원 넷플릭스 무료 관람 & 패밀리 공유 (224498977619)",
+    "postDate": "2026-12-01"
+  },
+  "cc0:naver_plus_membership_kr": {
+    "postTitle": "네이버플러스멤버십혜택 월 4,900원 넷플릭스 무료 관람 & 패밀리 공유 (224498977619)",
+    "postDate": "2026-12-01"
+  },
+  "photos/nhis_dependent_family_kr.jpg": {
+    "postTitle": "건강보험피부양자자격조건 연소득 2,000만 원·재산과표 5.4억 기준 (224498730541)",
+    "postDate": "2026-11-30"
+  },
+  "photos/mnuri_culture_card_kr.jpg": {
+    "postTitle": "문화누리카드잔액조회 안 하면 12월 31일 전액 자동 소멸 (224498287488)",
+    "postDate": "2026-11-30"
+  },
+  "photos/dormant_deposit_lookup_kr.jpg": {
+    "postTitle": "휴면예금찾아줌조회 안 하면 내 통장 돈 그냥 잠듭니다 (224497383226)",
+    "postDate": "2026-11-29"
+  },
+  "photos/car_tax_wetax_kr.jpg": {
+    "postTitle": "자동차세연납신청 안 하면 매년 세금 다 냅니다 (224497119978)",
+    "postDate": "2026-11-29"
+  },
+  "cc0:hidden_insurance_check": "숨은보험금찾기조회 (기발행)",
+  "cc0:res_glucometer_kit": "혈당스파이크증상 (기발행)",
+  "cc0:health_blood_walk": "혈당스파이크증상 (기발행)",
+  "cc0:health_fasting_tea": "혈당스파이크증상 (기발행)",
+  "cc0:card_point_cashout_kr": "신용카드소멸포인트조회 (기발행)",
+  "cc0:res_car_smartkey_bat": "스마트키 건전지 단품 (문맥 부적합 제외)",
+  "cc0:credit_desk": "서구권 인물 스톡 (문맥 부적합 제외)",
+  "cc0:unemp_desk": "서구권 인물 스톡 (문맥 부적합 제외)",
+  "cc0:res_dehum_living": "구형 제습기 단품 (문맥 부적합 제외)",
+  "cc0:res_bath_squeegee_tile": "욕실 배수구 단품 (문맥 부적합 제외)",
+  "cc0:res_baby_feeding": "서구권 영아 클로즈업 (문맥 부적합 제외)",
+  "cc0:res_moving_boxes_room": "서구권 카펫 방 스톡 (문맥 부적합 제외)",
+  "cc0:res_glasses_case": "안경케이스 단품 (문맥 부적합 제외)",
+  "cc0:res_glasses_pink_cloth": "서구권 인물 안경 스톡 (문맥 부적합 제외)",
+  "cc0:car_tire_pressure": "수동 게이지 단품 (문맥 부적합 제외)",
+  "cc0:micro_door_open_vent": "서구권 인물 전자레인지 스톡 (문맥 부적합 제외)",
+  "cc0:micro_lemon_vinegar_prep": "초록수세미 포함 컷 (문맥 부적합 제외)",
+  "cc0:phone_usim_tray": "통신비선택약정25할인 (기발행)",
+  "cc0:res_kepco_bill": "한전에너지캐시백신청 (기발행)",
+  "cc0:res_elec_meter_box": "한전에너지캐시백신청 (기발행)",
+  "cc0:sev_irp": "개인형IRP세액공제 (기발행)",
+  "cc0:sev_calc": "연말정산미리보기 (기발행)",
+  "cc0:res_windmill_calendar": "연말정산미리보기 (기발행)",
+  "cc0:gas_meter_box": "도시가스절약캐시백 (기발행)",
+  "cc0:hometown_apples": "고향사랑기부제연말정산 (기발행)",
+  "cc0:res_krw_50000": "청년미래적금 (기발행)",
+  "cc0:housing_sub_passbook": "주택청약종합저축금리 (기발행)",
+  "cc0:kr_lease_contract_desk": "주택임대차신고방법 (기발행)",
+  "cc0:jeonse_special_clause": "주택임대차신고방법 (기발행)",
+  "cc0:jeonse_mobile_check": "주택임대차신고방법 (기발행)",
+  "cc0:jeonse_registry_papers": "주택임대차신고방법 (기발행)",
+  "cc0:rent_keys1": "전월세·임대차계약 (기발행)",
+  "cc0:isa_kr_mobile_desk": "ISA계좌장단점 (기발행)",
+  "cc0:isa_kr_netting_calc": "ISA계좌장단점 (기발행)",
+  "cc0:isa_kr_etf_mobile": "ISA계좌장단점 (기발행)",
+  "cc0:isa_kr_pension_calc": "ISA계좌장단점 (기발행)",
+  "cc0:walk_kr_park_brisk": "걷기운동다이어트 (기발행)",
+  "cc0:walk_park1": "걷기운동다이어트 (기발행)",
+  "cc0:walk_park2": "걷기운동다이어트 (기발행)",
+  "cc0:walk_calf_wall_stretch": "걷기운동다이어트 (기발행)",
+  "cc0:neck_side_posture_kr": "거북목교정운동 (기발행)",
+  "cc0:desk_stand1": "거북목교정운동 (기발행)",
+  "cc0:neck_chintuck_2step": "거북목교정운동 (기발행)",
+  "cc0:neck_ortho_spine_kr": "거북목교정운동 (기발행)",
+  "cc0:kpass_seoul1": "K패스교통카드신청 (기발행)",
+  "cc0:kpass_gate1": "K패스교통카드신청 (기발행)",
+  "cc0:kpass_card_tag_kr": "K패스교통카드신청 (기발행)",
+  "cc0:kpass_train2": "K패스교통카드신청 (기발행)",
+  "cc0:rent_kr_apt_exterior": "월세세액공제조건 (기발행)",
+  "cc0:rent_tax_receipt": "월세세액공제조건 (기발행)",
+  "cc0:rent_hometax_laptop": "월세세액공제조건 (기발행)",
+  "cc0:rent_studio_interior": "월세세액공제조건 (기발행)",
+  "cc0:unemp_laptop": "실업급여신청방법 (기발행)",
+  "cc0:unemp_resume": "실업급여신청방법 (기발행)",
+  "cc0:unemp_mobile": "실업급여신청방법 (기발행)",
+  "cc0:unemp_contract": "실업급여신청방법 (기발행)",
+  "cc0:youth_nh_term_done": "청년도약계좌중도해지 (기발행)",
+  "cc0:youth_nh_special_term": "청년도약계좌중도해지 (기발행)",
+  "cc0:youth_app": "청년도약계좌중도해지 (기발행)",
+  "cc0:youth_sign": "청년도약계좌중도해지 (기발행)",
+  "cc0:youth_coins": "청년도약계좌중도해지 (기발행)",
+  "cc0:youth_piggy": "청년도약계좌중도해지 (기발행)",
+  "cc0:juhyu_cafe": "주휴수당계산법 (기발행)",
+  "cc0:juhyu_barista": "주휴수당계산법 (기발행)",
+  "cc0:juhyu_chart": "주휴수당계산법 (기발행)",
+  "cc0:juhyu_notes": "주휴수당계산법 (기발행)",
+  "cc0:money_card": "신용점수올리는법 (기발행)",
+  "cc0:credit_tap": "신용점수올리는법 (기발행)",
+  "cc0:fin_calc": "신용점수올리는법·청년도약 (기발행)",
+  "cc0:fin_laptop": "청년도약계좌중도해지 (기발행)",
+  "cc0:credit_work": "신용점수올리는법 (기발행)",
+  "cc0:tumbler_brush": "텀블러물때제거 (기발행)",
+  "cc0:tumbler_kit": "텀블러물때제거 (기발행)",
+  "cc0:tumbler_soap": "텀블러물때제거 (기발행)",
+  "cc0:tumbler_steel": "텀블러물때제거 (기발행)",
+  "cc0:tumbler_wood": "텀블러물때제거 (기발행)",
+  "airfryer:0": "에어프라이어기름때 (기발행)",
+  "airfryer:1": "에어프라이어기름때 (기발행)",
+  "eitc:0": "근로장려금 (기발행)",
+  "sink:0": "싱크대하수구냄새 (기발행)",
+  "sink:1": "싱크대하수구냄새 (기발행)",
+  "sink:2": "싱크대하수구냄새 (기발행)",
+  "sink:3": "싱크대하수구냄새 (기발행)",
+  "cc0:sink_faucet_rinse": "싱크대하수구냄새 (기발행)",
+  "cc0:sink_overflow_brush": "싱크대하수구냄새 (기발행)",
+  "dryer:0": "건조기청소 (기발행)",
+  "dryer:1": "건조기청소 (기발행)",
+  "dryer:2": "건조기청소 (기발행)",
+  "dryer:3": "건조기청소 (기발행)",
+  "cc0:dryer_filter_shade_dry": "건조기청소 (기발행)",
+  "cc0:dryer_humidity_sensor": "건조기청소 (기발행)",
+  "washer:0": "삼성세탁기청소 (기발행)",
+  "washer:1": "삼성세탁기청소 (기발행)",
+  "washer:2": "삼성세탁기청소 (기발행)",
+  "washer:3": "삼성세탁기청소 (기발행)",
+  "cc0:washer_control_panel": "삼성세탁기청소 (기발행)",
+  "cc0:ac_indoor": "시스템에어컨청소 (기발행)",
+  "cc0:ac_open": "시스템에어컨청소 (기발행)",
+  "pexels:14755927": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울창문결로뽁뽁이곰팡이예방법)",
+    "source": "published_nav"
+  },
+  "pexels:31435403": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울창문결로뽁뽁이곰팡이예방법)",
+    "source": "published_nav"
+  },
+  "pexels:16227620": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울창문결로뽁뽁이곰팡이예방법)",
+    "source": "published_nav"
+  },
+  "pexels:11956997": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울창문결로뽁뽁이곰팡이예방법)",
+    "source": "published_nav"
+  },
+  "cc0:down_jacket_wash": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(구스다운패딩세탁기뭉침복원법)",
+    "source": "published_nav"
+  },
+  "pexels:30374453": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(구스다운패딩세탁기뭉침복원법)",
+    "source": "published_nav"
+  },
+  "pexels:19846398": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(구스다운패딩세탁기뭉침복원법)",
+    "source": "published_nav"
+  },
+  "pexels:7703660": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(구스다운패딩세탁기뭉침복원법)",
+    "source": "published_nav"
+  },
+  "cc0:car_windshield_frost": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(영하한파자동차앞유리성에1분제거)",
+    "source": "published_nav"
+  },
+  "pexels:37396753": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(영하한파자동차앞유리성에1분제거)",
+    "source": "published_nav"
+  },
+  "pexels:35069866": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(영하한파자동차앞유리성에1분제거)",
+    "source": "published_nav"
+  },
+  "cc0:electric_mat_bed": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(전기장판라텍스화재주의와말아보관법)",
+    "source": "published_nav"
+  },
+  "pexels:4913754": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(전기장판라텍스화재주의와말아보관법)",
+    "source": "published_nav"
+  },
+  "pexels:5998043": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(전기장판라텍스화재주의와말아보관법)",
+    "source": "published_nav"
+  },
+  "pexels:7019020": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(전기장판라텍스화재주의와말아보관법)",
+    "source": "published_nav"
+  },
+  "cc0:ind_clean_wipe": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(인덕션상판하얀얼룩탄자국기스없이지우기)",
+    "source": "published_nav"
+  },
+  "pexels:5591908": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(인덕션상판하얀얼룩탄자국기스없이지우기)",
+    "source": "published_nav"
+  },
+  "pexels:7214453": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(인덕션상판하얀얼룩탄자국기스없이지우기)",
+    "source": "published_nav"
+  },
+  "pexels:6980571": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(인덕션상판하얀얼룩탄자국기스없이지우기)",
+    "source": "published_nav"
+  },
+  "pexels:5951356": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울안경김서림코팅안벗겨지게막는법)",
+    "source": "published_nav"
+  },
+  "pexels:1435405": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울안경김서림코팅안벗겨지게막는법)",
+    "source": "published_nav"
+  },
+  "pexels:7657885": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(겨울안경김서림코팅안벗겨지게막는법)",
+    "source": "published_nav"
+  },
+  "pexels:5591205": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(따로사는부모님연말정산부양가족공제기준)",
+    "source": "published_nav"
+  },
+  "pexels:33175673": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(따로사는부모님연말정산부양가족공제기준)",
+    "source": "published_nav"
+  },
+  "pexels:7580760": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(따로사는부모님연말정산부양가족공제기준)",
+    "source": "published_nav"
+  },
+  "pexels:39191614": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(따로사는부모님연말정산부양가족공제기준)",
+    "source": "published_nav"
+  },
+  "cc0:yearend_card_deduction_kr": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(연말정산맞벌이부부카드의료비몰아주기계산)",
+    "source": "published_nav"
+  },
+  "pexels:16139628": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(연말정산맞벌이부부카드의료비몰아주기계산)",
+    "source": "published_nav"
+  },
+  "pexels:6214458": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(연말정산맞벌이부부카드의료비몰아주기계산)",
+    "source": "published_nav"
+  },
+  "pexels:20552572": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(연말정산맞벌이부부카드의료비몰아주기계산)",
+    "source": "published_nav"
+  },
+  "cc0:deposit_protection_bankbook": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(예금1억원한통장에넣으면이자못받는이유)",
+    "source": "published_nav"
+  },
+  "pexels:1602726": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(예금1억원한통장에넣으면이자못받는이유)",
+    "source": "published_nav"
+  },
+  "pexels:5942707": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(예금1억원한통장에넣으면이자못받는이유)",
+    "source": "published_nav"
+  },
+  "pexels:3833052": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(예금1억원한통장에넣으면이자못받는이유)",
+    "source": "published_nav"
+  },
+  "cc0:parental_benefit_nursery_kr": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(출산후60일놓치면깎이는부모급여월100만신청)",
+    "source": "published_nav"
+  },
+  "pexels:971435": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(출산후60일놓치면깎이는부모급여월100만신청)",
+    "source": "published_nav"
+  },
+  "pexels:29234756": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(출산후60일놓치면깎이는부모급여월100만신청)",
+    "source": "published_nav"
+  },
+  "pexels:7937990": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(출산후60일놓치면깎이는부모급여월100만신청)",
+    "source": "published_nav"
+  },
+  "cc0:yellow_umbrella_tax": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(자영업자노란우산공제중도해지세금폭탄막는법)",
+    "source": "published_nav"
+  },
+  "pexels:4349960": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(자영업자노란우산공제중도해지세금폭탄막는법)",
+    "source": "published_nav"
+  },
+  "pexels:4350050": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(자영업자노란우산공제중도해지세금폭탄막는법)",
+    "source": "published_nav"
+  },
+  "pexels:8296991": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(자영업자노란우산공제중도해지세금폭탄막는법)",
+    "source": "published_nav"
+  },
+  "cc0:mvno_esim_saving_kr": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(알뜰폰6개월0원요금제끝나기전번호이동타이밍)",
+    "source": "published_nav"
+  },
+  "pexels:33277478": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(알뜰폰6개월0원요금제끝나기전번호이동타이밍)",
+    "source": "published_nav"
+  },
+  "pexels:28920287": {
+    "usedAt": "2026-12-12",
+    "keyword": "기발행(알뜰폰6개월0원요금제끝나기전번호이동타이밍)",
+    "source": "published_nav"
+  },
+  "cc0:kettle_spotless_inside": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:10223846": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:10558192": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:10558201": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:10565603": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:10821243": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:11660268": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:12034871": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:12277124": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:12996982": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:13096241": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:16497537": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:16886332": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:18071812": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:19554896": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:19961775": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:26256439": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:27176108": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:29461935": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:29508373": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:29873585": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:30319695": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:31198914": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:31918436": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:32206208": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:32282232": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:32390803": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:32737485": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:33768875": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:35147280": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:35285814": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:35658291": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:35679305": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:35747335": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:36818203": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:3735641": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:3755585": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:3807450": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:38310827": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:40006615": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:41005813": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4107284": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4112728": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4148576": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4349831": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4401538": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4792771": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:4940617": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:5018049": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:5208826": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:5562431": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:5901623": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6045338": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6207527": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6453427": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6496046": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6703095": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6712467": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6857798": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6941312": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:6975965": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:7174396": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:7512869": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:7641488": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:7801341": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:8088865": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:8266975": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:8546475": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:8566426": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:8566448": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  },
+  "pexels:9967259": {
+    "usedAt": "2026-12-12",
+    "keyword": "쇼핑커넥트 전용(giraffe-radar)",
+    "source": "shop_connect"
+  }
 };
 
 const PHOTO_GROUP_BY_ID = {
-  "cc0:down_jacket_wash": "HOME",
-  "cc0:car_windshield_frost": "HOME",
-  "cc0:electric_mat_bed": "HOME",
-  "cc0:ind_clean_wipe": "HOME",
-  "cc0:kettle_spotless_inside": "HOME",
-  "cc0:yearend_card_deduction_kr": "FINANCE",
-  "cc0:deposit_protection_bankbook": "FINANCE",
-  "cc0:parental_benefit_nursery_kr": "FINANCE",
-  "cc0:nps_retro_pay_pension_kr": "FINANCE",
-  "cc0:parking_cma_bankbook_kr": "FINANCE",
-  "cc0:yellow_umbrella_tax": "FINANCE",
-  "cc0:mvno_esim_saving_kr": "FINANCE",
-  "cc0:gerd_left_sleep_tea_kr": "HEALTH",
-  "cc0:cholesterol_healthy_meal": "HEALTH",
-  "pexels:14755927": "HOME",
-  "pexels:31435403": "HOME",
-  "pexels:16227620": "HOME",
-  "pexels:11956997": "HOME",
-  "pexels:30374453": "HOME",
-  "pexels:19846398": "HOME",
-  "pexels:7703660": "HOME",
-  "pexels:37396753": "HOME",
-  "pexels:35069866": "HOME",
-  "pexels:4913754": "HOME",
-  "pexels:5998043": "HOME",
-  "pexels:7019020": "HOME",
-  "pexels:5591908": "HOME",
-  "pexels:7214453": "HOME",
-  "pexels:6980571": "HOME",
+  "cc0:sr_flu_clinic_hd": "HEALTH",
+  "cc0:sr_flu_rest_hd": "HEALTH",
+  "cc0:sr_noro_wash_hd": "HEALTH",
+  "cc0:sr_noro_porridge_hd": "HEALTH",
+  "cc0:sr_passport_travel_hd": "HOME",
+  "cc0:sr_powerbank_bag_hd": "HOME",
+  "cc0:sr_airport_cabin_hd": "HOME",
+  "cc0:sr_sleep_clinic_hd": "HEALTH",
+  "cc0:sr_sleep_pillow_hd": "HEALTH",
+  "cc0:sr_winter_heater_hd": "HOME",
+  "cc0:sr_static_knit_hd": "HOME",
+  "cc0:sr_kettle_clean_hd": "HOME",
+  "cc0:sr_parking_bank_hd": "FINANCE",
+  "cc0:ts_hd_plan_week_34": "HOME",
+  "cc0:ts_hd_asian_plan_31": "HOME",
+  "cc0:ts_hd_desk_coffee_58": "HOME",
+  "cc0:ts_hd_desk_minimal_59": "HOME",
+  "cc0:ts_hd_tax_desk_01": "FINANCE",
+  "cc0:ts_hd_tax_receipt_07": "FINANCE",
+  "cc0:ts_hd_tax_review_06": "FINANCE",
+  "cc0:ts_hd_tax_calc_02": "FINANCE",
+  "cc0:ts_hd_career_doc_33": "FINANCE",
+  "cc0:ts_hd_asian_work_29": "FINANCE",
+  "cc0:ts_hd_tax_budget_08": "FINANCE",
+  "cc0:ts_hd_doc_check_50": "FINANCE",
+  "cc0:ts_hd_car_cockpit_66": "HOME",
+  "cc0:ts_hd_car_smartkey_46": "HOME",
+  "cc0:ts_hd_car_dash_55": "HOME",
+  "cc0:ts_hd_car_road_14": "HOME",
+  "cc0:ts_hd_desk_glasses_57": "HOME",
+  "cc0:ts_hd_sign_blue_49": "HOME",
+  "cc0:ts_hd_sign_clean_51": "HOME",
+  "cc0:ts_hd_desk_white_38": "HOME",
+  "cc0:ts_hd_tablet_mug_28": "HOME",
+  "cc0:ts_hd_house_key_10": "FINANCE",
+  "cc0:ts_hd_house_model_09": "FINANCE",
+  "cc0:ts_hd_house_hand_11": "FINANCE",
+  "cc0:ts_hd_apt_ext_13": "FINANCE",
+  "cc0:ts_hd_senior_tea_44": "FINANCE",
+  "cc0:ts_hd_consult_doc_52": "FINANCE",
+  "cc0:ts_hd_home_dining_40": "FINANCE",
+  "cc0:ts_hd_family_young_64": "FINANCE",
+  "cc0:ts_hd_family_home_63": "FINANCE",
+  "cc0:ts_hd_family_sofa_62": "FINANCE",
+  "cc0:ts_hd_family_laptop_61": "FINANCE",
+  "cc0:ts_hd_mobile_sun_23": "FINANCE",
+  "cc0:ts_hd_mobile_tab_25": "FINANCE",
+  "cc0:ts_hd_sim_tray_21": "FINANCE",
+  "cc0:ts_hd_mobile_home_26": "FINANCE",
+  "cc0:ts_hd_apt_living_41": "HEALTH",
+  "cc0:ts_hd_desk_calm_37": "HEALTH",
+  "cc0:ts_hd_plan_glass_35": "FINANCE",
+  "cc0:ts_hd_desk_note_36": "FINANCE",
+  "cc0:ts_hd_sign_desk_43": "FINANCE",
+  "cc0:ts_hd_desk_note_60": "FINANCE",
+  "cc0:ts_hd_piggy_save_39": "FINANCE",
+  "cc0:ts_hd_tablet_tea_27": "HEALTH",
   "pexels:39338456": "HOME",
   "pexels:1271940": "HOME",
   "pexels:4682110": "HOME",
   "pexels:8290093": "HOME",
   "pexels:18071814": "HOME",
-  "pexels:5951356": "HOME",
-  "pexels:1435405": "HOME",
-  "pexels:7657885": "HOME",
-  "pexels:5591205": "FINANCE",
-  "pexels:33175673": "FINANCE",
-  "pexels:7580760": "FINANCE",
-  "pexels:39191614": "FINANCE",
-  "pexels:16139628": "FINANCE",
-  "pexels:6214458": "FINANCE",
-  "pexels:20552572": "FINANCE",
-  "pexels:1602726": "FINANCE",
-  "pexels:5942707": "FINANCE",
-  "pexels:3833052": "FINANCE",
-  "pexels:971435": "FINANCE",
-  "pexels:29234756": "FINANCE",
-  "pexels:7937990": "FINANCE",
   "pexels:20142092": "FINANCE",
   "pexels:6972631": "FINANCE",
   "pexels:12357530": "FINANCE",
   "pexels:6693646": "FINANCE",
   "pexels:11009960": "FINANCE",
-  "pexels:4349960": "FINANCE",
-  "pexels:4350050": "FINANCE",
-  "pexels:8296991": "FINANCE",
-  "pexels:33277478": "FINANCE",
-  "pexels:28920287": "FINANCE",
   "pexels:8478228": "HOME",
   "pexels:8985458": "HOME",
   "pexels:8985969": "HOME",
@@ -3013,7 +3646,6 @@ const PHOTO_GROUP_BY_ID = {
   "pexels:9031976": "HOME",
   "pexels:4846458": "HOME",
   "pexels:28536452": "HOME",
-  "pexels:16497537": "HOME",
   "pexels:34185861": "HEALTH",
   "pexels:34271013": "HEALTH",
   "pexels:8178597": "HEALTH",
@@ -3048,114 +3680,6 @@ const PHOTO_GROUP_BY_ID = {
   "pexels:28701120": "HEALTH",
   "pexels:4563759": "HEALTH",
   "pexels:8178600": "HEALTH",
-  "cc0:ts_hd_tax_desk_01": "FINANCE",
-  "cc0:ts_hd_tax_receipt_07": "FINANCE",
-  "cc0:ts_hd_tax_review_06": "FINANCE",
-  "cc0:ts_hd_tax_calc_02": "FINANCE",
-  "cc0:ts_hd_career_doc_33": "FINANCE",
-  "cc0:ts_hd_asian_work_29": "FINANCE",
-  "cc0:ts_hd_tax_budget_08": "FINANCE",
-  "cc0:ts_hd_doc_check_50": "FINANCE",
-  "cc0:flu_vaccine_clinic": "HEALTH",
-  "cc0:ts_hd_car_smartkey_46": "FINANCE",
-  "cc0:ts_hd_car_dash_55": "FINANCE",
-  "cc0:ts_hd_car_cockpit_66": "FINANCE",
-  "cc0:ts_hd_car_road_14": "FINANCE",
-  "cc0:ts_hd_card_table_15": "FINANCE",
-  "cc0:ts_hd_card_flat_16": "FINANCE",
-  "cc0:ts_hd_card_wallet_17": "FINANCE",
-  "cc0:ts_hd_wallet_clean_48": "FINANCE",
-  "cc0:ts_hd_house_key_10": "FINANCE",
-  "cc0:ts_hd_house_model_09": "FINANCE",
-  "cc0:ts_hd_house_hand_11": "FINANCE",
-  "cc0:ts_hd_apt_ext_13": "FINANCE",
-  "cc0:ts_hd_senior_tea_44": "FINANCE",
-  "cc0:ts_hd_consult_doc_52": "FINANCE",
-  "cc0:ts_hd_family_young_64": "FINANCE",
-  "cc0:ts_hd_family_home_63": "FINANCE",
-  "cc0:ts_hd_family_sofa_62": "FINANCE",
-  "cc0:ts_hd_family_laptop_61": "FINANCE",
-  "cc0:ts_hd_mobile_sun_23": "FINANCE",
-  "cc0:ts_hd_mobile_tab_25": "FINANCE",
-  "cc0:ts_hd_sim_tray_21": "FINANCE",
-  "cc0:ts_hd_mobile_home_26": "FINANCE",
-  "cc0:ts_hd_tax_pen_04": "FINANCE",
-  "cc0:ts_hd_tax_wood_03": "FINANCE",
-  "cc0:ts_hd_tax_home_05": "FINANCE",
-  "cc0:ts_hd_legal_pen_42": "FINANCE",
-  "cc0:ts_hd_plan_week_34": "FINANCE",
-  "cc0:ts_hd_plan_glass_35": "FINANCE",
-  "cc0:ts_hd_desk_note_36": "FINANCE",
-  "cc0:ts_hd_sign_desk_43": "FINANCE",
-  "pexels:12034871": "HOME",
-  "pexels:36818203": "HOME",
-  "pexels:6045338": "HOME",
-  "pexels:35147280": "HOME",
-  "pexels:7641488": "HOME",
-  "pexels:8566426": "HOME",
-  "pexels:8566448": "HOME",
-  "pexels:10821243": "HOME",
-  "pexels:32737485": "HOME",
-  "pexels:6941312": "HEALTH",
-  "pexels:10565603": "HOME",
-  "pexels:38310827": "HOME",
-  "pexels:7512869": "HOME",
-  "pexels:4112728": "HOME",
-  "pexels:5018049": "HOME",
-  "pexels:6975965": "FINANCE",
-  "pexels:6703095": "HOME",
-  "pexels:29508373": "HOME",
-  "pexels:29873585": "HOME",
-  "pexels:13096241": "HOME",
-  "pexels:31918436": "HOME",
-  "pexels:4349831": "HOME",
-  "pexels:32206208": "HOME",
-  "pexels:4107284": "HOME",
-  "pexels:4401538": "HOME",
-  "pexels:6496046": "HOME",
-  "pexels:4792771": "HOME",
-  "pexels:19961775": "HEALTH",
-  "pexels:41005813": "HEALTH",
-  "pexels:7801341": "HEALTH",
-  "pexels:8088865": "HEALTH",
-  "pexels:6712467": "HOME",
-  "pexels:11660268": "HOME",
-  "pexels:8546475": "HOME",
-  "pexels:35658291": "HOME",
-  "pexels:10558192": "HOME",
-  "pexels:3735641": "HOME",
-  "pexels:10558201": "HOME",
-  "pexels:5901623": "HOME",
-  "pexels:6857798": "HEALTH",
-  "pexels:27176108": "HOME",
-  "pexels:33768875": "HOME",
-  "pexels:10223846": "HEALTH",
-  "pexels:4148576": "HOME",
-  "pexels:35747335": "HOME",
-  "pexels:18071812": "HOME",
-  "pexels:16886332": "HOME",
-  "pexels:30319695": "HOME",
-  "pexels:35679305": "HOME",
-  "pexels:8266975": "HOME",
-  "pexels:4940617": "HOME",
-  "pexels:29461935": "HOME",
-  "pexels:35285814": "HOME",
-  "pexels:9967259": "HOME",
-  "pexels:3755585": "HEALTH",
-  "pexels:12277124": "HEALTH",
-  "pexels:32390803": "HEALTH",
-  "pexels:40006615": "HOME",
-  "pexels:7174396": "HOME",
-  "pexels:6453427": "HOME",
-  "pexels:6207527": "HOME",
-  "pexels:32282232": "HOME",
-  "pexels:5562431": "HOME",
-  "pexels:12996982": "HOME",
-  "pexels:3807450": "HOME",
-  "pexels:31198914": "HOME",
-  "pexels:5208826": "HOME",
-  "pexels:26256439": "HOME",
-  "pexels:19554896": "HOME",
   "pexels:36077581": "HOME",
   "pexels:7616651": "HOME",
   "pexels:12644994": "HOME",
@@ -3177,101 +3701,60 @@ const PHOTO_GROUP_BY_ID = {
 };
 
 const EXACT_TOPIC_PHOTO_OVERRIDES = {
-  "겨울창문결로뽁뽁이곰팡이예방법": [
-    "pexels:14755927",
-    "pexels:31435403",
-    "pexels:16227620",
-    "pexels:11956997"
-  ],
-  "구스다운패딩세탁기뭉침복원법": [
-    "cc0:down_jacket_wash",
-    "pexels:30374453",
-    "pexels:19846398",
-    "pexels:7703660"
-  ],
-  "영하한파자동차앞유리성에1분제거": [
-    "cc0:car_windshield_frost",
-    "pexels:37396753",
-    "pexels:35069866"
-  ],
-  "전기장판라텍스화재주의와말아보관법": [
-    "cc0:electric_mat_bed",
-    "pexels:4913754",
-    "pexels:5998043",
-    "pexels:7019020"
-  ],
-  "인덕션상판하얀얼룩탄자국기스없이지우기": [
-    "cc0:ind_clean_wipe",
-    "pexels:5591908",
-    "pexels:7214453",
-    "pexels:6980571"
-  ],
-  "전기포트바닥하얀석회질구연산세척법": [
-    "cc0:kettle_spotless_inside",
-    "pexels:39338456",
-    "pexels:1271940"
-  ],
-  "전자레인지비린내기름때레몬스팀청소": [
-    "pexels:4682110",
-    "pexels:8290093",
-    "pexels:18071814"
-  ],
-  "겨울안경김서림코팅안벗겨지게막는법": [
-    "pexels:5951356",
-    "pexels:1435405",
-    "pexels:7657885"
-  ],
-  "따로사는부모님연말정산부양가족공제기준": [
-    "pexels:5591205",
-    "pexels:33175673",
-    "pexels:7580760",
-    "pexels:39191614"
-  ],
-  "연말정산맞벌이부부카드의료비몰아주기계산": [
-    "cc0:yearend_card_deduction_kr",
-    "pexels:16139628",
-    "pexels:6214458",
-    "pexels:20552572"
-  ],
-  "예금1억원한통장에넣으면이자못받는이유": [
-    "cc0:deposit_protection_bankbook",
-    "pexels:1602726",
-    "pexels:5942707",
-    "pexels:3833052"
-  ],
-  "출산후60일놓치면깎이는부모급여월100만신청": [
-    "cc0:parental_benefit_nursery_kr",
-    "pexels:971435",
-    "pexels:29234756",
-    "pexels:7937990"
+  "비상금파킹통장우대금리한도초과함정피하기": [
+    "cc0:sr_parking_bank_hd",
+    "pexels:6693646",
+    "pexels:11009960",
+    "pexels:3943727"
   ],
   "경력단절국민연금추납2026요율전후손익계산": [
-    "cc0:nps_retro_pay_pension_kr",
+    "cc0:ts_hd_piggy_save_39",
     "pexels:20142092",
     "pexels:6972631",
     "pexels:12357530"
   ],
-  "비상금파킹통장우대금리한도초과함정피하기": [
-    "cc0:parking_cma_bankbook_kr",
-    "pexels:6693646",
-    "pexels:11009960"
+  "식후속쓰림목이물감역류성식도염왼쪽으로자는이유": [
+    "cc0:ts_hd_tablet_tea_27",
+    "pexels:34185861",
+    "pexels:34271013",
+    "pexels:8178597"
   ],
-  "자영업자노란우산공제중도해지세금폭탄막는법": [
-    "cc0:yellow_umbrella_tax",
-    "pexels:4349960",
-    "pexels:4350050",
-    "pexels:8296991"
-  ],
-  "알뜰폰6개월0원요금제끝나기전번호이동타이밍": [
-    "cc0:mvno_esim_saving_kr",
-    "pexels:33277478",
-    "pexels:28920287"
+  "건강검진ldl콜레스테롤130넘었을때한달식단변화": [
+    "pexels:15782638",
+    "pexels:15913503",
+    "pexels:15913467",
+    "pexels:11654303"
   ],
   "겨울한파자동차배터리방전하이브리드점프주의": [
     "pexels:8478228",
     "pexels:8985458",
     "pexels:8985969",
     "pexels:3825008"
+  ],
+  "겨울햇빛부족비타민d결핍식후복용과4000iu상한": [
+    "pexels:19569232",
+    "pexels:17891283",
+    "pexels:17820733"
+  ],
+  "매트리스집먼지진드기이불바로개면번식하는이유": [
+    "pexels:4846458",
+    "pexels:28536452",
+    "pexels:7703654"
+  ],
+  "흰티셔츠목둘레땀얼룩락스없이과탄산복원법": [
+    "pexels:5591640",
+    "pexels:28576623",
+    "pexels:8889703"
+  ],
+  "냉동실두꺼운성에칼로긁으면수리비폭탄맞는이유": [
+    "pexels:5591933",
+    "pexels:8805274",
+    "pexels:9031976"
+  ],
+  "전자레인지비린내기름때레몬스팀청소": [
+    "pexels:4682110",
+    "pexels:8290093",
+    "pexels:18071814"
   ],
   "겨울기온10도떨어질때타이어공기압경고등대처": [
     "pexels:35612805",
@@ -3284,42 +3767,21 @@ const EXACT_TOPIC_PHOTO_OVERRIDES = {
     "pexels:13242088",
     "pexels:32046769"
   ],
-  "흰티셔츠목둘레땀얼룩락스없이과탄산복원법": [
-    "pexels:5591640",
-    "pexels:28576623",
-    "pexels:8889703"
+  "전기포트바닥하얀석회질구연산세척법": [
+    "cc0:sr_kettle_clean_hd",
+    "pexels:39338456",
+    "pexels:1271940"
   ],
   "욕실타일줄눈분홍물때락스원액쓰면파이는이유": [
     "pexels:8141960",
     "pexels:6587851",
     "pexels:19991812"
   ],
-  "냉동실두꺼운성에칼로긁으면수리비폭탄맞는이유": [
-    "pexels:5591933",
-    "pexels:8805274",
-    "pexels:9031976"
-  ],
-  "매트리스집먼지진드기이불바로개면번식하는이유": [
-    "pexels:4846458",
-    "pexels:28536452",
-    "pexels:16497537"
-  ],
-  "식후속쓰림목이물감역류성식도염왼쪽으로자는이유": [
-    "cc0:gerd_left_sleep_tea_kr",
-    "pexels:34185861",
-    "pexels:34271013",
-    "pexels:8178597"
-  ],
-  "건강검진ldl콜레스테롤130넘었을때한달식단변화": [
-    "cc0:cholesterol_healthy_meal",
-    "pexels:15913503",
-    "pexels:15913467",
-    "pexels:11654303"
-  ],
-  "겨울햇빛부족비타민d결핍식후복용과4000iu상한": [
-    "pexels:19569232",
-    "pexels:17891283",
-    "pexels:17820733"
+  "2027년공휴일대체공휴일황금연휴달력과연차추천날짜": [
+    "cc0:ts_hd_plan_week_34",
+    "cc0:ts_hd_asian_plan_31",
+    "cc0:ts_hd_desk_coffee_58",
+    "cc0:ts_hd_desk_minimal_59"
   ],
   "2026연말정산간소화서비스일정누락영수증5종": [
     "cc0:ts_hd_tax_desk_01",
@@ -3333,29 +3795,35 @@ const EXACT_TOPIC_PHOTO_OVERRIDES = {
     "cc0:ts_hd_tax_budget_08",
     "cc0:ts_hd_doc_check_50"
   ],
-  "20262027독감무료예방접종대상14세확대기간": [
-    "cc0:flu_vaccine_clinic",
-    "pexels:41005813",
-    "pexels:8088865",
-    "pexels:19961775"
-  ],
-  "12월자동차세2기분납부기간위택스조회와가산세": [
+  "12월31일마감운전면허갱신적성검사온라인신청과과태료": [
+    "cc0:ts_hd_car_cockpit_66",
     "cc0:ts_hd_car_smartkey_46",
     "cc0:ts_hd_car_dash_55",
-    "cc0:ts_hd_car_cockpit_66",
     "cc0:ts_hd_car_road_14"
   ],
-  "겨울철노로바이러스장염잠복기증상과지사제주의": [
-    "pexels:6857798",
-    "pexels:4563759",
-    "pexels:8178600",
-    "pexels:10223846"
+  "20262027독감무료예방접종대상14세확대기간": [
+    "cc0:sr_flu_clinic_hd",
+    "cc0:sr_flu_rest_hd",
+    "pexels:35460207",
+    "pexels:38480605"
   ],
-  "2026연말정산신용카드vs체크카드황금비율25공식": [
-    "cc0:ts_hd_card_table_15",
-    "cc0:ts_hd_card_flat_16",
-    "cc0:ts_hd_card_wallet_17",
-    "cc0:ts_hd_wallet_clean_48"
+  "2026여권재발급온라인신청정부24수수료52000원": [
+    "cc0:sr_passport_travel_hd",
+    "cc0:ts_hd_desk_glasses_57",
+    "cc0:ts_hd_sign_blue_49",
+    "cc0:ts_hd_sign_clean_51"
+  ],
+  "비행기보조배터리기내반입규정1인2개지퍼백선반금지": [
+    "cc0:sr_powerbank_bag_hd",
+    "cc0:sr_airport_cabin_hd",
+    "cc0:ts_hd_desk_white_38",
+    "cc0:ts_hd_tablet_mug_28"
+  ],
+  "겨울철노로바이러스장염잠복기증상과지사제주의": [
+    "cc0:sr_noro_wash_hd",
+    "cc0:sr_noro_porridge_hd",
+    "pexels:4563759",
+    "pexels:8178600"
   ],
   "2026연말정산전세대출원리금주담대이자주택자금공제": [
     "cc0:ts_hd_house_key_10",
@@ -3365,9 +3833,9 @@ const EXACT_TOPIC_PHOTO_OVERRIDES = {
   ],
   "2026기초연금수급자격선정기준액단독247만부부395만": [
     "cc0:ts_hd_senior_tea_44",
-    "pexels:6975965",
     "pexels:7545245",
-    "cc0:ts_hd_consult_doc_52"
+    "cc0:ts_hd_consult_doc_52",
+    "cc0:ts_hd_home_dining_40"
   ],
   "2026육아휴직급여상한액250만원사후지급금폐지단기휴직": [
     "cc0:ts_hd_family_young_64",
@@ -3376,10 +3844,10 @@ const EXACT_TOPIC_PHOTO_OVERRIDES = {
     "cc0:ts_hd_family_laptop_61"
   ],
   "겨울전기요금누진제200400kwh구간과난방가전전기세": [
-    "pexels:4148576",
-    "pexels:12034871",
-    "pexels:36818203",
-    "pexels:16886332"
+    "cc0:sr_winter_heater_hd",
+    "pexels:7616651",
+    "pexels:36077581",
+    "pexels:12644994"
   ],
   "통신비미환급금스마트초이스1분조회와부가서비스해지": [
     "cc0:ts_hd_mobile_sun_23",
@@ -3387,29 +3855,23 @@ const EXACT_TOPIC_PHOTO_OVERRIDES = {
     "cc0:ts_hd_sim_tray_21",
     "cc0:ts_hd_mobile_home_26"
   ],
-  "2026연말정산기부금세액공제정치자금10만종교단체": [
-    "cc0:ts_hd_tax_pen_04",
-    "cc0:ts_hd_tax_wood_03",
-    "cc0:ts_hd_tax_home_05",
-    "cc0:ts_hd_legal_pen_42"
-  ],
   "겨울정전기방지법니트패딩차문따끔거림해결루틴": [
-    "pexels:10821243",
-    "pexels:32737485",
+    "cc0:sr_static_knit_hd",
+    "pexels:7417506",
     "pexels:7703664",
-    "pexels:3735641"
+    "pexels:8030178"
   ],
   "수면무호흡증코골이수면다원검사건강보험비용과실비": [
-    "pexels:3755585",
-    "pexels:12277124",
-    "pexels:32390803",
-    "pexels:6941312"
+    "cc0:sr_sleep_clinic_hd",
+    "cc0:sr_sleep_pillow_hd",
+    "cc0:ts_hd_apt_living_41",
+    "cc0:ts_hd_desk_calm_37"
   ],
   "2026연말정산초등12학년예체능학원비교육비공제": [
-    "cc0:ts_hd_plan_week_34",
     "cc0:ts_hd_plan_glass_35",
     "cc0:ts_hd_desk_note_36",
-    "cc0:ts_hd_sign_desk_43"
+    "cc0:ts_hd_sign_desk_43",
+    "cc0:ts_hd_desk_note_60"
   ]
 };
 
@@ -5434,6 +5896,13 @@ const RESERVE_CURATED_TITLES = {
     "한국인 80%가 부족한 비타민D! 혈액검사 20ng/mL 결핍 수치와 추천 음식 4가지",
     "겨울 피로감과 근력 저하 줄이는 15분 햇빛 산책 & 비타민D 안전 보충 루틴"
   ],
+  "2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜": [
+    "2027년 공휴일 달력 총정리! 대체공휴일 7일·총 119일 휴일과 추석 9일 황금연휴",
+    "2027년 추석 연차 2일 쓰면 9일 쉰다! 9월 11일~19일 황금연휴와 3일 연휴 10차례",
+    "노동절(5/3)·제헌절(7/19)도 대체공휴일! 2027년 달라진 공휴일과 빨간날 일정표",
+    "2027년 설날(2/6~9)부터 크리스마스 대체공휴일(12/27)까지 월별 연차 효율 베스트",
+    "공휴일 0일인 4월·11월 피해서 여행 잡는 법, 2027년 직장인 연차 배치 전략"
+  ],
   "2026 연말정산 간소화서비스 일정·누락 영수증 5종": [
     "2026 연말정산 간소화서비스 1월 15일 오픈! 자동 조회 안 되는 누락 영수증 5종",
     "홈택스 간소화 PDF만 냈다가 환급금 수십만 원 놓치는 이유 (직접 챙길 서류 정리)",
@@ -5448,6 +5917,13 @@ const RESERVE_CURATED_TITLES = {
     "수습기간 10% 감액은 누구나 해당될까? 2027 최저임금 계약 전 꼭 확인할 3가지",
     "2026년 10,320원 vs 2027년 10,700원, 월급과 연봉·4대보험 차액 정리"
   ],
+  "12월 31일 마감 운전면허 갱신·적성검사 온라인 신청과 과태료": [
+    "운전면허 갱신 12월 31일 마감! 1종 적성검사 1년 넘기면 면허 취소됩니다 (온라인 신청법)",
+    "지갑 속 운전면허증 지금 열어보세요! 2026년 바뀐 '생일 전후 6개월' 갱신 기준 총정리",
+    "면허시험장 3시간 대기 없이 5분 끝! 건강검진 기록으로 운전면허 적성검사 온라인 신청",
+    "운전면허 갱신 과태료 1종 3만 원·2종 2만 원, 기간 넘겼을 때 수습하는 순서",
+    "모바일 운전면허증(IC) vs 일반 면허증 수수료 차이와 갱신 사진 규격 주의사항"
+  ],
   "2026~2027 독감 무료 예방접종 대상(14세 확대)·기간": [
     "2026~2027 독감 무료 예방접종, 올해부터 만 14세(중2)까지 확대! 대상·기간 총정리",
     "아직 독감 주사 안 맞으셨나요? 12월~4월 무료 접종 대상자와 동네 지정병원 1분 조회",
@@ -5455,12 +5931,19 @@ const RESERVE_CURATED_TITLES = {
     "만 65세 이상 어르신(1961년생) 독감·코로나 백신 동시접종 주의사항과 준비물",
     "유료 독감 백신 가격 비교 전 꼭 확인할 무료 지원 대상과 접종 후 피해야 할 행동"
   ],
-  "12월 자동차세 2기분 납부기간·위택스 조회와 가산세": [
-    "2026년 12월 자동차세 2기분 납부기간(12/16~31)! 고지서 없이 위택스 1분 조회·납부법",
-    "12월 자동차세 기한 하루 넘기면 3% 가산세! 미납 불이익과 자동이체 확인법",
-    "1월에 연납했는데 12월 자동차세 고지서가 또 왔다면? 하반기 차량 교체·이전 기준",
-    "자동차세 2기분 카드 납부할 때 무이자할부·포인트 결제 놓치지 않는 실전 팁",
-    "12월 자동차세 낼 때 같이 챙겨둘 2027년 1월 연납 알림 설정 방법"
+  "2026 여권 재발급 온라인 신청(정부24)·수수료 52,000원": [
+    "2026 여권 재발급 온라인 신청(정부24) 완벽 가이드! 인상된 수수료 52,000원과 소요기간",
+    "여권 유효기간 5개월 남았는데 비행기 못 탄다? 해외 출국 전 6개월 규정 체크리스트",
+    "구청 두 번 안 가도 됩니다! 정부24·KB스타뱅킹 여권 온라인 재발급 조건과 수령 준비물",
+    "온라인 여권 재발급 사진 반려 1위 이유 4가지 (흰옷·안경테·귀 가림·과도한 포토샵)",
+    "출국이 당장 며칠 남았다면? 긴급여권 발급 조건과 인천공항 여권민원센터 이용법"
+  ],
+  "비행기 보조배터리 기내 반입 규정(1인 2개·지퍼백·선반 금지)": [
+    "2026 비행기 보조배터리 기내 반입 규정 총정리! 1인 2개 제한·선반 금지·기내 충전 불가",
+    "공항 보안검색에서 보조배터리 뺏기기 싫다면? 지퍼백 1개당 1개 분리·절연테이프 기준",
+    "20,000mAh 보조배터리 비행기 탈 수 있을까? 3초 만에 끝내는 Wh(와트시) 계산 공식",
+    "기내에서 보조배터리로 폰 충전하다 승무원 제지받습니다! 2026년 달라진 기내 보관 수칙",
+    "위탁수하물(부치는 짐)에 보조배터리·전자담배 넣으면 안 되는 이유와 검색대 통과 팁"
   ],
   "겨울철 노로바이러스 장염 잠복기·증상과 지사제 주의": [
     "겨울 굴 먹고 속이 울렁거린다면? 노로바이러스 장염 잠복기·초기증상과 대처법",
@@ -5468,13 +5951,6 @@ const RESERVE_CURATED_TITLES = {
     "손소독제 알코올로는 안 죽는다! 가족 전염 막는 노로바이러스 비누 손씻기·락스 소독법",
     "노로바이러스 장염 회복 중 먹어도 되는 음식 vs 피해야 할 우유·커피·기름진 음식",
     "증상 멈춰도 48시간은 전염 가능! 겨울철 노로바이러스 격리 기간과 수분 보충 공식"
-  ],
-  "2026 연말정산 신용카드 vs 체크카드 황금비율 25% 공식": [
-    "2026 연말정산 신용카드 vs 체크카드 황금비율! 총급여 25% 기준과 자녀 추가 한도",
-    "1년 내내 체크카드만 썼는데 왜 환급이 적을까? 신용카드 15%·체크 30% 공제 구조",
-    "총급여 7,000만 원 이하 300만 한도, 2026년부터 다자녀 가구는 카드 공제 얼마 더 받나",
-    "12월 31일 전 마지막 결제 전략! 신용카드 공제 안 되는 항목(아파트관리비·보험료) 체크",
-    "전통시장·대중교통 40% 추가 한도까지 꽉 채우는 연말 카드 소득공제 실전 계산법"
   ],
   "2026 연말정산 전세대출 원리금·주담대 이자 주택자금 공제": [
     "2026 연말정산 주택자금공제 총정리! 전세대출 원리금 400만·주담대 이자 최대 2,000만 한도",
@@ -5510,13 +5986,6 @@ const RESERVE_CURATED_TITLES = {
     "나도 모르게 매달 빠져나가는 휴대폰 유료부가서비스 1분 만에 찾아 해지하는 법",
     "통신 미환급금 조회 시간(오전 9시~오후 8시)과 환급 신청 후 입금까지 걸리는 기간",
     "부모님 휴대폰 요금제 점검할 때 같이 봐야 할 미환급액·유료방송 환급금 조회"
-  ],
-  "2026 연말정산 기부금 세액공제(정치자금 10만·종교단체)": [
-    "2026 연말정산 기부금 세액공제 총정리! 정치자금 10만 원 전액 환급과 종교단체 한도",
-    "교회 헌금·후원금 다 공제될까? 종교단체 10% vs 일반기부금 30% 한도 계산 실수 주의",
-    "12월 31일 자정 마감! 결정세액 남아 있다면 정치자금 10만 원 세액공제 원리 확인하세요",
-    "종교단체 기부금 영수증, 간소화에 안 뜰 때 꼭 받아야 할 고유번호증·소속증명서 2종",
-    "한도 넘긴 기부금 그냥 날아갈까? 10년간 이월공제 챙기는 방법과 부양가족 기부금 조건"
   ],
   "겨울 정전기 방지법 니트·패딩·차문 따끔거림 해결 루틴": [
     "겨울 차문·문고리 잡을 때마다 파직! 정전기 1초 만에 없애는 손등·동전 방전 공식",
@@ -5612,6 +6081,30 @@ function createDynamicKeywordItem(rawKw, rawCat, plan = 1, meta = null) {
 const RESERVE_EXPANSION_BANK = [
   {
     "rank": 17,
+    "keyword": "비상금 파킹통장 우대금리 한도 초과 함정 피하기",
+    "shortLabel": "파킹통장 우대금리 한도 함정",
+    "category": "재테크·지원금",
+    "score": 99,
+    "badge": "한도초과함정·일복리",
+    "searchVol": "72,300",
+    "competition": "낮음 (블루오션)",
+    "compLevel": "low",
+    "hook": "광고에서는 연 3~7%대 파킹통장이라고 해서 2,000만 원을 넣었는데 실제 이자가 1%대밖에 안 나온다면 '우대금리 구간 한도' 함정에 걸린 겁니다. 구간별 금리 쪼개기와 CMA 비교 공식을 정리했습니다.",
+    "plan": 2,
+    "shoppingConnect": false,
+    "needsCaptureTip": true,
+    "captureTipSubIdx": 1,
+    "titles": [
+      "파킹통장 연 3% 믿고 2천만 원 넣었다가 이자 1%대 받는 '한도 초과' 함정",
+      "비상금 1,000만 원 넘을 때 절대 한 통장에 몰아넣으면 안 되는 이자 구조",
+      "저축은행 파킹통장 vs 시중은행 vs 증권사 CMA! 내 금액별 유리한 곳 한눈 정리",
+      "매일 이자 받기 버튼 누르는 일복리 파킹통장, 실제로 얼마나 더 이득일까?",
+      "급여이체·마케팅 동의 조건 때문에 피곤하다면? 조건 없는 파킹통장 고르는 법"
+    ],
+    "tags": "#파킹통장우대금리함정 #비상금파킹통장 #파킹통장한도초과 #증권사CMA비교 #일복리파킹통장 #단기자금운용 #예금자보호 #재테크팁 #기린의돈길"
+  },
+  {
+    "rank": 18,
     "keyword": "경력단절 국민연금 추납 2026 요율 전후 손익 계산",
     "shortLabel": "국민연금 추납 2026 손익",
     "category": "재테크·지원금",
@@ -5635,7 +6128,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#국민연금추납 #경력단절국민연금 #국민연금추후납부 #2026국민연금보험료율 #전업주부국민연금 #추납소득공제 #노후연금준비 #기린의돈길"
   },
   {
-    "rank": 18,
+    "rank": 19,
     "keyword": "식후 속쓰림·목 이물감 역류성식도염 왼쪽으로 자는 이유",
     "shortLabel": "역류성식도염 왼쪽 수면·식단",
     "category": "건강·다이어트",
@@ -5659,7 +6152,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#역류성식도염왼쪽수면 #식후속쓰림목이물감 #역류성식도염피해야할음식 #위산역류예방 #식후3시간금지 #생활건강 #기린의돈길"
   },
   {
-    "rank": 19,
+    "rank": 20,
     "keyword": "건강검진 LDL 콜레스테롤 130 넘었을 때 한 달 식단 변화",
     "shortLabel": "LDL 130 초과 한 달 식단",
     "category": "건강·다이어트",
@@ -5683,7 +6176,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#LDL콜레스테롤130 #콜레스테롤낮추는식단 #이상지질혈증기준 #건강검진콜레스테롤 #포화지방줄이기 #수용성식이섬유 #건강관리 #기린의돈길"
   },
   {
-    "rank": 20,
+    "rank": 21,
     "keyword": "겨울 한파 자동차 배터리 방전 하이브리드 점프 주의",
     "shortLabel": "겨울 자동차 배터리·점프 주의",
     "category": "생활·꿀팁",
@@ -5707,7 +6200,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#겨울자동차배터리방전 #하이브리드배터리방전 #점프케이블연결순서 #블랙박스저전압 #한파차량관리 #생활꿀팁 #기린의돈길"
   },
   {
-    "rank": 21,
+    "rank": 22,
     "keyword": "겨울 햇빛 부족 비타민D 결핍 식후 복용과 4000IU 상한",
     "shortLabel": "겨울 비타민D 식후·4000IU 기준",
     "category": "건강·다이어트",
@@ -5731,7 +6224,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#겨울비타민D결핍 #비타민D복용시간 #비타민D식후복용 #비타민D4000IU #유리창자외선UVB #생활건강꿀팁 #기린의돈길"
   },
   {
-    "rank": 22,
+    "rank": 23,
     "keyword": "매트리스 집먼지진드기 이불 바로 개면 번식하는 이유",
     "shortLabel": "매트리스 집먼지진드기 차단",
     "category": "가전·리빙",
@@ -5755,7 +6248,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#매트리스집먼지진드기 #이불바로개면안되는이유 #비염침구관리 #이불온수세탁55도 #베이킹소다매트리스청소 #가전리빙꿀팁 #기린의돈길"
   },
   {
-    "rank": 23,
+    "rank": 24,
     "keyword": "흰 티셔츠 목둘레 땀 얼룩 락스 없이 과탄산 복원법",
     "shortLabel": "흰 티셔츠 목둘레·땀 얼룩 제거",
     "category": "생활·꿀팁",
@@ -5779,7 +6272,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#흰티셔츠목둘레얼룩 #흰옷황변제거 #과탄산소다활용 #땀얼룩지우는법 #락스없이표백 #살림꿀팁 #생활꿀팁 #기린의돈길"
   },
   {
-    "rank": 24,
+    "rank": 25,
     "keyword": "냉동실 두꺼운 성에 칼로 긁으면 수리비 폭탄 맞는 이유",
     "shortLabel": "냉동실 두꺼운 성에 안전 제거",
     "category": "가전·리빙",
@@ -5803,7 +6296,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#냉동실성에제거 #냉동실얼음제거 #냉장고고무패킹 #냉매관주의 #미온수해동 #가전관리 #기린의돈길"
   },
   {
-    "rank": 25,
+    "rank": 26,
     "keyword": "전자레인지 비린내 기름때 레몬 스팀 청소",
     "shortLabel": "전자레인지 레몬 스팀 청소",
     "category": "가전·리빙",
@@ -5827,7 +6320,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#전자레인지청소 #전자레인지냄새제거 #레몬스팀청소 #전자레인지기름때 #도파관커버주의 #주방청소꿀팁 #생활꿀팁 #기린의돈길"
   },
   {
-    "rank": 26,
+    "rank": 27,
     "keyword": "겨울 기온 10도 떨어질 때 타이어 공기압 경고등 대처",
     "shortLabel": "겨울 타이어 공기압 경고등",
     "category": "생활·꿀팁",
@@ -5851,7 +6344,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#겨울타이어공기압 #타이어공기압경고등 #TPMS경고등대처 #냉간공기압 #자동차타이어관리 #생활꿀팁 #기린의돈길"
   },
   {
-    "rank": 27,
+    "rank": 28,
     "keyword": "베란다 벽면 검은 곰팡이 마른 솔질하면 안 되는 이유",
     "shortLabel": "베란다 벽면 검은 곰팡이 제거",
     "category": "생활·꿀팁",
@@ -5875,7 +6368,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#베란다곰팡이제거 #벽지검은곰팡이 #곰팡이포자주의 #젤락스곰팡이 #베란다결로예방 #겨울집안관리 #생활꿀팁 #기린의돈길"
   },
   {
-    "rank": 28,
+    "rank": 29,
     "keyword": "전기포트 바닥 하얀 석회질 구연산 세척법",
     "shortLabel": "전기포트 석회질 구연산 세척",
     "category": "가전·리빙",
@@ -5899,7 +6392,7 @@ const RESERVE_EXPANSION_BANK = [
     "tags": "#전기포트물때 #전기포트구연산 #전기포트석회질 #스테인리스무지개얼룩 #분유포트세척 #주방가전청소 #생활꿀팁 #기린의돈길"
   },
   {
-    "rank": 29,
+    "rank": 30,
     "keyword": "욕실 타일 줄눈 분홍 물때 락스 원액 쓰면 파이는 이유",
     "shortLabel": "욕실 타일 줄눈·분홍 물때",
     "category": "생활·꿀팁",
@@ -6538,6 +7031,26 @@ const SUBHEADING_MAP = {
       "등푸른생선·표고버섯·달걀노른자 활용 겨울 식단 체크"
     ]
   },
+  "2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜": {
+    "1": [
+      "2027년 총 휴일 119일·관공서 공휴일 72일, 핵심 숫자부터 확인하세요",
+      "노동절·제헌절 포함! 2027년 새로 챙기는 대체공휴일 7일 전체 일정",
+      "추석 연차 2일로 9일 휴가! 2027년 3일 이상 연휴 10차례와 연차 추천일",
+      "항공권·숙소 얼리버드 예약 전 반드시 피해야 할 공휴일 없는 달 체크"
+    ],
+    "2": [
+      "2027년 총 휴일 119일·관공서 공휴일 72일, 핵심 숫자부터 확인하세요 — 놓치기 쉬운 실수부터 확인",
+      "노동절·제헌절 포함! 2027년 새로 챙기는 대체공휴일 7일 전체 일정 (손해 막는 핵심 기준)",
+      "추석 연차 2일로 9일 휴가! 2027년 3일 이상 연휴 10차례와 연차 추천일",
+      "항공권·숙소 얼리버드 예약 전 반드시 피해야 할 공휴일 없는 달 체크"
+    ],
+    "3": [
+      "내 상황별 비교: 2027년 총 휴일 119일·관공서 공휴일 72일, 핵심 숫자부터 확인하세요",
+      "노동절·제헌절 포함! 2027년 새로 챙기는 대체공휴일 7일 전체 일정",
+      "추석 연차 2일로 9일 휴가! 2027년 3일 이상 연휴 10차례와 연차 추천일",
+      "항공권·숙소 얼리버드 예약 전 반드시 피해야 할 공휴일 없는 달 체크"
+    ]
+  },
   "2026 연말정산 간소화서비스 일정·누락 영수증 5종": {
     "1": [
       "2026년 귀속 연말정산 핵심 일정, 12월 마감과 1월 15일 오픈부터 확인하세요",
@@ -6578,6 +7091,26 @@ const SUBHEADING_MAP = {
       "수습 3개월 감액 예외와 식대 비과세 20만 원 체크포인트"
     ]
   },
+  "12월 31일 마감 운전면허 갱신·적성검사 온라인 신청과 과태료": {
+    "1": [
+      "지갑 속 면허증 앞면부터 확인! 12월 31일 마감 대상과 2026년 바뀐 기준",
+      "기한 넘기면 1종 과태료 3만 원·1년 초과 시 면허 취소! 1종 vs 2종 차이",
+      "시험장 대기 없이 집에서 5분! 안전운전 통합민원 온라인 신청 조건과 절차",
+      "수령 장소 선택 팁과 모바일(IC) 면허증 발급 수수료·사진 주의사항"
+    ],
+    "2": [
+      "지갑 속 면허증 앞면부터 확인! 12월 31일 마감 대상과 2026년 바뀐 기준 — 놓치기 쉬운 실수부터 확인",
+      "기한 넘기면 1종 과태료 3만 원·1년 초과 시 면허 취소! 1종 vs 2종 차이 (손해 막는 핵심 기준)",
+      "시험장 대기 없이 집에서 5분! 안전운전 통합민원 온라인 신청 조건과 절차",
+      "수령 장소 선택 팁과 모바일(IC) 면허증 발급 수수료·사진 주의사항"
+    ],
+    "3": [
+      "내 상황별 비교: 지갑 속 면허증 앞면부터 확인! 12월 31일 마감 대상과 2026년 바뀐 기준",
+      "기한 넘기면 1종 과태료 3만 원·1년 초과 시 면허 취소! 1종 vs 2종 차이",
+      "시험장 대기 없이 집에서 5분! 안전운전 통합민원 온라인 신청 조건과 절차",
+      "수령 장소 선택 팁과 모바일(IC) 면허증 발급 수수료·사진 주의사항"
+    ]
+  },
   "2026~2027 독감 무료 예방접종 대상(14세 확대)·기간": {
     "1": [
       "2026~2027절기 독감 무료접종, 달라진 14세 확대 대상과 기간",
@@ -6598,24 +7131,44 @@ const SUBHEADING_MAP = {
       "접종 후 항체 형성 2주와 부작용 줄이는 당일 관리 루틴"
     ]
   },
-  "12월 자동차세 2기분 납부기간·위택스 조회와 가산세": {
+  "2026 여권 재발급 온라인 신청(정부24)·수수료 52,000원": {
     "1": [
-      "2026년 12월 제2기분 자동차세 대상자와 12월 16일~31일 납부기한",
-      "종이 고지서 없어도 1분 만에 끝내는 위택스·이택스·간편결제 납부법",
-      "12월 31일 자정 넘기면 붙는 3% 가산세와 체납 불이익 주의",
-      "자동차세 카드 납부 시 포인트·할부 활용과 내년 1월 연납 준비"
+      "출국일 기준 여권 유효기간 6개월 미만이면 입국 거절? 먼저 확인할 기준",
+      "2026년 3월 인상된 여권 발급 수수료(58면 52,000원·26면 49,000원)",
+      "정부24·KB스타뱅킹 온라인 재발급 가능 대상과 실제 소요기간",
+      "온라인 사진 반려 막는 4가지 규격 체크와 구청 방문 수령 준비물"
     ],
     "2": [
-      "2026년 12월 제2기분 자동차세 대상자와 12월 16일~31일 납부기한 — 놓치기 쉬운 실수부터 확인",
-      "종이 고지서 없어도 1분 만에 끝내는 위택스·이택스·간편결제 납부법 (손해 막는 핵심 기준)",
-      "12월 31일 자정 넘기면 붙는 3% 가산세와 체납 불이익 주의",
-      "자동차세 카드 납부 시 포인트·할부 활용과 내년 1월 연납 준비"
+      "출국일 기준 여권 유효기간 6개월 미만이면 입국 거절? 먼저 확인할 기준 — 놓치기 쉬운 실수부터 확인",
+      "2026년 3월 인상된 여권 발급 수수료(58면 52,000원·26면 49,000원) (손해 막는 핵심 기준)",
+      "정부24·KB스타뱅킹 온라인 재발급 가능 대상과 실제 소요기간",
+      "온라인 사진 반려 막는 4가지 규격 체크와 구청 방문 수령 준비물"
     ],
     "3": [
-      "내 상황별 비교: 2026년 12월 제2기분 자동차세 대상자와 12월 16일~31일 납부기한",
-      "종이 고지서 없어도 1분 만에 끝내는 위택스·이택스·간편결제 납부법",
-      "12월 31일 자정 넘기면 붙는 3% 가산세와 체납 불이익 주의",
-      "자동차세 카드 납부 시 포인트·할부 활용과 내년 1월 연납 준비"
+      "내 상황별 비교: 출국일 기준 여권 유효기간 6개월 미만이면 입국 거절? 먼저 확인할 기준",
+      "2026년 3월 인상된 여권 발급 수수료(58면 52,000원·26면 49,000원)",
+      "정부24·KB스타뱅킹 온라인 재발급 가능 대상과 실제 소요기간",
+      "온라인 사진 반려 막는 4가지 규격 체크와 구청 방문 수령 준비물"
+    ]
+  },
+  "비행기 보조배터리 기내 반입 규정(1인 2개·지퍼백·선반 금지)": {
+    "1": [
+      "2026년 전면 강화된 핵심 규정: 160Wh 이하 1인 2개 · 기내 사용·충전 금지",
+      "내 보조배터리(10,000·20,000mAh) 통과될까? 3초 Wh(와트시) 계산법",
+      "공항에서 걸리지 않는 단락방지 포장법 3가지 (지퍼백·절연테이프·파우치)",
+      "기내 선반(오버헤드 빈) 절대 금지! 탑승 후 올바른 보관 위치와 주의품목"
+    ],
+    "2": [
+      "2026년 전면 강화된 핵심 규정: 160Wh 이하 1인 2개 · 기내 사용·충전 금지 — 놓치기 쉬운 실수부터 확인",
+      "내 보조배터리(10,000·20,000mAh) 통과될까? 3초 Wh(와트시) 계산법 (손해 막는 핵심 기준)",
+      "공항에서 걸리지 않는 단락방지 포장법 3가지 (지퍼백·절연테이프·파우치)",
+      "기내 선반(오버헤드 빈) 절대 금지! 탑승 후 올바른 보관 위치와 주의품목"
+    ],
+    "3": [
+      "내 상황별 비교: 2026년 전면 강화된 핵심 규정: 160Wh 이하 1인 2개 · 기내 사용·충전 금지",
+      "내 보조배터리(10,000·20,000mAh) 통과될까? 3초 Wh(와트시) 계산법",
+      "공항에서 걸리지 않는 단락방지 포장법 3가지 (지퍼백·절연테이프·파우치)",
+      "기내 선반(오버헤드 빈) 절대 금지! 탑승 후 올바른 보관 위치와 주의품목"
     ]
   },
   "겨울철 노로바이러스 장염 잠복기·증상과 지사제 주의": {
@@ -6636,26 +7189,6 @@ const SUBHEADING_MAP = {
       "물설사·구토가 심할 때 지사제를 함부로 먹으면 안 되는 이유",
       "알코올 손소독제 대신 비누 30초와 희석 락스 소독이 필수인 이유",
       "탈수 막는 수분 보충법과 장염 회복 단계별 식단 정리"
-    ]
-  },
-  "2026 연말정산 신용카드 vs 체크카드 황금비율 25% 공식": {
-    "1": [
-      "총급여 25% 문턱의 비밀: 왜 초반엔 신용카드가 유리할까",
-      "2026년 귀속 카드별 공제율(15%·30%·40%)과 기본·추가 한도",
-      "2026년 달라진 자녀 수별 신용카드 소득공제 한도 확대 기준",
-      "아무리 긁어도 카드 공제에서 빠지는 대표 제외 항목 5가지"
-    ],
-    "2": [
-      "총급여 25% 문턱의 비밀: 왜 초반엔 신용카드가 유리할까 — 놓치기 쉬운 실수부터 확인",
-      "2026년 귀속 카드별 공제율(15%·30%·40%)과 기본·추가 한도 (손해 막는 핵심 기준)",
-      "2026년 달라진 자녀 수별 신용카드 소득공제 한도 확대 기준",
-      "아무리 긁어도 카드 공제에서 빠지는 대표 제외 항목 5가지"
-    ],
-    "3": [
-      "내 상황별 비교: 총급여 25% 문턱의 비밀: 왜 초반엔 신용카드가 유리할까",
-      "2026년 귀속 카드별 공제율(15%·30%·40%)과 기본·추가 한도",
-      "2026년 달라진 자녀 수별 신용카드 소득공제 한도 확대 기준",
-      "아무리 긁어도 카드 공제에서 빠지는 대표 제외 항목 5가지"
     ]
   },
   "2026 연말정산 전세대출 원리금·주담대 이자 주택자금 공제": {
@@ -6756,26 +7289,6 @@ const SUBHEADING_MAP = {
       "스마트초이스에서 SKT·KT·LGU+·유료방송 1분 통합 조회·신청 순서",
       "조회 가능 시간과 환급금 입금 기간, 사칭 문자(스미싱) 주의점",
       "조회 김에 함께 점검할 휴대폰 유료부가서비스·소액결제 차단법"
-    ]
-  },
-  "2026 연말정산 기부금 세액공제(정치자금 10만·종교단체)": {
-    "1": [
-      "정치자금 10만 원은 100/110 공제! 기부금 유형별 공제율 한눈 비교",
-      "연봉의 10%가 아니다! 종교단체·일반기부금 공제 한도 계산법",
-      "한도 초과분은 최대 10년 이월공제 & 부양가족 기부금 합산 조건",
-      "12월 31일 마감 전 체크할 종교단체 영수증 필수 첨부 서류"
-    ],
-    "2": [
-      "정치자금 10만 원은 100/110 공제! 기부금 유형별 공제율 한눈 비교 — 놓치기 쉬운 실수부터 확인",
-      "연봉의 10%가 아니다! 종교단체·일반기부금 공제 한도 계산법 (손해 막는 핵심 기준)",
-      "한도 초과분은 최대 10년 이월공제 & 부양가족 기부금 합산 조건",
-      "12월 31일 마감 전 체크할 종교단체 영수증 필수 첨부 서류"
-    ],
-    "3": [
-      "내 상황별 비교: 정치자금 10만 원은 100/110 공제! 기부금 유형별 공제율 한눈 비교",
-      "연봉의 10%가 아니다! 종교단체·일반기부금 공제 한도 계산법",
-      "한도 초과분은 최대 10년 이월공제 & 부양가족 기부금 합산 조건",
-      "12월 31일 마감 전 체크할 종교단체 영수증 필수 첨부 서류"
     ]
   },
   "겨울 정전기 방지법 니트·패딩·차문 따끔거림 해결 루틴": {
@@ -8035,6 +8548,45 @@ const RESERVE_FACT_KB = {
       }
     ]
   },
+  "2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜": {
+    "intro": [
+      "12월 중순이 넘어가면 직장인과 가족 여행을 준비하는 분들이 가장 먼저 열어보는 것이 바로 새해 달력입니다. 특히 항공권과 숙소는 6개월~1년 전 미리 잡을수록 비용 차이가 크게 나기 때문에 내년 연휴 구조를 일찍 파악하는 편이 유리합니다.",
+      "우주항공청 월력요항 기준 <b>2027년 주 5일제 전체 휴일은 총 119일</b>이며, <b>대체공휴일만 무려 7일</b>이 배치되어 있습니다. 설날·추석 연휴와 연차 효율이 가장 좋은 날짜만 깔끔하게 정리했습니다."
+    ],
+    "sections": [
+      [
+        "2027년 관공서 공휴일은 일요일과 국경일·명절을 합쳐 <b>총 72일</b>입니다. 주 5일제 근무자 기준 토요일 52일을 더한 뒤 토요일과 겹치는 공휴일 5일을 제외하면 <b>1년 총 휴일은 119일</b>로, 3일 이상 이어지는 연휴가 총 10차례나 됩니다.",
+        "특히 2026년부터 관공서 공휴일로 지정된 <b>노동절(5월 1일)과 제헌절(7월 17일)</b>이 2027년에 모두 토요일과 겹치면서 월요일 대체공휴일이 새로 붙어, 예년보다 체감 연휴가 훨씬 풍성해졌습니다."
+      ],
+      [
+        "2027년에 생기는 <b>대체공휴일 7일</b>은 모두 월요일(화요일 포함)로 이어져 3~4일짜리 미니 연휴를 만들어 줍니다. 날짜는 <b>① 설날 대체공휴일 2월 9일(화) ② 노동절 대체공휴일 5월 3일(월) ③ 제헌절 대체공휴일 7월 19일(월) ④ 광복절 대체공휴일 8월 16일(월) ⑤ 개천절 대체공휴일 10월 4일(월) ⑥ 한글날 대체공휴일 10월 11일(월) ⑦ 기독탄신일 대체공휴일 12월 27일(월)</b>입니다.",
+        "다만 6월 6일 현충일은 일요일이지만 현행 규정상 대체공휴일 적용 대상에서 제외된다는 점을 미리 기억해 두시면 일정 착오를 줄일 수 있습니다."
+      ],
+      [
+        "2027년 최고의 황금연휴는 단연 <b>추석</b>입니다. 추석 연휴가 9월 14일(화)~16일(목)로 배치되어 있어, 앞쪽 <b>9월 13일(월)과 뒤쪽 9월 17일(금)에 연차 2일만 붙이면 9월 11일(토)부터 19일(일)까지 최장 9일 연속 휴가</b>가 완성됩니다.",
+        "그 밖에도 설 연휴는 2월 6일(토)~9일(화) 4일 연속이며, 5월에는 5월 3일(월·노동절 대체공휴일)과 5월 5일(수·어린이날) 사이 <b>5월 4일(화) 하루만 연차를 쓰면 5일 황금연휴</b>를 누릴 수 있고, 5월 13일(목·부처님오신날) 뒤 5월 14일(금)에 연차를 붙이면 4일 연휴가 됩니다."
+      ],
+      [
+        "반면 2027년 <b>4월과 11월은 평일 공휴일이 단 하루도 없는 달</b>입니다. 장거리 해외여행이나 부모님 효도 여행을 계획하신다면 연휴가 집중된 2월·5월·9월·10월은 항공권 가격이 빠르게 오르므로 최소 4~6개월 전에 특가 알림을 걸어 두는 것이 좋습니다.",
+        "특히 10월 첫째·둘째 주(10/4, 10/11)는 두 주 연속 3일 연휴가 이어지니, 오늘 바로 2027년 캘린더에 추석(9/13·17)과 5월(5/4) 연차 후보일부터 표시해 두시길 권해 드립니다."
+      ]
+    ],
+    "closing": "2027년은 대체공휴일이 7일이나 되고 3일 이상 연휴가 10차례나 열려 여행과 휴식을 설계하기 정말 좋은 해입니다. 연차 1~2일로 5일·9일 연휴를 만들 수 있는 날짜부터 미리 선점해 보세요.",
+    "shoppingConnect": false,
+    "needsCaptureTip": false,
+    "captureTipSubIdx": 1,
+    "tags": "#2027년공휴일 #2027년달력 #2027대체공휴일 #2027추석황금연휴 #2027설날연휴 #노동절대체공휴일 #제헌절대체공휴일 #연차쓰기좋은날 #기린의돈길",
+    "sources": [
+      {
+        "label": "우주항공청 · 2027년도 월력요항(공휴일·대체공휴일) 공식 발표",
+        "url": "https://www.kasa.go.kr"
+      },
+      {
+        "label": "국가법령정보센터 · 관공서의 공휴일에 관한 규정",
+        "url": "https://www.law.go.kr"
+      }
+    ]
+  },
   "2026 연말정산 간소화서비스 일정·누락 영수증 5종": {
     "intro": [
       "매년 1월 중순이 되면 직장인 모두가 홈택스에 접속해 연말정산 간소화 PDF를 내려받지만, 화면에 뜬 숫자만 그대로 회사에 제출했다가 돌려받을 돈을 수십만 원씩 놓치는 경우가 정말 많습니다.",
@@ -8113,6 +8665,45 @@ const RESERVE_FACT_KB = {
       }
     ]
   },
+  "12월 31일 마감 운전면허 갱신·적성검사 온라인 신청과 과태료": {
+    "intro": [
+      "매년 12월 마지막 주가 되면 전국 운전면허시험장이 3~4시간 대기 줄로 마비됩니다. 지갑 속에 넣어 두고 평소 잘 보지 않던 운전면허증 앞면의 적성검사·갱신 만료일이 바로 <b>12월 31일</b>인 분들이 한꺼번에 몰리기 때문입니다.",
+      "게다가 <b>2026년 1월 1일부터 도로교통법 개정으로 갱신 기간 기준이 '생일 전후 6개월'로 바뀌어</b> 헷갈리는 분들도 많습니다. 과태료와 면허 취소를 막는 확인법과 집에서 5분 만에 끝내는 온라인 신청 절차를 정리했습니다."
+    ],
+    "sections": [
+      [
+        "가장 먼저 지갑 속 면허증 앞면 하단의 <b>'적성검사 기간' 또는 '갱신 기간'</b>을 확인하세요. 기존 연 단위 기준으로 발급되어 <b>'2026.01.01 ~ 2026.12.31'</b>이라고 적혀 있다면 반드시 올해 12월 31일까지 신청을 마쳐야 합니다.",
+        "2026년 1월 1일 이후 새롭게 기간이 산정되는 대상자부터는 연말 쏠림을 막기 위해 <b>본인 생일 전후 6개월 이내</b>로 제도가 변경되었습니다. 본인 정확한 만료일은 한국도로교통공단 '안전운전 통합민원'에서 1분 만에 조회할 수 있습니다."
+      ],
+      [
+        "기한을 넘기면 <b>1종 면허(및 70세 이상 2종 적성검사 대상)는 과태료 3만 원, 70세 미만 2종 면허는 과태료 2만 원</b>이 부과됩니다.",
+        "더 치명적인 차이는 1년 이후입니다. 70세 미만 2종 면허는 과태료와 가산금이 누적될 뿐 면허가 취소되지는 않지만, <b>1종 면허(및 70세 이상 2종)는 만료일 다음 날부터 1년이 지나면 운전면허 자체가 자동 취소</b>되어 필기·기능을 다시 봐야 하므로 절대 방치하시면 안 됩니다."
+      ],
+      [
+        "12월 연말에 면허시험장에서 몇 시간씩 기다릴 필요가 없습니다. <b>최근 2년 이내 국민건강보험공단 국가건강검진 기록</b>이 있는 1종 보통(70세 미만)·2종 보통 소지자라면 <b>한국도로교통공단 '안전운전 통합민원(safedriving.or.kr)'</b>에서 온라인으로 접수할 수 있습니다.",
+        "간편인증 로그인 후 건강검진 시력 기록 조회에 동의하고, 최근 6개월 이내 촬영한 3.5×4.5cm 증명사진 파일을 올린 뒤 수수료를 결제하면 접수가 끝납니다. 다만 1종 대형·특수 면허나 75세 이상 고령 운전자(치매선별검사·교통안전교육 필수)는 방문 접수가 필요합니다."
+      ],
+      [
+        "온라인 신청을 마친 새 면허증은 지정한 <b>운전면허시험장 또는 가까운 경찰서 교통민원실</b>에 본인 신분증과 기존 면허증을 들고 한 번만 방문해 수령하면 됩니다. (일부 경찰서는 갱신·수령 업무를 하지 않으므로 신청 화면에서 수령 가능 경찰서를 확인하세요.)",
+        "이때 일반 플라스틱 면허증 외에 스마트폰에 탑재해 신분증처럼 쓰는 <b>IC(모바일) 운전면허증</b>으로 신청할 수도 있습니다. 사진 파일은 배경에 그림자가 있거나 지나치게 보정된 경우 반려될 수 있으니 여권 규격에 맞춘 깔끔한 정면 사진 파일을 올려 두시는 편이 안전합니다."
+      ]
+    ],
+    "closing": "운전면허 갱신은 12월 31일 직전에 몰리면 온라인 수령 예약 날짜까지 몇 주씩 밀립니다. 지금 지갑 속 면허증 만료 연도가 2026년으로 되어 있는지 10초만 먼저 확인해 보세요.",
+    "shoppingConnect": false,
+    "needsCaptureTip": true,
+    "captureTipSubIdx": 2,
+    "tags": "#운전면허갱신 #운전면허적성검사 #운전면허갱신온라인신청 #운전면허갱신과태료 #도로교통공단안전운전통합민원 #12월31일마감 #생일전후6개월 #생활정보 #기린의돈길",
+    "sources": [
+      {
+        "label": "한국도로교통공단 안전운전 통합민원 · 적성검사 및 면허갱신 안내",
+        "url": "https://www.safedriving.or.kr/guide/larGuide011.do?menuCode=MN-PO"
+      },
+      {
+        "label": "도로교통법 · 2026년 생일 전후 6개월 갱신 기간 개정 안내",
+        "url": "https://www.safedriving.or.kr/diGuide/selectDiGuide01.do"
+      }
+    ]
+  },
   "2026~2027 독감 무료 예방접종 대상(14세 확대)·기간": {
     "intro": [
       "12월 한파가 본격화되면서 학교와 직장 곳곳에서 갑작스러운 고열과 근육통을 호소하는 독감 환자가 빠르게 늘고 있습니다. 흔히 '가을에 못 맞았으니 이제 늦었다'고 생각하시지만, 독감 유행은 12월부터 이듬해 봄까지 길게 이어집니다.",
@@ -8152,42 +8743,81 @@ const RESERVE_FACT_KB = {
       }
     ]
   },
-  "12월 자동차세 2기분 납부기간·위택스 조회와 가산세": {
+  "2026 여권 재발급 온라인 신청(정부24)·수수료 52,000원": {
     "intro": [
-      "12월 중순이 되면 우편함이나 카카오톡 알림톡으로 날아오는 세금 고지서가 바로 <b>제2기분 자동차세</b>입니다. 연말 일정에 치이다가 깜빡하고 해를 넘기면 불필요한 가산세를 그대로 물게 됩니다.",
-      "2026년 제2기분 자동차세의 정확한 과세 대상과 <b>12월 16일~12월 31일 납부 기한</b>, 고지서가 안 왔을 때 위택스에서 1분 만에 확인·납부하는 방법까지 깔끔하게 정리했습니다."
+      "겨울방학이나 설 연휴 해외여행 항공권을 예약해 두고 출발 며칠 전 서랍에서 여권을 꺼냈다가, 유효기간이 몇 달 안 남은 걸 뒤늦게 발견해 식은땀을 흘리는 경우가 해마다 반복됩니다.",
+      "특히 <b>2026년 3월부터 여권 발급 수수료가 2,000원 인상</b>되었고, 온라인 재발급 신청 시 사진 규격이 엄격해 반려되면 일정이 꼬이기 쉽습니다. 정부24 온라인 신청 조건부터 최신 수수료, 수령 절차까지 정리했습니다."
     ],
     "sections": [
       [
-        "2026년 제2기분 자동차세는 <b>12월 1일 현재 자동차등록원부상 차량 소유자</b>에게 부과되며, 과세 대상 기간은 올해 7월 1일부터 12월 31일까지의 하반기분입니다. 납부 기간은 <b>12월 16일부터 12월 31일까지</b>입니다.",
-        "올해 1월·3월·6월·9월에 미리 연납으로 전액 납부한 차량이나 연세액 10만 원 이하 경차·화물차 등 6월에 전액 부과된 차량은 이번 12월 고지 대상에서 제외됩니다. 다만 하반기에 차량을 새로 구매하거나 중고차를 이전 등록했다면 소유 기간만큼 일할 계산되어 청구됩니다."
+        "여권 만료일이 아직 남아 있어도 안심할 수 없습니다. 동남아·미국·유럽 상당수 국가는 <b>입국일 기준 여권 잔여 유효기간이 최소 6개월 이상</b> 남아 있어야 입국을 허용하기 때문에, 5개월 남짓 남은 상태에서는 항공사 체크인 카운터에서 탑승 자체가 거절될 수 있습니다.",
+        "따라서 출국 예정일로부터 잔여 기간이 7~8개월 이하로 줄어들었다면 여행 성수기 혼잡을 피해 미리 재발급을 신청해 두시는 편이 훨씬 안전합니다."
       ],
       [
-        "종이 고지서를 분실했거나 이사 후 주소가 달라도 걱정하실 필요 없습니다. <b>위택스(서울시는 이택스)</b> 홈페이지 또는 '스마트 위택스' 앱에 간편인증(카카오·PASS·토스 등)으로 로그인하면 내 앞으로 부과된 지방세가 즉시 뜹니다.",
-        "고지서 우측 상단의 <b>지방세입계좌(전자납부번호)</b>로 은행 앱에서 이체하면 이체 수수료가 전혀 들지 않으며, 카카오페이·네이버페이·토스·신한SOL 등 모바일 간편결제 앱에서도 지방세 알림을 통해 1분 만에 납부할 수 있습니다."
+        "외교부 공지 기준 2026년 3월 1일부터 여권 발급 수수료가 2,000원 인상되었습니다. 만 18세 이상 성인 10년 복수여권 기준 <b>58면(알뜰형 제외 일반) 52,000원, 26면(알뜰여권) 49,000원</b>이며, 온라인 결제 시 소정의 결제대행 수수료(약 1.3~3.6%)가 별도로 붙습니다.",
+        "만 18세 미만 미성년자나 최초 발급자, 5년 내 분실 이력이 2회 이상인 경우, 로마자 성명 변경 신청자는 온라인 신청이 불가하므로 반드시 시·군·구청 여권 민원실에 직접 방문해야 합니다."
       ],
       [
-        "12월 31일은 연말 마지막 날이라 은행 영업시간과 온라인 결제 마감 시각을 놓치기 쉽습니다. 납부 기한을 하루라도 넘기면 즉시 <b>3%의 납부지연가산세</b>가 붙고, 장기 체납 시 번호판 영치나 차량 압류 등 불이익이 이어집니다.",
-        "특히 12월 31일 밤 11시 30분 이후에는 일부 금융기관 전산 점검과 맞물려 결제가 막히는 경우도 있으므로, 가급적 12월 29~30일 전에 여유 있게 처리하시는 편이 안전합니다."
+        "기존에 <b>전자여권(2008년 8월 이후 발급)을 한 번이라도 발급받은 만 18세 이상 성인</b>이라면 구청에 두 번 갈 필요 없이 <b>정부24(gov.kr) 또는 KB스타뱅킹 앱</b>에서 온라인으로 재발급을 신청할 수 있습니다.",
+        "보통 접수 후 제작·배송까지 <b>평일 기준 4~7일(연말·방학 성수기에는 최대 8~10일)</b>이 걸리며, 수령 안내 문자가 오면 지정한 시·군·구청에 본인이 직접 1회 방문해 새 여권을 받아오면 됩니다. (온라인 신청은 우편 배송이 불가능합니다.)"
       ],
       [
-        "자동차세는 국세와 달리 <b>지방세라서 신용카드 결제 시 납부대행 수수료(0.8%)가 붙지 않습니다</b>. 보유 중인 카드사의 지방세 무이자 할부 이벤트나 카드 포인트 차감 결제를 활용하면 체감 부담을 줄일 수 있습니다.",
-        "아울러 이번 12월 2기분을 납부한 뒤에는 곧바로 다가오는 2027년 1월 자동차세 연납(1년 치 선납 할인) 일정도 캘린더에 표시해 두시면 내년 세금을 한 번 더 아끼실 수 있습니다."
+        "온라인 재발급에서 가장 흔한 지연 원인은 <b>사진 파일 반려</b>입니다. 최근 6개월 내 촬영한 가로 413×세로 531픽셀 권장 JPG 파일이어야 하며, ① 흰 배경에 흰색 상의를 입어 경계가 흐린 경우 ② 안경테가 눈동자·눈썹을 가리거나 렌즈 빛 반사가 있는 경우 ③ 앞머리가 눈썹을 덮거나 과도한 보정(포토샵)이 들어간 경우 바로 반려됩니다.",
+        "새 여권을 수령하러 갈 때는 <b>신분증과 유효기간이 남아 있는 기존 여권</b>을 꼭 함께 챙겨 가셔야 기존 여권 천공(무효화) 처리 후 새 여권을 바로 교부받을 수 있습니다."
       ]
     ],
-    "closing": "12월 자동차세는 지방세라 카드 수수료가 없다는 점만 기억해도 훨씬 편하게 납부할 수 있습니다. 12월 31일 연말 혼잡을 피해 오늘 바로 위택스나 은행 앱에서 1분만 투자해 정리해 보세요.",
+    "closing": "겨울방학과 설 연휴 직전에는 여권 제작 물량이 급증해 평소보다 며칠 더 걸릴 수 있습니다. 해외 일정을 앞두고 계신다면 오늘 여권 만료일부터 확인하고 정부24로 미리 접수해 두세요.",
     "shoppingConnect": false,
     "needsCaptureTip": true,
     "captureTipSubIdx": 2,
-    "tags": "#12월자동차세 #자동차세2기분 #자동차세납부기간 #위택스자동차세 #이택스 #자동차세가산세 #지방세납부 #생활금융 #기린의돈길",
+    "tags": "#2026여권재발급 #여권온라인재발급 #정부24여권재발급 #여권발급수수료 #여권소요기간 #여권유효기간6개월 #여권사진규정 #해외여행준비 #기린의돈길",
     "sources": [
       {
-        "label": "행정안전부 위택스(WeTax) · 지방세 조회 및 납부",
-        "url": "https://www.wetax.go.kr"
+        "label": "외교부 여권안내 · 온라인 여권 재발급 및 2026년 수수료 안내",
+        "url": "https://www.passport.go.kr/home/kor/contents.do?menuPos=11"
       },
       {
-        "label": "서울시 ETAX · 자동차세 안내 및 납부",
-        "url": "https://etax.seoul.go.kr"
+        "label": "정부24 · 온라인 여권 재발급 민원 신청",
+        "url": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12600000001"
+      }
+    ]
+  },
+  "비행기 보조배터리 기내 반입 규정(1인 2개·지퍼백·선반 금지)": {
+    "intro": [
+      "해외여행 짐을 싸면서 예전 기억대로 보조배터리 서너 개를 가방에 대충 넣거나 기내 선반에 올려두었다가는, 2026년 강화된 항공 안전 기준 때문에 공항 보안검색대나 기내에서 바로 제지를 받게 됩니다.",
+      "국토교통부와 주요 항공사(대한항공·아시아나 등)가 2026년 시행 중인 <b>최신 보조배터리 기내 반입 개수(1인 2개)·Wh 계산·단락방지 포장·기내 충전 금지 수칙</b>을 한눈에 정리했습니다."
+    ],
+    "sections": [
+      [
+        "가장 크게 바뀐 핵심은 개수와 기내 사용 규정입니다. 리튬이온 보조배터리는 <b>위탁수하물(부치는 캐리어) 탑재가 절대 금지</b>이며, 기내 휴대 반입 시에도 <b>160Wh 이하 1인당 최대 2개</b>로 엄격히 제한됩니다. (160Wh 초과 대용량 배터리는 기내 반입 자체가 불가합니다.)",
+        "또한 탑승 후 비행기 안에서 <b>보조배터리로 스마트폰을 충전하거나, 좌석 USB 포트로 보조배터리를 충전하는 행위가 모두 전면 금지</b>되었습니다. 비행 중 충전이 필요하다면 좌석에 내장된 USB·전원 콘센트에 케이블만 직접 연결해 사용하셔야 합니다."
+      ],
+      [
+        "공항 보안검색대는 mAh가 아니라 <b>Wh(와트시)</b> 단위로 용량을 심사합니다. 제품 뒷면에 Wh 표기가 없다면 <b>[전압(V, 보통 3.7V) × 용량(mAh) ÷ 1,000]</b>으로 계산하면 됩니다.",
+        "일반적인 10,000mAh 보조배터리는 약 37Wh, 20,000mAh는 약 74Wh이므로 100Wh 이하 기준을 무난히 통과합니다. 다만 제품 뒷면의 용량(mAh·Wh) 글씨가 지워져 확인할 수 없는 낡은 보조배터리는 검색대에서 폐기 대상이 될 수 있으니 반드시 표기가 선명한 제품을 챙기세요."
+      ],
+      [
+        "보조배터리를 가방에 그냥 던져 넣으면 열쇠나 동전 같은 금속과 USB 단자가 닿아 합선(단락) 화재가 날 수 있어, 모든 반입 배터리는 <b>단락방지 조치(3가지 중 택 1)</b>가 필수입니다.",
+        "① 충전 단자 구멍에 절연테이프(전기테이프) 부착 ② <b>보조배터리 1개당 투명 지퍼백(비닐백) 1개씩 개별 밀봉</b> ③ 개별 보호용 파우치 보관 중 하나를 집에서 미리 챙겨 가시면 공항 카운터에서 당황하지 않고 빠르게 통과할 수 있습니다."
+      ],
+      [
+        "비행기에 탄 뒤 보조배터리와 전자담배가 든 백팩을 <b>머리 위 기내 선반(오버헤드 빈)에 올려두는 것도 금지</b>되어 있습니다. 이상 발열이나 연기가 나더라도 선반 안에서는 초기 발견이 늦어 대형 사고로 이어질 수 있기 때문입니다.",
+        "따라서 보조배터리는 반드시 <b>승객이 직접 몸에 지니거나 바로 눈에 보이는 좌석 앞 주머니(또는 앞 좌석 밑 소지품)</b>에 보관해야 합니다. 무선 고데기(배터리 분리 불가형) 역시 위탁·기내 모두 거절되는 노선이 많으니 여행 전 함께 점검해 두세요."
+      ]
+    ],
+    "closing": "보조배터리 규정은 '1인 2개 이하 + 투명 지퍼백 개별 포장 + 좌석 앞 주머니 보관 + 기내 충전 금지' 네 가지만 기억하면 완벽합니다. 출발 전날 캐리어 대신 기내 가방에 지퍼백부터 미리 챙겨 두세요.",
+    "shoppingConnect": false,
+    "needsCaptureTip": false,
+    "captureTipSubIdx": 1,
+    "tags": "#비행기보조배터리반입규정 #보조배터리기내반입 #2026보조배터리규정 #보조배터리Wh계산 #기내선반보관금지 #기내충전금지 #해외여행준비물 #공항꿀팁 #기린의돈길",
+    "sources": [
+      {
+        "label": "대한항공 · 보조배터리 기내 반입 및 사용 금지 기준 안내 (2026년 개정)",
+        "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/260410-powerbanks-guide"
+      },
+      {
+        "label": "대한민국 정책브리핑(국토교통부) · 보조배터리 기내 안전관리 강화 수칙",
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148939574"
       }
     ]
   },
@@ -8227,45 +8857,6 @@ const RESERVE_FACT_KB = {
       {
         "label": "식품의약품안전처 · 겨울철 노로바이러스 식중독 예방 수칙",
         "url": "https://www.mfds.go.kr"
-      }
-    ]
-  },
-  "2026 연말정산 신용카드 vs 체크카드 황금비율 25% 공식": {
-    "intro": [
-      "연말이 가까워지면 직장인 사이에서 가장 많이 나오는 질문이 '지금이라도 신용카드를 접고 체크카드만 써야 하나요?'입니다. 결론부터 말씀드리면 본인의 <b>총급여 25% 문턱을 넘겼는지 여부</b>에 따라 정답이 완전히 갈립니다.",
-      "국세청 2026년 귀속 기준 신용카드·체크카드 소득공제 황금비율과 <b>올해부터 확대된 자녀 가구 추가 한도</b>, 그리고 긁어도 공제가 전혀 안 되는 제외 항목까지 한 번에 정리했습니다."
-    ],
-    "sections": [
-      [
-        "신용카드 등 소득공제는 1년 동안 쓴 총 사용액이 <b>본인 총급여의 25%를 초과한 금액부터</b> 시작됩니다. 예를 들어 연봉이 4,800만 원이라면 1,200만 원까지는 신용카드를 쓰든 체크카드를 쓰든 세금 공제가 0원입니다.",
-        "게다가 국세청은 최저사용금액 25%를 채울 때 공제율이 낮은 신용카드 사용분부터 먼저 소진해 줍니다. 따라서 총급여 25% 구간까지는 할인·적립 혜택이 좋은 신용카드를 쓰고, <b>25%를 넘기는 시점부터 공제율이 2배인 체크카드·현금영수증</b>으로 갈아타는 것이 황금비율입니다."
-      ],
-      [
-        "25% 초과분부터 적용되는 공제율은 <b>신용카드 15%, 체크카드·현금영수증·도서·공연·박물관 등 문화비 30%, 전통시장과 대중교통 40%</b>입니다.",
-        "기본 공제 한도는 총급여 7,000만 원 이하 근로자 <b>연 300만 원</b>, 7,000만 원 초과자는 <b>연 250만 원</b>입니다. 기본 한도를 다 채웠더라도 전통시장·대중교통·문화비 사용분은 별도의 추가 한도(총급여 7,000만 이하 최대 300만 원, 초과 200만 원)가 따로 열립니다."
-      ],
-      [
-        "<b>2026년 귀속 연말정산에서 꼭 챙겨야 할 변화는 자녀 수에 따른 기본 공제 한도 확대</b>입니다. 양육비 부담이 큰 다자녀·유자녀 가구의 경우 자녀 수에 따라 신용카드 기본 소득공제 한도가 상향 적용되어, 기존 300만 원 한도에 막혀 버려지던 초과 사용액까지 추가로 공제받을 수 있게 되었습니다.",
-        "12월이 끝나기 전 홈택스 연말정산 미리보기나 카드사 연간 누적 사용액을 열어 내 사용액이 25%를 얼마나 넘겼는지, 한도가 남아 있는지 확인한 뒤 남은 12월 결제를 몰아주면 체감 환급액이 확실히 달라집니다."
-      ],
-      [
-        "카드 명세서 총액만 보고 '25%는 거뜬히 넘겼겠지'라고 착각하기 쉬운 함정이 바로 <b>소득공제 제외 항목</b>입니다. 대표적으로 ① 세금·공과금(전기·수도·가스·아파트관리비) ② 4대보험료·민간 보험료 ③ 통신비 ④ 신차 구입비(중고차는 10% 인정) ⑤ 해외 결제 및 면세점 지출은 카드 공제 금액에서 빠집니다.",
-        "반면 <b>의료비, 미취학·초등 저학년 예체능 학원비, 교복 구입비</b>는 신용카드 공제와 의료비·교육비 세액공제를 중복으로 받을 수 있으므로, 연말에 큰 의료비나 안경·교복 지출이 있다면 본인 명의로 결제해 두 배 혜택을 챙기세요."
-      ]
-    ],
-    "closing": "총급여 25% 이전은 신용카드 혜택, 25% 이후는 체크카드·현금영수증 30% 공제라는 큰 틀만 잡아도 연말정산의 절반은 성공입니다. 12월 31일 자정 전까지 내 누적 사용액부터 한 번 점검해 보세요.",
-    "shoppingConnect": false,
-    "needsCaptureTip": true,
-    "captureTipSubIdx": 1,
-    "tags": "#연말정산신용카드 #신용카드체크카드황금비율 #총급여25퍼센트 #신용카드소득공제 #체크카드공제율 #2026연말정산 #다자녀카드공제 #절세꿀팁 #기린의돈길",
-    "sources": [
-      {
-        "label": "국세청 · 신용카드 등 사용금액 소득공제 안내",
-        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2304&cntntsId=238938"
-      },
-      {
-        "label": "국세청 홈택스 · 연말정산 미리보기",
-        "url": "https://www.hometax.go.kr"
       }
     ]
   },
@@ -8461,45 +9052,6 @@ const RESERVE_FACT_KB = {
       {
         "label": "한국정보통신진흥협회(KAIT) · 유료방송 미환급액 조회",
         "url": "https://www.smartchoice.or.kr/smc/service/tvrefund.do"
-      }
-    ]
-  },
-  "2026 연말정산 기부금 세액공제(정치자금 10만·종교단체)": {
-    "intro": [
-      "12월 마지막 주가 되면 연말정산 환급을 조금이라도 늘리기 위해 기부금 공제를 알아보는 직장인이 부쩍 늘어납니다. 다만 기부금은 종류에 따라 10만 원을 내고 사실상 10만 원을 돌려받는 항목이 있는 반면, 소득 한도에 걸려 이월되는 항목도 있습니다.",
-      "2026년 귀속 기준 <b>정치자금기부금·특례기부금·일반기부금(종교단체 포함)의 정확한 공제율과 한도</b>, 그리고 간소화에 누락된 종교단체 영수증 챙기는 방법까지 정리했습니다."
-    ],
-    "sections": [
-      [
-        "국세청 기준 <b>정치자금기부금은 10만 원 이하 금액에 100/110(지방소득세 10% 포함 시 사실상 100% 전액)</b> 세액공제가 적용됩니다. 결정세액이 남아 있는 직장인이라면 10만 원을 후원하고 연말정산에서 10만 원을 그대로 돌려받는 구조입니다. 10만 원 초과~3,000만 원 이하는 15%(지방세 포함 16.5%)가 공제됩니다.",
-        "특례기부금(국가·지자체·국공립병원 등)과 일반기부금(사회복지단체·종교단체 등)은 합산 금액의 <b>1,000만 원 이하 15%, 1,000만 원 초과분 30%</b>(지방소득세 별도 10% 추가 절감)를 산출세액에서 빼 줍니다."
-      ],
-      [
-        "헌금이나 후원금을 낸 분들이 가장 많이 착각하는 것이 '연봉의 10%'로 한도를 계산하는 것입니다. 기부금 공제 한도는 총급여가 아니라 근로소득공제를 뺀 <b>근로소득금액을 기준으로 일반기부금은 30%, 종교단체 지정기부금은 10%</b>가 적용됩니다.",
-        "예를 들어 총급여가 5,000만 원이라면 근로소득금액은 약 3,775만 원이므로, 종교단체 기부금의 당해 연도 공제 한도는 500만 원이 아니라 약 377만 5,000원 수준이 됩니다."
-      ],
-      [
-        "그렇다고 올해 한도를 넘겨 낸 기부금이 사라지는 것은 아닙니다. 한도를 초과한 특례·일반기부금은 <b>다음 해부터 최대 10년간 이월공제</b>가 가능하므로, 영수증을 버리지 말고 연말정산 명세서에 꼭 신고해 두어야 내년 이후 순차적으로 공제받을 수 있습니다.",
-        "또한 나이 제한은 없지만 <b>연 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)인 배우자·부모님·자녀가 낸 기부금</b>도 합산 공제가 가능합니다. 다만 정치자금기부금은 반드시 근로자 본인 명의 지출분만 인정됩니다."
-      ],
-      [
-        "2026년 귀속 공제를 받으려면 반드시 <b>2026년 12월 31일 23시 59분 전까지 결제가 완료</b>되어야 합니다. 1월 1일 새벽에 결제하면 내년(2027년 귀속)으로 넘어갑니다.",
-        "특히 교회·사찰·성당 등 종교단체 기부금은 홈택스 간소화서비스에 자동 등록되지 않는 경우가 많습니다. 이때는 기부금 영수증만 받아오면 서류 보완 요청이 나올 수 있으니, 해당 단체의 <b>고유번호증 사본과 소속증명서(또는 법인설립허가증 사본)</b>를 함께 챙겨 회사에 제출하시는 것이 정석입니다."
-      ]
-    ],
-    "closing": "기부금 세액공제는 결정세액이 0원이라면 추가로 돌려받을 세금이 없으므로, 먼저 내 원천징수 영수증이나 미리보기에서 결정세액이 남아 있는지 확인한 뒤 12월 31일 전에 전략적으로 활용하시기 바랍니다.",
-    "shoppingConnect": false,
-    "needsCaptureTip": false,
-    "captureTipSubIdx": 2,
-    "tags": "#2026기부금세액공제 #연말정산기부금 #정치자금기부금 #종교단체기부금한도 #기부금영수증 #10년이월공제 #연말정산절세 #기린의돈길",
-    "sources": [
-      {
-        "label": "국세청 · 기부금 세액공제 공제율 및 한도 공식 안내",
-        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239040"
-      },
-      {
-        "label": "국세청 홈택스 · 전자기부금 영수증 조회",
-        "url": "https://www.hometax.go.kr"
       }
     ]
   },
@@ -8713,6 +9265,30 @@ function buildAdaptiveArticle(item, plan, title) {
 const RADAR_DATA = [
   {
     "rank": 1,
+    "keyword": "2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜",
+    "shortLabel": "2027 공휴일·황금연휴 달력",
+    "category": "생활·꿀팁",
+    "score": 99,
+    "badge": "12월검색1위·119일휴일",
+    "searchVol": "342,000",
+    "competition": "중간 (연말 검색 최상위)",
+    "compLevel": "mid",
+    "hook": "우주항공청 발표 2027년 주 5일제 총 휴일은 119일, 대체공휴일은 노동절·제헌절 포함 7일입니다. 추석 연차 2일로 최장 9일 쉬는 황금연휴 구간과 3일 이상 연휴 10차례를 정리했습니다.",
+    "plan": 1,
+    "shoppingConnect": false,
+    "needsCaptureTip": false,
+    "captureTipSubIdx": 1,
+    "titles": [
+      "2027년 공휴일 달력 총정리! 대체공휴일 7일·총 119일 휴일과 추석 9일 황금연휴",
+      "2027년 추석 연차 2일 쓰면 9일 쉰다! 9월 11일~19일 황금연휴와 3일 연휴 10차례",
+      "노동절(5/3)·제헌절(7/19)도 대체공휴일! 2027년 달라진 공휴일과 빨간날 일정표",
+      "2027년 설날(2/6~9)부터 크리스마스 대체공휴일(12/27)까지 월별 연차 효율 베스트",
+      "공휴일 0일인 4월·11월 피해서 여행 잡는 법, 2027년 직장인 연차 배치 전략"
+    ],
+    "tags": "#2027년공휴일 #2027년달력 #2027대체공휴일 #2027추석황금연휴 #2027설날연휴 #노동절대체공휴일 #제헌절대체공휴일 #연차쓰기좋은날 #기린의돈길"
+  },
+  {
+    "rank": 2,
     "keyword": "2026 연말정산 간소화서비스 일정·누락 영수증 5종",
     "shortLabel": "연말정산 간소화·누락 영수증",
     "category": "재테크·지원금",
@@ -8736,7 +9312,7 @@ const RADAR_DATA = [
     "tags": "#2026연말정산간소화서비스 #연말정산일정 #연말정산누락서류 #연말정산안경구입비 #연말정산일괄제공 #홈택스연말정산 #13월의월급 #재테크꿀팁 #기린의돈길"
   },
   {
-    "rank": 2,
+    "rank": 3,
     "keyword": "2027년 최저임금 시급 10,700원 월급·4대보험 실수령액",
     "shortLabel": "2027 최저임금 10,700원 월급",
     "category": "재테크·지원금",
@@ -8760,7 +9336,31 @@ const RADAR_DATA = [
     "tags": "#2027년최저임금 #2027최저시급 #최저임금10700원 #2027최저월급 #월급실수령액 #209시간계산 #4대보험공제 #직장인꿀팁 #기린의돈길"
   },
   {
-    "rank": 3,
+    "rank": 4,
+    "keyword": "12월 31일 마감 운전면허 갱신·적성검사 온라인 신청과 과태료",
+    "shortLabel": "운전면허 갱신 12/31 마감",
+    "category": "생활·꿀팁",
+    "score": 99,
+    "badge": "12/31마감·생일기준개정",
+    "searchVol": "265,000",
+    "competition": "낮음 (블루오션)",
+    "compLevel": "low",
+    "hook": "면허증 앞면에 '2026.12.31'이 적혀 있다면 올해 안에 반드시 갱신해야 과태료(최대 3만 원)와 1종 면허 취소를 막습니다. 2026년 '생일 전후 6개월' 개정 기준과 온라인 5분 신청법을 정리했습니다.",
+    "plan": 2,
+    "shoppingConnect": false,
+    "needsCaptureTip": true,
+    "captureTipSubIdx": 2,
+    "titles": [
+      "운전면허 갱신 12월 31일 마감! 1종 적성검사 1년 넘기면 면허 취소됩니다 (온라인 신청법)",
+      "지갑 속 운전면허증 지금 열어보세요! 2026년 바뀐 '생일 전후 6개월' 갱신 기준 총정리",
+      "면허시험장 3시간 대기 없이 5분 끝! 건강검진 기록으로 운전면허 적성검사 온라인 신청",
+      "운전면허 갱신 과태료 1종 3만 원·2종 2만 원, 기간 넘겼을 때 수습하는 순서",
+      "모바일 운전면허증(IC) vs 일반 면허증 수수료 차이와 갱신 사진 규격 주의사항"
+    ],
+    "tags": "#운전면허갱신 #운전면허적성검사 #운전면허갱신온라인신청 #운전면허갱신과태료 #도로교통공단안전운전통합민원 #12월31일마감 #생일전후6개월 #생활정보 #기린의돈길"
+  },
+  {
+    "rank": 5,
     "keyword": "2026~2027 독감 무료 예방접종 대상(14세 확대)·기간",
     "shortLabel": "독감 무료접종 14세 확대·증상",
     "category": "건강·다이어트",
@@ -8784,31 +9384,55 @@ const RADAR_DATA = [
     "tags": "#2026독감무료예방접종 #독감예방접종대상 #독감14세무료 #A형독감초기증상 #질병관리청예방접종도우미 #겨울독감 #독감유행 #건강관리 #기린의돈길"
   },
   {
-    "rank": 4,
-    "keyword": "12월 자동차세 2기분 납부기간·위택스 조회와 가산세",
-    "shortLabel": "12월 자동차세 2기분 납부",
-    "category": "재테크·지원금",
-    "score": 99,
-    "badge": "12/31마감·급상승",
-    "searchVol": "228,000",
+    "rank": 6,
+    "keyword": "2026 여권 재발급 온라인 신청(정부24)·수수료 52,000원",
+    "shortLabel": "여권 온라인 재발급·수수료",
+    "category": "생활·꿀팁",
+    "score": 98,
+    "badge": "겨울여행폭주·수수료개정",
+    "searchVol": "238,000",
     "competition": "낮음 (블루오션)",
     "compLevel": "low",
-    "hook": "2026년 12월 제2기분 자동차세 납부기간은 12월 16일부터 12월 31일까지입니다. 고지서 없이 위택스·이택스에서 1분 조회하는 방법과 미납 시 3% 가산세, 카드 납부 팁을 정리했습니다.",
-    "plan": 2,
+    "hook": "2026년 3월 여권 발급 수수료가 2,000원 올라 성인 10년 58면 52,000원·26면 49,000원이 됐습니다. 정부24 온라인 신청 조건, 사진 반려 피하는 법, 출국 6개월 규정을 정리했습니다.",
+    "plan": 1,
     "shoppingConnect": false,
     "needsCaptureTip": true,
     "captureTipSubIdx": 2,
     "titles": [
-      "2026년 12월 자동차세 2기분 납부기간(12/16~31)! 고지서 없이 위택스 1분 조회·납부법",
-      "12월 자동차세 기한 하루 넘기면 3% 가산세! 미납 불이익과 자동이체 확인법",
-      "1월에 연납했는데 12월 자동차세 고지서가 또 왔다면? 하반기 차량 교체·이전 기준",
-      "자동차세 2기분 카드 납부할 때 무이자할부·포인트 결제 놓치지 않는 실전 팁",
-      "12월 자동차세 낼 때 같이 챙겨둘 2027년 1월 연납 알림 설정 방법"
+      "2026 여권 재발급 온라인 신청(정부24) 완벽 가이드! 인상된 수수료 52,000원과 소요기간",
+      "여권 유효기간 5개월 남았는데 비행기 못 탄다? 해외 출국 전 6개월 규정 체크리스트",
+      "구청 두 번 안 가도 됩니다! 정부24·KB스타뱅킹 여권 온라인 재발급 조건과 수령 준비물",
+      "온라인 여권 재발급 사진 반려 1위 이유 4가지 (흰옷·안경테·귀 가림·과도한 포토샵)",
+      "출국이 당장 며칠 남았다면? 긴급여권 발급 조건과 인천공항 여권민원센터 이용법"
     ],
-    "tags": "#12월자동차세 #자동차세2기분 #자동차세납부기간 #위택스자동차세 #이택스 #자동차세가산세 #지방세납부 #생활금융 #기린의돈길"
+    "tags": "#2026여권재발급 #여권온라인재발급 #정부24여권재발급 #여권발급수수료 #여권소요기간 #여권유효기간6개월 #여권사진규정 #해외여행준비 #기린의돈길"
   },
   {
-    "rank": 5,
+    "rank": 7,
+    "keyword": "비행기 보조배터리 기내 반입 규정(1인 2개·지퍼백·선반 금지)",
+    "shortLabel": "보조배터리 기내 반입 규정",
+    "category": "생활·꿀팁",
+    "score": 98,
+    "badge": "2026강화·출국필수",
+    "searchVol": "198,000",
+    "competition": "낮음 (블루오션)",
+    "compLevel": "low",
+    "hook": "2026년 강화된 항공 안전 규정으로 보조배터리는 160Wh 이하 '1인 최대 2개'로 줄고 기내 사용·충전 및 머리 위 선반 보관이 전면 금지됐습니다. 지퍼백·절연테이프 준비와 Wh 계산법을 정리했습니다.",
+    "plan": 2,
+    "shoppingConnect": false,
+    "needsCaptureTip": false,
+    "captureTipSubIdx": 1,
+    "titles": [
+      "2026 비행기 보조배터리 기내 반입 규정 총정리! 1인 2개 제한·선반 금지·기내 충전 불가",
+      "공항 보안검색에서 보조배터리 뺏기기 싫다면? 지퍼백 1개당 1개 분리·절연테이프 기준",
+      "20,000mAh 보조배터리 비행기 탈 수 있을까? 3초 만에 끝내는 Wh(와트시) 계산 공식",
+      "기내에서 보조배터리로 폰 충전하다 승무원 제지받습니다! 2026년 달라진 기내 보관 수칙",
+      "위탁수하물(부치는 짐)에 보조배터리·전자담배 넣으면 안 되는 이유와 검색대 통과 팁"
+    ],
+    "tags": "#비행기보조배터리반입규정 #보조배터리기내반입 #2026보조배터리규정 #보조배터리Wh계산 #기내선반보관금지 #기내충전금지 #해외여행준비물 #공항꿀팁 #기린의돈길"
+  },
+  {
+    "rank": 8,
     "keyword": "겨울철 노로바이러스 장염 잠복기·증상과 지사제 주의",
     "shortLabel": "노로바이러스 장염·지사제 주의",
     "category": "건강·다이어트",
@@ -8832,31 +9456,7 @@ const RADAR_DATA = [
     "tags": "#노로바이러스증상 #노로바이러스잠복기 #겨울장염 #노로바이러스지사제 #굴식중독 #장염음식 #질병관리청 #겨울건강 #기린의돈길"
   },
   {
-    "rank": 6,
-    "keyword": "2026 연말정산 신용카드 vs 체크카드 황금비율 25% 공식",
-    "shortLabel": "신용·체크카드 25% 황금비율",
-    "category": "재테크·지원금",
-    "score": 99,
-    "badge": "연말막판·자녀한도확대",
-    "searchVol": "186,000",
-    "competition": "낮음 (블루오션)",
-    "compLevel": "low",
-    "hook": "총급여 25%까지는 혜택 좋은 신용카드로 쓰고, 초과분부터 공제율 30%인 체크카드·현금영수증으로 갈아타는 것이 정석입니다. 2026년 귀속 자녀 수별 추가 한도 확대까지 정리했습니다.",
-    "plan": 3,
-    "shoppingConnect": false,
-    "needsCaptureTip": true,
-    "captureTipSubIdx": 1,
-    "titles": [
-      "2026 연말정산 신용카드 vs 체크카드 황금비율! 총급여 25% 기준과 자녀 추가 한도",
-      "1년 내내 체크카드만 썼는데 왜 환급이 적을까? 신용카드 15%·체크 30% 공제 구조",
-      "총급여 7,000만 원 이하 300만 한도, 2026년부터 다자녀 가구는 카드 공제 얼마 더 받나",
-      "12월 31일 전 마지막 결제 전략! 신용카드 공제 안 되는 항목(아파트관리비·보험료) 체크",
-      "전통시장·대중교통 40% 추가 한도까지 꽉 채우는 연말 카드 소득공제 실전 계산법"
-    ],
-    "tags": "#연말정산신용카드 #신용카드체크카드황금비율 #총급여25퍼센트 #신용카드소득공제 #체크카드공제율 #2026연말정산 #다자녀카드공제 #절세꿀팁 #기린의돈길"
-  },
-  {
-    "rank": 7,
+    "rank": 9,
     "keyword": "2026 연말정산 전세대출 원리금·주담대 이자 주택자금 공제",
     "shortLabel": "전세대출·주담대 주택자금 공제",
     "category": "재테크·지원금",
@@ -8880,7 +9480,7 @@ const RADAR_DATA = [
     "tags": "#연말정산주택자금공제 #전세자금대출소득공제 #주담대이자소득공제 #장기주택저당차입금 #주택임차차입금 #2026연말정산 #직장인절세 #기린의돈길"
   },
   {
-    "rank": 8,
+    "rank": 10,
     "keyword": "2026 기초연금 수급자격 선정기준액(단독 247만·부부 395만)",
     "shortLabel": "2026 기초연금 247만·395만",
     "category": "재테크·지원금",
@@ -8904,7 +9504,7 @@ const RADAR_DATA = [
     "tags": "#2026기초연금 #기초연금선정기준액 #기초연금수급자격 #소득인정액계산 #1961년생기초연금 #복지로 #부모님연금 #재테크정보 #기린의돈길"
   },
   {
-    "rank": 9,
+    "rank": 11,
     "keyword": "2026 육아휴직급여 상한액 250만 원·사후지급금 폐지·단기휴직",
     "shortLabel": "육아휴직 250만·단기휴직",
     "category": "재테크·지원금",
@@ -8928,7 +9528,7 @@ const RADAR_DATA = [
     "tags": "#2026육아휴직급여 #육아휴직250만원 #사후지급금폐지 #단기육아휴직 #겨울방학육아휴직 #6플러스6부모육아휴직제 #고용24 #워킹맘꿀팁 #기린의돈길"
   },
   {
-    "rank": 10,
+    "rank": 12,
     "keyword": "겨울 전기요금 누진제 200·400kWh 구간과 난방가전 전기세",
     "shortLabel": "겨울 전기세 누진제 400kWh",
     "category": "가전·리빙",
@@ -8952,7 +9552,7 @@ const RADAR_DATA = [
     "tags": "#겨울전기요금누진제 #전기요금누진구간 #400kWh전기세 #온풍기전기세 #전기히터전기세 #전기장판전기세 #한전파워플래너 #난방비절약 #기린의돈길"
   },
   {
-    "rank": 11,
+    "rank": 13,
     "keyword": "통신비 미환급금 스마트초이스 1분 조회와 부가서비스 해지",
     "shortLabel": "통신비 미환급금 1분 조회",
     "category": "재테크·지원금",
@@ -8976,31 +9576,7 @@ const RADAR_DATA = [
     "tags": "#통신비미환급금조회 #스마트초이스 #통신미환급액 #유료방송미환급액 #휴대폰유료부가서비스해지 #숨은돈찾기 #통신비절약 #생활금융 #기린의돈길"
   },
   {
-    "rank": 12,
-    "keyword": "2026 연말정산 기부금 세액공제(정치자금 10만·종교단체)",
-    "shortLabel": "연말정산 기부금 세액공제",
-    "category": "재테크·지원금",
-    "score": 98,
-    "badge": "12/31마감·전액공제",
-    "searchVol": "122,000",
-    "competition": "낮음 (블루오션)",
-    "compLevel": "low",
-    "hook": "12월 31일 자정 전까지 결제해야 2026년 귀속으로 인정되는 기부금 세액공제! 정치자금 10만 원 사실상 전액 환급 구조와 종교단체 10% 한도, 10년 이월공제 규칙을 정리했습니다.",
-    "plan": 1,
-    "shoppingConnect": false,
-    "needsCaptureTip": false,
-    "captureTipSubIdx": 2,
-    "titles": [
-      "2026 연말정산 기부금 세액공제 총정리! 정치자금 10만 원 전액 환급과 종교단체 한도",
-      "교회 헌금·후원금 다 공제될까? 종교단체 10% vs 일반기부금 30% 한도 계산 실수 주의",
-      "12월 31일 자정 마감! 결정세액 남아 있다면 정치자금 10만 원 세액공제 원리 확인하세요",
-      "종교단체 기부금 영수증, 간소화에 안 뜰 때 꼭 받아야 할 고유번호증·소속증명서 2종",
-      "한도 넘긴 기부금 그냥 날아갈까? 10년간 이월공제 챙기는 방법과 부양가족 기부금 조건"
-    ],
-    "tags": "#2026기부금세액공제 #연말정산기부금 #정치자금기부금 #종교단체기부금한도 #기부금영수증 #10년이월공제 #연말정산절세 #기린의돈길"
-  },
-  {
-    "rank": 13,
+    "rank": 14,
     "keyword": "겨울 정전기 방지법 니트·패딩·차문 따끔거림 해결 루틴",
     "shortLabel": "겨울 정전기 방지법",
     "category": "생활·꿀팁",
@@ -9024,7 +9600,7 @@ const RADAR_DATA = [
     "tags": "#겨울정전기방지 #정전기없애는법 #니트정전기 #차문정전기 #옷정전기방지 #섬유유연제 #겨울생활꿀팁 #생활정보 #기린의돈길"
   },
   {
-    "rank": 14,
+    "rank": 15,
     "keyword": "수면무호흡증·코골이 수면다원검사 건강보험 비용과 실비",
     "shortLabel": "수면다원검사 건보·실비 비용",
     "category": "건강·다이어트",
@@ -9048,7 +9624,7 @@ const RADAR_DATA = [
     "tags": "#수면다원검사비용 #수면다원검사건강보험 #수면다원검사실비 #수면무호흡증증상 #코골이치료 #양압기건강보험 #수면클리닉 #건강정보 #기린의돈길"
   },
   {
-    "rank": 15,
+    "rank": 16,
     "keyword": "2026 연말정산 초등 1~2학년 예체능 학원비 교육비 공제",
     "shortLabel": "초등 예체능 학원비 세액공제",
     "category": "재테크·지원금",
@@ -9070,30 +9646,6 @@ const RADAR_DATA = [
       "초등 예체능 학원비 간소화 누락 막는 법: 12월에 학원에 요청할 교육비 납입증명서"
     ],
     "tags": "#2026교육비세액공제 #초등예체능학원비공제 #태권도학원비연말정산 #피아노학원비공제 #대학생교육비소득요건폐지 #2026연말정산 #학부모절세 #기린의돈길"
-  },
-  {
-    "rank": 16,
-    "keyword": "비상금 파킹통장 우대금리 한도 초과 함정 피하기",
-    "shortLabel": "파킹통장 우대금리 한도 함정",
-    "category": "재테크·지원금",
-    "score": 99,
-    "badge": "한도초과함정·일복리",
-    "searchVol": "72,300",
-    "competition": "낮음 (블루오션)",
-    "compLevel": "low",
-    "hook": "광고에서는 연 3~7%대 파킹통장이라고 해서 2,000만 원을 넣었는데 실제 이자가 1%대밖에 안 나온다면 '우대금리 구간 한도' 함정에 걸린 겁니다. 구간별 금리 쪼개기와 CMA 비교 공식을 정리했습니다.",
-    "plan": 2,
-    "shoppingConnect": false,
-    "needsCaptureTip": true,
-    "captureTipSubIdx": 1,
-    "titles": [
-      "파킹통장 연 3% 믿고 2천만 원 넣었다가 이자 1%대 받는 '한도 초과' 함정",
-      "비상금 1,000만 원 넘을 때 절대 한 통장에 몰아넣으면 안 되는 이자 구조",
-      "저축은행 파킹통장 vs 시중은행 vs 증권사 CMA! 내 금액별 유리한 곳 한눈 정리",
-      "매일 이자 받기 버튼 누르는 일복리 파킹통장, 실제로 얼마나 더 이득일까?",
-      "급여이체·마케팅 동의 조건 때문에 피곤하다면? 조건 없는 파킹통장 고르는 법"
-    ],
-    "tags": "#파킹통장우대금리함정 #비상금파킹통장 #파킹통장한도초과 #증권사CMA비교 #일복리파킹통장 #단기자금운용 #예금자보호 #재테크팁 #기린의돈길"
   }
 ];
 
@@ -10144,7 +10696,7 @@ function buildSearchViewsAiPrompt(item, plan) {
 2. 글쓰기 핵심 원칙 (조회수·체류시간 중심 / 순수 정보성 · 쇼핑커넥트 배제)
 - 첫 2문장에서 검색자가 가장 궁금해하는 결론·숫자·핵심 기준을 바로 제시해 이탈률을 줄입니다.
 - "~에 대해 알아보겠습니다", "결론적으로", "요약하자면" 같은 AI 티 나는 서두·마무리와 과도한 이모지·체크리스트 박스 남발을 금지합니다.
-- 실제 경험 있는 생활·경제 에디터처럼 친절하면서도 단정하고 신뢰감 있는 해요체/합쇼체 문장으로 씁니다.
+- 실제 경험 있는 생활·경제 에디터처럼 친절하면서도 단정하고 신뢰감 있는 문장으로 씁니다.
 - 모바일 네이버 가독성을 위해 한 문단은 2~3문장(공백 포함 120~180자) 이내로 끊고 문단 사이 여백을 둡니다.
 - 홍보성 제휴 링크나 상품 추천 멘트는 넣지 않고, 오직 독자의 문제 해결과 공식 팩트 정보에만 집중합니다.
 

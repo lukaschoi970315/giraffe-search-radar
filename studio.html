@@ -2267,6 +2267,181 @@ button {
 .ai-prompt-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .ai-prompt-pre { white-space: pre-wrap; word-break: break-word; font-family: 'Pretendard', 'Noto Sans KR', monospace; font-size: 12.5px; line-height: 1.65; color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; max-height: 520px; overflow-y: auto; user-select: text; }
 
+/* ==================== PUBLISH MODE TOGGLE & AUTHOR MEMO UI ==================== */
+.publish-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0 4px 0;
+}
+.publish-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 3px;
+}
+.publish-mode-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.publish-mode-btn:hover {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.7);
+}
+.publish-mode-btn.active {
+  background: #03C75A;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(3, 199, 90, 0.28);
+}
+.publish-mode-btn.active[data-mode="search"] {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+}
+.publish-mode-hint {
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 600;
+}
+.author-memo-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.author-memo-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.author-memo-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.author-memo-input:focus {
+  border-color: #03C75A;
+  box-shadow: 0 0 0 2px rgba(3, 199, 90, 0.12);
+}
+.author-memo-clear {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.author-memo-clear:hover {
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+.sidebar-memo-wrap {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sidebar-memo-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #475569;
+}
+.sidebar-memo-input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+}
+.sidebar-memo-input:focus {
+  border-color: #03C75A;
+}
+.radar-memo-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.homefeed-capture-dock {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.homefeed-ai-off-banner {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 9px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.homefeed-capture-card {
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  border-radius: 9px;
+  padding: 11px 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #1e293b;
+  font-weight: 600;
+}
+.homefeed-capture-slot-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f766e;
+  background: #ccfbf1;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+@media (max-width: 759px) {
+  .author-memo-bar,
+  .radar-memo-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2332,6 +2507,11 @@ button {
           </div>
         </div>
 
+        <div class="sidebar-memo-wrap">
+          <label for="sidebar-memo-input" class="sidebar-memo-label">내 한 줄 생각 / 메모 (선택)</label>
+          <input id="sidebar-memo-input" type="text" class="sidebar-memo-input" placeholder="예: 검사비 100만 원이라길래 포기할 뻔했는데 건보 된다길래 찾아봄" aria-label="내 한 줄 생각 / 메모 (선택)" />
+        </div>
+
         <div class="sidebar-cat-bar" role="tablist" aria-label="사이드바 카테고리 필터">
           <button type="button" class="sb-cat-chip active" onclick="setSidebarCategory('ALL', this)">전체</button>
           <button type="button" class="sb-cat-chip" onclick="setSidebarCategory('재테크·지원금', this)">재테크</button>
@@ -2378,11 +2558,31 @@ button {
               </button>
             </div>
 
-            <div class="plan-switcher" role="group" aria-label="기획안 선택">
+            <div id="plan-switcher-wrap" class="plan-switcher" role="group" aria-label="기획안 선택" style="display:none;">
               <button type="button" id="plan-pill-1" class="plan-pill active" onclick="switchPlan(1)">Plan 1 · 공감 해결</button>
               <button type="button" id="plan-pill-2" class="plan-pill" onclick="switchPlan(2)">Plan 2 · 손실 회피</button>
               <button type="button" id="plan-pill-3" class="plan-pill" onclick="switchPlan(3)">Plan 3 · 실전 비교</button>
             </div>
+          </div>
+
+          <div class="publish-mode-row">
+            <div class="publish-mode-tabs" role="tablist" aria-label="발행 모드 선택">
+              <button type="button" id="pubmode-btn-homefeed" class="publish-mode-btn active" data-mode="homefeed" role="tab" aria-selected="true" onclick="setPublishMode('homefeed')">
+                📱 홈판 노출용 (초단문·캡처형)
+              </button>
+              <button type="button" id="pubmode-btn-search" class="publish-mode-btn" data-mode="search" role="tab" aria-selected="false" onclick="setPublishMode('search')">
+                🔎 검색 유입용 (상세 정보형)
+              </button>
+            </div>
+            <span id="publish-mode-hint" class="publish-mode-hint">650~900자 초단문 · 직접 캡처 2~3곳 · AI 이미지 OFF</span>
+          </div>
+
+          <div class="author-memo-bar">
+            <label for="studio-memo-input" class="author-memo-label">내 한 줄 생각 / 메모 (선택)</label>
+            <input id="studio-memo-input" type="text" class="author-memo-input"
+                   placeholder="예: 검사비 100만 원이라길래 포기할 뻔했는데 건보 된다길래 찾아봄"
+                   aria-label="내 한 줄 생각 / 메모 (선택)" />
+            <button type="button" id="btn-clear-memo" class="author-memo-clear" style="display:none;" onclick="clearAuthorMemo()">지우기</button>
           </div>
 
           <div class="studio-action-row">
@@ -2396,7 +2596,7 @@ button {
               <button type="button" id="btn-copy-tags" class="btn-outline" onclick="copyTags()">
                 🏷️ 태그 복사
               </button>
-              <button type="button" id="btn-download-all" class="btn-green-tint" onclick="downloadAllImages()">
+              <button type="button" id="btn-download-all" class="btn-green-tint" onclick="downloadAllImages()" style="display:none;">
                 📥 대표 썸네일 1장 저장
               </button>
               <a id="btn-open-naver" href="https://blog.naver.com/giraffemoneyroad?Redirect=Write&categoryNo=10" target="_blank" rel="noopener noreferrer" onclick="copyAllOneTouch()" class="btn-outline">
@@ -2414,7 +2614,7 @@ button {
               📄 에디토리얼 원고 · 제목
             </button>
             <button type="button" id="mobile-btn-photos" class="mobile-pane-btn" onclick="setMobileStudioPane('photos')">
-              ⭐ 대표 썸네일 (1장)
+              📸 캡처 가이드 (AI OFF)
             </button>
           </div>
         </div>
@@ -2428,7 +2628,7 @@ button {
                   📄 원고 본문
                 </button>
                 <button type="button" id="wtab-btn-titles" class="widget-tab-btn" onclick="switchWriterTab('titles')">
-                  🎯 제목 5종
+                  🎯 제목 추천
                 </button>
                 <button type="button" id="wtab-btn-seo" class="widget-tab-btn" onclick="switchWriterTab('seo')">
                   🏷️ SEO · 내부링크
@@ -2438,7 +2638,7 @@ button {
                 </button>
               </div>
               <div class="pane-right-tools">
-                <button type="button" id="btn-toggle-markers" class="mini-toggle-pill" onclick="toggleInlineMarkers()">
+                <button type="button" id="btn-toggle-markers" class="mini-toggle-pill" onclick="toggleInlineMarkers()" style="display:none;">
                   📍 위치칩 OFF
                 </button>
                 <button type="button" class="select-all-link" onclick="selectPreviewAll()">전체선택</button>
@@ -2462,21 +2662,21 @@ button {
             </div>
           </div>
 
-          <!-- RIGHT PANE: HIGH-RES 1 PHOTO PER SUBHEADING DOCK (3~4 TOTAL) -->
+          <!-- RIGHT PANE: CAPTURE GUIDE (HOMEFEED DEFAULT) / SINGLE HERO THUMBNAIL (SEARCH MODE) -->
           <div class="studio-right-pane">
             <div class="pane-header-bar">
               <div class="photo-dock-controls">
-                <div class="seg-switch" role="group" aria-label="사진 보기 모드">
-                  <button type="button" id="photo-mode-single-btn" class="seg-btn active" onclick="setPhotoViewMode('single')">
-                    ⭐ 대표 1장 (기본 · AI 남발 방지)
+                <div class="seg-switch" role="group" aria-label="AI 이미지 생성 모드">
+                  <button type="button" id="photo-mode-off-btn" class="seg-btn active" onclick="setPhotoViewMode('off')">
+                    🚫 AI 이미지 OFF (홈판 기본)
                   </button>
-                  <button type="button" id="photo-mode-all-btn" class="seg-btn" onclick="setPhotoViewMode('all')">
-                    🖼️ 보조 포함 (3~4장)
+                  <button type="button" id="photo-mode-single-btn" class="seg-btn" onclick="setPhotoViewMode('single')">
+                    ⭐ 대표 썸네일 1장 (검색용)
                   </button>
                 </div>
 
                 <div class="logo-control-group">
-                  <span class="photo-clean-badge">✨ 무텍스트 고화질 실사</span>
+                  <span id="photo-clean-badge" class="photo-clean-badge">🛡️ AI 활용 배지 방지</span>
                   <button type="button" id="photo-usage-pill" class="photo-quota-pill" onclick="handlePhotoUsagePillClick()" title="한번 사용한 사진은 자동 잠금되어 다른 글에 중복 배정되지 않습니다. 클릭 시 사용 이력 확인/초기화">🔒 미사용 계산 중</button>
                 </div>
               </div>
@@ -2497,7 +2697,7 @@ button {
               <h1 class="hero-title" style="margin:0;">🔥 검색량·조회수 우선 키워드 레이더 <span id="hero-published-chip" class="sidebar-count-pill">112편 제외</span></h1>
               <div class="hero-stats">
                 <span class="stat-chip"><strong>검색 최우선 16편 + 리저브 14편 (총 30편 · 완전 비중복)</strong></span>
-                <span class="stat-chip" id="hero-photo-dedup-chip"><strong>대표 1장(기본) + HTML 표 · 중복차단 ON</strong></span>
+                <span class="stat-chip" id="hero-photo-dedup-chip"><strong>홈판 AI OFF · 검색 대표 1장 · 중복차단 ON</strong></span>
               </div>
             </div>
 
@@ -2519,6 +2719,13 @@ button {
               <button type="button" id="btn-discover-kw" class="btn-outline" onclick="runKeywordDiscovery()">🔍 롱테일 발굴</button>
               <button type="button" id="btn-instant-write" class="btn-naver" onclick="handleInstantWriteSubmit()">✨ 스튜디오 열기</button>
             </form>
+
+            <div class="radar-memo-row">
+              <label for="discovery-memo-input" class="author-memo-label">내 한 줄 생각 / 메모 (선택)</label>
+              <input id="discovery-memo-input" type="text" class="author-memo-input"
+                     placeholder="예: 검사비 100만 원이라길래 포기할 뻔했는데 건보 된다길래 찾아봄"
+                     aria-label="내 한 줄 생각 / 메모 (선택)" />
+            </div>
 
             <div id="quick-seed-row" class="quick-seed-row"></div>
 
@@ -2636,10 +2843,10 @@ button {
           </p>
         </article>
         <article class="guide-card">
-          <span class="guide-step-num">STEP 02 · 섹션별 고화질 사진 3~4장</span>
-          <h3>소제목당 무텍스트 실사 1장 집중</h3>
+          <span class="guide-step-num">STEP 02 · 발행 모드별 이미지 분리</span>
+          <h3>홈판 AI OFF · 검색 대표 썸네일 1장</h3>
           <p>
-            우측 도크에서 소제목 문맥에 맞춘 고화질 사진 3~4장만 집중 배치했습니다. 첫 번째 사진이 홈판 대표 썸네일이며, <b>[📋 복사 → Ctrl+V]</b> 또는 <b>[📥 고화질 사진 저장]</b>으로 바로 올리세요.
+            <b>홈판 노출용</b>에서는 네이버 'AI 활용' 배지 방지를 위해 AI 이미지를 기본 OFF로 두고 직접 캡처 자리 2~3곳을 안내합니다. <b>검색 유입용</b>에서는 대표 썸네일 1장만 깔끔하게 제공합니다.
           </p>
         </article>
         <article class="guide-card">
@@ -2666,7 +2873,9 @@ const LOADED_IMG_CACHE = {};
 
 const STUDIO_OPTIONS = {
   includeShoppingConnect: false, // 기본값 OFF (생활·가전 글 선택 토글)
-  photoViewMode: 'single'        // 'single' (기본: 대표 썸네일 1장 + 본문 HTML 표) | 'all' (보조 사진 포함)
+  publishMode: 'homefeed',       // 'homefeed' (기본값: 홈판 노출용 초단문·캡처형) | 'search' (검색 유입용 상세 정보형)
+  photoViewMode: 'off',          // 'off' (홈판 기본: AI 이미지 자동 생성 OFF) | 'single' (검색용: 대표 썸네일 1장)
+  authorMemo: ''                 // 내 한 줄 생각 / 메모 (선택)
 };
 
 function clearVisualCache() {
@@ -5391,66 +5600,139 @@ function mergeLiveBlogPosts(posts, totalCount = 0) {
   };
 }
 
+function detectPublishedPostCategory(post) {
+  const s = `${post?.title || ''} ${post?.kw || ''}`;
+  if (/건강검진|실손|혈당|거북목|스트레칭|걷기|다이어트|용종|치아씨드|대상포진|백일해|예방접종|콜레스테롤|비타민|역류성|노로바이러스|독감|수면다원|수면무호흡|코골이|진드기|비염|장염/.test(s)) {
+    return '건강·다이어트';
+  }
+  if (/보일러|인덕션|전기장판|세탁기|건조기|공기청정기|에어프라이어|식기세척기|가습기|시스템에어컨|환풍기|안정기|샤워기|냉장고|냉동실|전자레인지|전기포트|이어폰|스피커|아이폰|배터리교체|페이스아이디/.test(s)) {
+    return '가전·리빙';
+  }
+  if (/연말정산|세액공제|소득공제|노란우산|예금자보호|부모급여|환급금|내일배움카드|신용카드|포인트|건강보험|피부양자|주택연금|온누리|중도상환|전입신고|계약갱신|신생아특례|배당주|코스트코|양도소득세|트래블로그|문화누리|휴면예금|자동차세|보험금|에너지캐시백|도시가스|IRP|임대차|ISA|월세|청년도약|청년미래|연금저축|세금|전세대출|연차수당|기초연금|육아휴직|고향사랑|신용점수|알뜰폰|선택약정|통신비|최저임금|파킹통장|국민연금|자동차다이렉트보험|주휴수당|실업급여|교육비/.test(s)) {
+    return '재테크·지원금';
+  }
+  return '생활·꿀팁';
+}
+
 function getRecommendedInternalLinks(rawKeyword, rawCategory, limit = 3) {
   const kw = normalizeKwKey(rawKeyword);
-  const cat = String(rawCategory || '');
+  const cat = String(rawCategory || '').trim();
   const posts = getAllPublishedPosts().filter(p => p.url && p.title && normalizeKwKey(p.kw) !== kw);
-  if (!posts.length) return [];
+  if (!posts.length || !cat) return [];
+
+  // Only consider published posts whose category strictly matches the current article's category
+  const sameCategoryPosts = posts.filter(p => detectPublishedPostCategory(p) === cat);
+  if (!sameCategoryPosts.length) return [];
 
   const clusterMatchers = [
     {
+      cat: '생활·꿀팁',
       kwTest: /결로|곰팡이|창문|베란다/,
-      postTest: /보일러|도시가스절약캐시백|한전에너지캐시백|욕실환풍기/
+      postTest: /뽁뽁이|곰팡이|결로|창문/
     },
     {
-      kwTest: /패딩|티셔츠|흰옷|얼룩|줄눈|욕실|매트리스|진드기/,
-      postTest: /건조기청소|삼성세탁기청소|욕실환풍기청소|싱크대하수구/
+      cat: '생활·꿀팁',
+      kwTest: /패딩|티셔츠|흰옷|얼룩|정전기|니트/,
+      postTest: /패딩|세탁|얼룩|의류|티셔츠|신발냄새/
     },
     {
-      kwTest: /자동차|앞유리|성에|배터리|타이어|공기압/,
-      postTest: /자동차세연납신청|자동차다이렉트보험|보일러동파방지/
+      cat: '생활·꿀팁',
+      kwTest: /자동차|앞유리|성에|자동차배터리|차량배터리|타이어|공기압|운전면허/,
+      postTest: /자동차|앞유리|성에|운전면허|타이어/
     },
     {
-      kwTest: /전기장판|인덕션|전기포트|전자레인지|냉동실|성에|안경/,
-      postTest: /한전에너지캐시백|에어프라이어기름때|스텐냄비|건조기청소/
+      cat: '생활·꿀팁',
+      kwTest: /공휴일|연휴|여권|비행기|보조배터리|여행/,
+      postTest: /공휴일|연휴|여행|가볼만한곳|여권|비행기/
     },
     {
-      kwTest: /연말정산|부양가족|맞벌이|노란우산|소득공제/,
-      postTest: /연말정산미리보기|개인형IRP세액공제|고향사랑기부제|건강보험피부양자/
+      cat: '생활·꿀팁',
+      kwTest: /욕실|줄눈|물때|청소|싱크대|텀블러/,
+      postTest: /욕실|물때|하수구|냄새|청소|텀블러/
     },
     {
-      kwTest: /예금|파킹통장|국민연금|추납|부모급여|알뜰폰/,
-      postTest: /휴면예금찾아줌|청년미래적금|ISA계좌장단점|통신비선택약정25할인|신생아특례대출/
+      cat: '가전·리빙',
+      kwTest: /전기장판|전기요금|누진제|난방|온풍기|보일러/,
+      postTest: /보일러|전기장판|난방|외출모드|분배기/
     },
     {
-      kwTest: /역류성식도염|콜레스테롤|LDL|비타민D|식단|건강검진/,
-      postTest: /혈당스파이크증상|국가건강검진마감조회|실손24|건강보험료환급금/
+      cat: '가전·리빙',
+      kwTest: /인덕션|전기포트|전자레인지|냉동실|성에|에어프라이어|식기세척기|가습기|건조기|세탁기|매트리스/,
+      postTest: /인덕션|에어프라이어|식기세척기|가습기|건조기|세탁기|공기청정기|환풍기|보일러/
+    },
+    {
+      cat: '재테크·지원금',
+      kwTest: /연말정산|부양가족|맞벌이|노란우산|소득공제|세액공제|주택자금|전세대출|교육비|학원비/,
+      postTest: /연말정산|세액공제|부양가족|IRP|고향사랑기부제|월세세액공제|전세대출|노란우산|세금환급/
+    },
+    {
+      cat: '재테크·지원금',
+      kwTest: /예금|파킹통장|국민연금|추납|기초연금|주택연금|연금/,
+      postTest: /예금자보호|휴면예금|청년미래적금|청년도약계좌|ISA|연금저축|주택연금|노란우산/
+    },
+    {
+      cat: '재테크·지원금',
+      kwTest: /부모급여|육아휴직|신생아|출산/,
+      postTest: /부모급여|신생아특례대출|국민내일배움카드/
+    },
+    {
+      cat: '재테크·지원금',
+      kwTest: /통신비|알뜰폰|스마트초이스|부가서비스|선택약정/,
+      postTest: /알뜰폰|선택약정|통신비|휴면예금|숨은보험금|신용카드/
+    },
+    {
+      cat: '재테크·지원금',
+      kwTest: /최저임금|주휴수당|연차수당|실업급여|급여/,
+      postTest: /주휴수당|연차수당|실업급여|국민내일배움카드/
+    },
+    {
+      cat: '건강·다이어트',
+      kwTest: /역류성식도염|콜레스테롤|LDL|비타민D|식단|건강검진|혈당/,
+      postTest: /혈당스파이크|국가건강검진|건강검진예약|치아씨드|걷기운동/
+    },
+    {
+      cat: '건강·다이어트',
+      kwTest: /수면다원검사|수면무호흡|코골이|실비/,
+      postTest: /실손24|용종제거실비|국가건강검진|건강검진예약/
+    },
+    {
+      cat: '건강·다이어트',
+      kwTest: /독감|예방접종|백신|노로바이러스|장염/,
+      postTest: /대상포진백신|백일해예방접종|국가건강검진|실손24/
     }
   ];
 
-  const matchedRule = clusterMatchers.find(m => m.kwTest.test(kw));
-  const topWinners = /올리브영12월세일|K패스교통카드|주택임대차신고|ISA계좌장단점|청년미래적금|국가건강검진마감|건강보험피부양자|휴면예금찾아줌|숨은보험금찾기|신용카드소멸포인트/;
+  const stopTokens = new Set(['방법', '기준', '조건', '신청', '조회', '정리', '이유', '추천', '비용', '가격', '할인', '비교', '예방', '관리', '해결', '대처', '주의', '겨울', '겨울철', '최신', '온라인', '무료', '자동', '확인', '한도', '기간', '일정', '루틴', '사용', '청소']);
+  const kwTokens = String(rawKeyword || '')
+    .replace(/[^가-힣a-zA-Z0-9\s·]/g, ' ')
+    .split(/[\s·]+/)
+    .map(t => t.trim())
+    .filter(t => t.length >= 2 && !/^\d+$/.test(t) && !stopTokens.has(t));
 
-  const scored = posts.map((p, idx) => {
-    const title = String(p.title || '');
+  const matchedRule = clusterMatchers.find(m => m.cat === cat && m.kwTest.test(kw));
+
+  const scored = sameCategoryPosts.map((p) => {
+    const cleanTitle = normalizeKoreanLinkTitle(p.title || '');
+    const titleNoSpace = normalizeKwKey(cleanTitle);
     const pKw = String(p.kw || '');
     let score = 0;
-    if (matchedRule && (matchedRule.postTest.test(title) || matchedRule.postTest.test(pKw))) {
+
+    if (matchedRule && (matchedRule.postTest.test(cleanTitle) || matchedRule.postTest.test(pKw) || matchedRule.postTest.test(titleNoSpace))) {
       score += 60;
     }
-    if (topWinners.test(pKw) || topWinners.test(title)) {
-      score += 25;
+
+    let tokenHits = 0;
+    for (const tok of kwTokens) {
+      if (cleanTitle.includes(tok) || titleNoSpace.includes(tok)) {
+        tokenHits++;
+      }
     }
-    if (cat === '재테크·지원금' && /세액공제|환급|적금|ISA|임대차|보험금|예금|포인트|캐시백|피부양자/.test(title)) {
-      score += 18;
-    }
-    if (cat === '생활·꿀팁' && /할인|세일|카드|교통|선택약정|동파|캐시백/.test(title)) {
-      score += 18;
-    }
-    // Slight recency bonus
-    score += Math.max(0, 15 - idx * 0.25);
+    score += tokenHits * 25;
+
     return { post: p, score };
-  });
+  }).filter(x => x.score >= 25);
+
+  if (!scored.length) return [];
 
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map(x => x.post);
@@ -6447,18 +6729,18 @@ function getPlanMeta(plan) {
   if (plan === 2) {
     return {
       label: "Plan 2 · 손실 회피형",
-      leadTone: "솔직히 모르고 지나치면 손해 보기 쉬운 지점부터 먼저 짚어 드릴게요."
+      leadTone: ""
     };
   }
   if (plan === 3) {
     return {
       label: "Plan 3 · 실전 비교형",
-      leadTone: "내 조건에서 어느 쪽이 유리한지 핵심 기준만 표로 비교해 봤어요."
+      leadTone: ""
     };
   }
   return {
     label: "Plan 1 · 공감 해결형",
-    leadTone: "처음 보면 헷갈리는 기준과 순서만 짧고 깔끔하게 정리했습니다."
+    leadTone: ""
   };
 }
 
@@ -7156,7 +7438,9 @@ function renderSectionBlockHtml(block) {
   return '';
 }
 
-function buildCRankInternalLinksHtml(kw, category) {
+function buildCRankInternalLinksHtml(kw, category, publishMode) {
+  const mode = publishMode || (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.publishMode) || 'homefeed';
+  if (mode === 'homefeed') return '';
   const recPosts = typeof getRecommendedInternalLinks === 'function'
     ? getRecommendedInternalLinks(kw, category, 3)
     : [];
@@ -7190,7 +7474,7 @@ function wrapArticleShell({ title, introParagraphs, sections, subheadings, shopp
   }).join('\n\n  ');
 
   const closingHtml = closingParagraph
-    ? `<p style="margin: 22px 0 18px 0; line-height: 1.85; font-size: 16px; color: #111111; font-weight: 700;">👉 ${closingParagraph}</p>`
+    ? `<p style="margin: 22px 0 18px 0; line-height: 1.85; font-size: 16px; color: #111111; font-weight: 700;">${closingParagraph}</p>`
     : '';
 
   const srcHtml = (sources && sources.length)
@@ -7223,12 +7507,12 @@ const RESERVE_FACT_KB = {
   "2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜": {
     "intro": [
       "연말이 되면 항공권이랑 숙소부터 보려고 내년 달력을 먼저 켜게 되죠. 우주항공청 월력요항 기준으로 <b>2027년 주 5일제 전체 휴일은 119일</b>입니다.",
-      "3일 이상 쉬는 연휴만 10차례나 되거든요. 핵심 날짜랑 연차 쓰기 좋은 날만 바로 확인하실 수 있게 정리해 봤어요."
+      "3일 이상 쉬는 연휴가 총 10차례 배치돼 있어 월별 대체공휴일 날짜를 미리 체크해 두면 연차 쓰기가 한결 편해집니다."
     ],
     "sections": [
       [
         "2027년 관공서 공휴일은 일요일과 국경일·명절을 합쳐 총 72일입니다. 토요일 52일을 더한 뒤 토요일과 겹치는 공휴일 5일을 빼면 119일이 나와요.",
-        "솔직히 달력 숫자만 보면 매해 비슷해 보이지만, 2027년은 체감이 꽤 다릅니다. 2026년부터 공휴일로 지정된 노동절과 제헌절이 토요일과 겹치면서 월요일 대체공휴일이 새로 붙었거든요."
+        "달력 숫자만 보면 매해 비슷해 보이지만, 2027년은 체감이 꽤 다릅니다. 2026년부터 공휴일로 지정된 노동절과 제헌절이 토요일과 겹치면서 월요일 대체공휴일이 새로 붙었거든요."
       ],
       [
         "2027년 대체공휴일은 총 7일이고, 대부분 월요일에 배치되어 3일 연휴로 이어집니다.",
@@ -7287,7 +7571,7 @@ const RESERVE_FACT_KB = {
         }
       ],
       [
-        "제 기준으로 연차 가성비가 제일 좋은 구간은 단연 추석이랑 5월 초입니다. 아래 3개 구간만 먼저 체크해 두셔도 충분해요.",
+        "연차 하루당 쉬는 날이 가장 길게 늘어나는 구간은 추석과 5월 초입니다. 아래 3개 구간부터 먼저 확인해 두면 일정 잡기가 수월해요.",
         {
           "type": "list",
           "ordered": true,
@@ -7330,12 +7614,12 @@ const RESERVE_FACT_KB = {
   "2026 연말정산 간소화서비스 일정·누락 영수증 5종": {
     "intro": [
       "1월 중순에 홈택스 간소화 PDF만 내려받아 회사에 제출하는 분들이 많죠. 그런데 영수증 발급 기관이 자료를 안 넘긴 항목은 간소화 화면에 0원으로 뜹니다.",
-      "저도 예전에 안경 구입비를 카드 긁었으니 자동 반영될 줄 알았다가 그대로 날린 적이 있어요. 1월 오픈 일정과 직접 챙겨야 할 5가지만 딱 정리해 드릴게요."
+      "안경 구입비나 월세처럼 카드로 결제해도 자동 집계에서 빠지는 항목이 적지 않습니다. 1월 오픈 일정과 직접 챙겨야 할 누락 영수증 5가지를 미리 확인해 두세요."
     ],
     "sections": [
       [
         "2026년 귀속 연말정산은 12월 미리보기 마감 이후 1월 15일 간소화서비스 개통으로 본격 시작됩니다.",
-        "솔직히 1월 15일 당일에 바로 제출하는 건 비추천해요. 병원이나 학원이 뒤늦게 추가 자료를 올리는 경우가 많아서, <b>최종 확정본이 열리는 1월 20일 이후</b>에 한 번 더 내려받는 편이 깔끔합니다."
+        "1월 15일 당일에 바로 제출하기보다 며칠 기다리는 편이 안전합니다. 병원이나 학원이 뒤늦게 추가 자료를 올리는 경우가 많아, <b>최종 확정본이 열리는 1월 20일 이후</b>에 한 번 더 내려받는 편이 깔끔해요."
       ],
       [
         "카드 결제를 했더라도 아래 5개 항목은 간소화 조회에서 빠지는 일이 흔합니다.",
@@ -7469,7 +7753,7 @@ const RESERVE_FACT_KB = {
         "실제 통장에 들어오는 금액은 대략 <b>월 201~202만 원 안팎</b>으로 보시면 됩니다. 만약 급여 안에 비과세 식대 20만 원이 별도 항목으로 잡혀 있으면 세금·보험료가 줄어 몇만 원 더 받게 돼요."
       ],
       [
-        "솔직히 신입·알바 계약할 때 제일 많이 놓치는 부분이 수습 10% 감액(9,630원) 조건입니다. 아무 계약에나 다 적용되는 게 아니거든요.",
+        "신입·알바 계약에서 가장 자주 헷갈리는 부분이 수습 10% 감액(9,630원) 조건입니다. 아무 계약에나 다 적용되는 게 아니거든요.",
         {
           "type": "list",
           "ordered": false,
@@ -7500,7 +7784,7 @@ const RESERVE_FACT_KB = {
   "12월 31일 마감 운전면허 갱신·적성검사 온라인 신청과 과태료": {
     "intro": [
       "매년 12월 마지막 주가 되면 면허시험장 대기 시간이 3~4시간씩 밀립니다. 지갑 속 면허증 앞면에 <b>2026.12.31</b>이 적힌 분들이 한꺼번에 몰리거든요.",
-      "저도 예전에 연말에 시험장 갔다가 반나절을 날린 뒤로는 무조건 온라인으로 먼저 접수합니다. 2026년 바뀐 기간 기준과 5분 신청법만 깔끔히 정리해 드릴게요."
+      "연말 현장 대기 없이 끝내려면 온라인 접수를 먼저 확인하는 편이 훨씬 빠릅니다. 2026년 바뀐 갱신 기간 기준과 온라인 신청 절차를 확인해 보세요."
     ],
     "sections": [
       [
@@ -7508,7 +7792,7 @@ const RESERVE_FACT_KB = {
         "2026년 1월 1일 도로교통법 개정으로 새로 산정되는 갱신 기간은 <b>'본인 생일 전후 6개월 이내'</b>로 바뀌었어요. 내 정확한 만료일은 안전운전 통합민원에서 바로 조회됩니다."
       ],
       [
-        "솔직히 1종 면허 가진 분들은 기한을 절대 가볍게 넘기시면 안 됩니다. 2종과 달리 1년이 지나면 면허가 아예 취소되거든요.",
+        "1종 면허 소지자는 갱신 기한을 특히 주의해야 합니다. 2종과 달리 1년이 지나면 면허가 아예 취소되거든요.",
         {
           "type": "table",
           "headers": [
@@ -7616,7 +7900,7 @@ const RESERVE_FACT_KB = {
         }
       ],
       [
-        "솔직히 동네 병원 무작정 갔다가 무료 물량 떨어져서 헛걸음하는 일이 꽤 많습니다. 출발 전 1분만 이렇게 확인하고 가세요.",
+        "동네 병원에 무작정 갔다가 무료 백신 물량이 소진돼 헛걸음하는 일이 적지 않습니다. 출발 전 1분만 미리 확인하고 방문하세요.",
         {
           "type": "list",
           "ordered": true,
@@ -7655,12 +7939,12 @@ const RESERVE_FACT_KB = {
   "2026 여권 재발급 온라인 신청(정부24)·수수료 52,000원": {
     "intro": [
       "비행기 표 다 끊어놓고 출발 일주일 전에 여권 만료일 보고 당황하는 경우가 정말 많아요. 만료가 안 지났어도 <b>잔여 기간이 6개월 미만이면 탑승 자체가 거절</b>되는 나라가 많습니다.",
-      "2026년 3월 인상된 여권 수수료와 구청을 한 번만 가도 되는 정부24 온라인 재발급 핵심만 바로 정리해 드릴게요."
+      "2026년 3월 인상된 여권 수수료와 구청 방문을 1회로 줄이는 정부24 온라인 재발급 기준을 미리 확인해 두면 출국 준비가 수월합니다."
     ],
     "sections": [
       [
         "동남아·미국·유럽 상당수 국가는 입국일 기준 여권 유효기간이 최소 6개월 이상 남아 있어야 합니다. 5개월 남짓 남았다면 체크인 카운터에서 막힐 수 있어요.",
-        "제 경험상 유효기간이 7~8개월 이하로 떨어졌을 때 성수기 피해서 미리 바꿔 두는 게 마음 편합니다."
+        "출국 성수기에는 발급 기간이 길어지므로 유효기간이 7~8개월 이하로 남았을 때 미리 갱신해 두는 편이 안전합니다."
       ],
       [
         "2026년 3월 1일부터 외교부 여권 발급 수수료가 2,000원 인상됐습니다. 성인 10년 복수여권 기준 금액은 아래와 같아요.",
@@ -7696,7 +7980,7 @@ const RESERVE_FACT_KB = {
         "참고로 미성년자, 최초 발급자, 5년 내 2회 이상 분실자는 온라인 신청이 안 되니 처음부터 구청에 방문하세요."
       ],
       [
-        "솔직히 온라인 재발급이 늦어지는 원인의 8할은 <b>사진 파일 반려</b>입니다. 올리기 전에 아래 4가지만 꼭 걸러 내세요.",
+        "온라인 재발급이 지연되는 가장 큰 원인은 <b>사진 파일 반려</b>입니다. 업로드 전에 아래 4가지 기준을 먼저 점검하세요.",
         {
           "type": "list",
           "ordered": false,
@@ -7729,7 +8013,7 @@ const RESERVE_FACT_KB = {
   "비행기 보조배터리 기내 반입 규정(1인 2개·지퍼백·선반 금지)": {
     "intro": [
       "예전 생각만 하고 보조배터리 서너 개를 백팩에 대충 넣어 공항 가면 2026년엔 검색대에서 바로 걸립니다. 국토교통부와 주요 항공사 기준이 훨씬 엄격해졌거든요.",
-      "저도 최근 출국할 때 보니 지퍼백 포장 여부랑 개수를 카운터에서부터 꼼꼼히 보더라고요. 출국 전 딱 4가지 수칙만 챙기시면 됩니다."
+      "공항 체크인 카운터와 보안검색대에서 지퍼백 포장 여부와 개수를 꼼꼼히 확인합니다. 출국 전 아래 4가지 수칙을 미리 맞춰 두세요."
     ],
     "sections": [
       [
@@ -7768,7 +8052,7 @@ const RESERVE_FACT_KB = {
             ]
           ]
         },
-        "솔직히 오래 써서 뒷면 용량 글씨가 지워진 배터리는 현장에서 폐기될 수 있으니, 글씨가 선명한 제품만 챙기시는 게 안전합니다."
+        "오래 사용해 뒷면 용량 표기가 지워진 배터리는 현장에서 반입이 거절될 수 있으므로 표기가 선명한 제품만 챙기는 편이 안전합니다."
       ],
       [
         "USB 단자가 열쇠나 동전에 닿아 합선되는 걸 막기 위해 아래 3가지 중 하나는 반드시 준비하셔야 합니다.",
@@ -7814,7 +8098,7 @@ const RESERVE_FACT_KB = {
   "겨울철 노로바이러스 장염 잠복기·증상과 지사제 주의": {
     "intro": [
       "식중독은 여름 병이라고 생각하기 쉽지만, 노로바이러스는 영하 20℃에서도 살아남아 오히려 겨울에 환자가 급증합니다. 제철 생굴이나 가족 간 접촉으로 하루 만에 퍼지는 일이 흔해요.",
-      "저도 겨울에 한 번 크게 앓고 나서야 알코올 손소독제가 소용없다는 걸 알았습니다. 초기 대처와 가족 전염 끊는 기준을 실전 위주로 정리해 드릴게요."
+      "노로바이러스는 알코올 손소독제로 사멸하지 않아 일반 감기·식중독과 대처 방식이 다릅니다. 초기 수분 보충과 가족 간 전염 차단 기준을 확인해 두세요."
     ],
     "sections": [
       [
@@ -7886,7 +8170,7 @@ const RESERVE_FACT_KB = {
   "2026 연말정산 전세대출 원리금·주담대 이자 주택자금 공제": {
     "intro": [
       "연말정산에서 단일 항목으로 환급액 차이가 제일 크게 나는 게 주택자금 공제입니다. 매달 나가는 전세대출 원리금이나 주담대 이자를 꽤 크게 돌려받을 수 있거든요.",
-      "솔직히 이 항목은 조건이 복잡해서 헷갈리기 쉬워요. 다른 건 제쳐두고 <b>12월 31일 기준 세대주 여부와 아래 한도표</b>만 먼저 대조해 보시면 됩니다."
+      "주택자금 공제는 요건이 여러 갈래라 헷갈리기 쉽습니다. 먼저 <b>12월 31일 기준 세대주 여부와 아래 한도표</b>부터 대조해 보세요."
     ],
     "sections": [
       [
@@ -7965,7 +8249,7 @@ const RESERVE_FACT_KB = {
   "2026 기초연금 수급자격 선정기준액(단독 247만·부부 395만)": {
     "intro": [
       "부모님이 만 65세가 되면 '집도 있고 조금 버시니까 안 되겠지' 하고 아예 신청을 안 하는 집이 많아요. 그런데 2026년 선정기준액이 단독 247만 원까지 크게 올라 대상자가 훨씬 넓어졌습니다.",
-      "저도 부모님 모의계산을 직접 돌려보고 나서야 공제 폭이 생각보다 크다는 걸 알았어요. 올해 기준표와 탈락 함정만 깔끔히 짚어 드릴게요."
+      "근로소득과 기본재산 공제 폭이 커서 실제 소득인정액은 생각보다 낮게 나오는 경우가 많습니다. 올해 기준표와 자주 탈락하는 요건을 확인해 보세요."
     ],
     "sections": [
       [
@@ -7992,7 +8276,7 @@ const RESERVE_FACT_KB = {
         }
       ],
       [
-        "솔직히 여기서 제일 헷갈리는 게 '월급 250만 원 = 탈락'이라는 오해입니다. 선정기준액은 월급 그대로가 아니라 큰 공제를 뺀 <b>소득인정액</b>으로 계산하거든요.",
+        "여기서 가장 흔한 오해가 '월급 250만 원 = 탈락'이라는 생각입니다. 선정기준액은 월급 그대로가 아니라 큰 공제를 뺀 <b>소득인정액</b>으로 계산하거든요.",
         "근로소득은 기본공제를 먼저 빼고 남은 금액의 30%를 한 번 더 깎아 줍니다. 집도 대도시 기준 기본재산 1억 3,500만 원과 대출을 뺀 뒤 연 4%로 월 환산하기 때문에, 아파트 한 채가 있어도 통과하는 경우가 많아요."
       ],
       [
@@ -8039,7 +8323,7 @@ const RESERVE_FACT_KB = {
   "2026 육아휴직급여 상한액 250만 원·사후지급금 폐지·단기휴직": {
     "intro": [
       "예전엔 육아휴직을 써도 월 150만 원 상한에 25% 사후지급금까지 떼여서 생활비 부담이 컸죠. 지금은 <b>월 최대 250만 원·사후지급금 폐지</b>로 조건이 완전히 달라졌습니다.",
-      "여기에 2026년 8월부터 방학 때 1~2주만 끊어 쓰는 <b>단기 육아휴직</b>까지 열려서 맞벌이 부모님들 관심이 엄청 높아요. 바뀐 금액표와 신청 순서만 핵심만 정리했습니다."
+      "여기에 2026년 8월부터 방학 기간에 1~2주만 끊어 쓰는 <b>단기 육아휴직</b>까지 도입되면서 활용 폭이 훨씬 넓어졌습니다."
     ],
     "sections": [
       [
@@ -8114,7 +8398,7 @@ const RESERVE_FACT_KB = {
   "겨울 전기요금 누진제 200·400kWh 구간과 난방가전 전기세": {
     "intro": [
       "가스비 좀 아껴 보겠다고 거실에 전기 온풍기를 들였다가 전기요금 고지서 보고 깜짝 놀라는 집이 많아요. 겨울엔 전기요금 누진 구간이 여름보다 훨씬 좁아지기 때문입니다.",
-      "저도 예전에 2,000W 온풍기 한 달 돌렸다가 3단계 누진을 맞고 바로 치웠어요. 겨울 누진표랑 가전별 전력량만 비교해 보셔도 답이 금방 나옵니다."
+      "소비전력이 2,000W 안팎인 온풍기를 매일 몇 시간씩 돌리면 3단계 누진 구간에 금방 진입합니다. 겨울 누진표와 가전별 소비전력을 비교해 보세요."
     ],
     "sections": [
       [
@@ -8168,7 +8452,7 @@ const RESERVE_FACT_KB = {
         "이 상태에서 2,000W 온풍기를 하루 3시간씩만 더 틀면 총 480~540kWh가 돼서, 온풍기 하나 때문에 전기세가 6~7만 원 이상 훌쩍 뛰어요."
       ],
       [
-        "솔직히 총 광열비를 제일 아끼는 조합은 명확합니다. <b>집 전체 공기는 도시가스 보일러로 데우고, 잠자리나 책상 발밑만 150W급 저전력 매트</b>로 보조하는 방식이 가성비가 제일 좋아요.",
+        "총 광열비 부담을 줄이는 조합은 명확합니다. <b>집 전체 공기는 도시가스 보일러로 데우고, 잠자리나 책상 발밑만 150W급 저전력 매트</b>로 보조하는 방식이 효율적이에요.",
         "스마트 계량기(AMI)가 있는 집이라면 한전 <b>파워플래너 앱</b>에서 실시간 사용량이 보이니, 월 380kWh 도달 푸시 알림을 걸어 두시면 3단계 진입 전에 브레이크를 걸 수 있습니다."
       ]
     ],
@@ -8191,7 +8475,7 @@ const RESERVE_FACT_KB = {
   "통신비 미환급금 스마트초이스 1분 조회와 부가서비스 해지": {
     "intro": [
       "번호이동을 하거나 이사하면서 인터넷을 해지하고 나면 정산이 다 끝났다고 생각하기 쉽죠. 그런데 할인 정산 차액이나 장비 보증금이 통신사에 그대로 남아 있는 경우가 꽤 있습니다.",
-      "저도 몇 년 전 해지한 인터넷 보증금 2만 원 넘게 잠들어 있는 걸 여기서 찾았어요. 한국통신사업자연합회 공식 사이트에서 1분 만에 확인하는 법을 정리해 드릴게요."
+      "몇 년 전 해지한 인터넷 보증금이나 과오납 요금이 그대로 남아 있는 사례가 적지 않습니다. 한국통신사업자연합회 공식 사이트에서 1분 만에 조회할 수 있어요."
     ],
     "sections": [
       [
@@ -8236,7 +8520,7 @@ const RESERVE_FACT_KB = {
         }
       ],
       [
-        "솔직히 미환급금보다 더 큰 돈이 새는 곳이 <b>통신사 유료부가서비스</b>입니다. 본인인증 팝업이나 대리점 개통 때 끼워 넣은 월 1,100~9,900원 서비스가 몇 년씩 빠져나가는 집이 정말 많거든요.",
+        "미환급금보다 더 큰 금액이 빠져나가는 곳은 <b>통신사 유료부가서비스</b>입니다. 본인인증 팝업이나 개통 때 추가된 월 1,100~9,900원 서비스가 몇 년씩 유지되는 경우가 많거든요.",
         "T월드·마이KT·당신의U+ 앱의 [나의 가입정보 → 부가서비스]에 들어가 안 쓰는 유료 항목을 바로 해지하세요. 특히 부모님 휴대폰은 주말에 한 번 꼭 같이 봐 드리시는 게 좋습니다."
       ]
     ],
@@ -8259,7 +8543,7 @@ const RESERVE_FACT_KB = {
   "겨울 정전기 방지법 니트·패딩·차문 따끔거림 해결 루틴": {
     "intro": [
       "난방을 틀기 시작하면 차문이나 현관 손잡이 잡기가 무서워지죠. 손끝에 '파직' 하고 튈 때마다 은근히 스트레스가 큽니다.",
-      "저도 겨울엔 차 키를 먼저 대고 문 여는 습관을 들이고 나서부터 거의 안 놀라게 됐어요. 집·차·옷 상황별로 제일 효과 빠른 방법만 정리해 드릴게요."
+      "차 문을 열기 전 금속 키로 먼저 방전시키거나 실내 습도를 높이는 것만으로도 따끔거림이 크게 줄어듭니다. 집·차·옷 상황별 대처 기준을 확인해 보세요."
     ],
     "sections": [
       [
@@ -8301,7 +8585,7 @@ const RESERVE_FACT_KB = {
       ],
       [
         "옷 정전기는 폴리에스터·아크릴 같은 합성섬유와 울(양모)을 바로 겹쳐 입을 때 제일 심합니다. 안에 순면 티셔츠 한 장만 받쳐 입어도 마찰이 크게 줄어요.",
-        "솔직히 섬유유연제를 모든 겨울옷에 다 넣는 건 조심하셔야 합니다. 니트에는 정량 사용이 도움 되지만, <b>방수 기능성 패딩이나 수건은 발수·흡수력이 떨어지니</b> 옷걸이 사이 신문지나 면 커버를 끼워 보관하는 편이 낫습니다."
+        "섬유유연제는 모든 겨울옷에 동일하게 쓰기보다 소재별로 구분해야 합니다. 니트에는 정량 사용이 도움 되지만, <b>방수 기능성 패딩이나 수건은 발수·흡수력이 떨어지니</b> 옷걸이 사이 신문지나 면 커버를 끼워 보관하는 편이 낫습니다."
       ],
       [
         "외출했는데 치마나 바지가 다리에 척척 달라붙어 난감할 땐 가방 속 물건 2개면 바로 해결돼요.",
@@ -8334,7 +8618,7 @@ const RESERVE_FACT_KB = {
   "수면무호흡증·코골이 수면다원검사 건강보험 비용과 실비": {
     "intro": [
       "7~8시간 자고 일어나도 낮에 쏟아지는 졸음이 안 가시거나, 가족에게 자다 숨이 멈춘다는 얘기를 들었다면 수면무호흡증을 의심해 봐야 합니다.",
-      "검사비가 100만 원 넘는다는 소문 때문에 미루는 분이 많은데, 급여 기준에 맞으면 <b>건강보험 본인부담 20%(약 12~18만 원대)</b>로 받을 수 있어요. 비용 구조와 실비 기준을 정리해 드립니다."
+      "검사비가 100만 원 넘는다는 이야기 때문에 미루는 경우가 많지만, 급여 기준에 맞으면 <b>건강보험 본인부담 20%(약 12~18만 원대)</b>로 줄어듭니다."
     ],
     "sections": [
       [
@@ -8366,7 +8650,7 @@ const RESERVE_FACT_KB = {
         }
       ],
       [
-        "솔직히 여기서 제일 헷갈리는 게 '코만 심하게 골아도 보험이 되나?' 하는 부분입니다. 단순 코골이만으로는 비급여 처리돼요.",
+        "여기서 가장 많이 헷갈리는 지점이 '코만 심하게 골아도 건강보험이 되나?' 하는 부분입니다. 단순 코골이만으로는 비급여 처리돼요.",
         "전문의 초진에서 <b>수면무호흡증, 기면증, 특발성 과수면증</b> 의심 소견이 나와야 건강보험이 적용됩니다. 주간 졸림, 수면 중 무호흡 목격, 기상 두통, 고혈압 등 동반 증상을 초진 때 빠짐없이 말씀하시는 게 핵심이에요."
       ],
       [
@@ -8413,7 +8697,7 @@ const RESERVE_FACT_KB = {
   "2026 연말정산 초등 1~2학년 예체능 학원비 교육비 공제": {
     "intro": [
       "그동안 아이가 초등학교만 들어가면 학원비는 연말정산 공제가 전혀 안 돼서 아쉬움이 컸죠. <b>2026년 1월 1일 이후 지출분부터는 초등 1~2학년(만 9세 미만) 예체능 학원비도 15% 세액공제</b>가 새로 열렸습니다.",
-      "시행 첫해라 학원에서도 안내를 놓치는 경우가 꽤 많아요. 어떤 학원이 되고 얼마까지 돌려받는지 표로 깔끔하게 정리해 드릴게요."
+      "시행 첫해라 학원 현장에서 안내가 빠지는 경우도 적지 않습니다. 공제 가능 학원 기준과 환급 한도를 표로 대조해 보세요."
     ],
     "sections": [
       [
@@ -8428,7 +8712,7 @@ const RESERVE_FACT_KB = {
         }
       ],
       [
-        "솔직히 학부모님들이 제일 많이 헷갈리시는 게 '영어·수학 학원도 되나요?'입니다. 과목별로 딱 갈리니 아래 표만 보셔도 충분해요.",
+        "학부모가 가장 많이 헷갈리는 질문이 '영어·수학 학원도 되나요?'입니다. 과목별로 적용 여부가 명확히 갈리니 아래 표를 확인해 보세요.",
         {
           "type": "table",
           "headers": [
@@ -8488,13 +8772,12 @@ const RESERVE_FACT_KB = {
   "비상금 파킹통장 우대금리 한도 초과 함정 피하기": {
     "intro": [
       "잠시 묶어두는 비상금이나 청약 대기자금을 하루만 넣어도 이자를 주는 파킹통장에 옮기시는 분이 많죠. 그런데 최근 인터넷은행이나 저축은행 이벤트를 보면 배너에는 <b>'최고 연 3~7%'라고 크게 적혀 있지만, 막상 약관 작은 글씨를 눌러보면 '500만 원 또는 1,000만 원 이하 구간만 우대금리 적용, 초과 금액은 연 0.1~1.5%'</b>로 뚝 떨어지는 경우가 대부분입니다.",
-      "이 구조를 모른 채 2,000만~3,000만 원을 통장 하나에 몰아넣으면 평균 금리가 정기예금만도 못해지거든요. 내 비상금 액수에 맞춰 한도 안에서 쪼개 담고 증권사 CMA와 적절히 섞어 굴리는 요령을 정리해 드릴게요."
+      "이 구조를 모른 채 2,000만~3,000만 원을 통장 하나에 몰아넣으면 평균 금리가 정기예금보다 낮아집니다. 비상금 규모에 맞춰 우대 한도 안에서 분산하고 증권사 CMA와 비교해 두는 편이 유리해요."
     ],
     "sections": [
       [
         "파킹통장을 고를 때 가장 먼저 볼 숫자는 최고 금리가 아니라 <b>'우대금리가 끝나는 상한 금액(예: 300만·500만·1,000만·3,000만 원)'</b>과 <b>'그 금액을 초과했을 때 적용되는 기본 금리'</b>입니다. 예를 들어 500만 원까지만 연 3.5%를 주고 초과분엔 0.5%를 주는 통장에 2,500만 원을 넣어두면, 전체 자금 평균 금리는 연 1.1%까지 떨어집니다.",
-        "또한 '마케팅 수신 동의', '월 50만 원 이상 급여 또는 생활비 이체', '체크카드 10만 원 실적' 같은 부가 조건을 하루라도 놓치면 그달 전체 이자가 깎여 나가기도 하니 조건 없는 무실적 기본금리가 몇 %인지 먼저 확인하시는 게 안전해요.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "또한 '마케팅 수신 동의', '월 50만 원 이상 급여 또는 생활비 이체', '체크카드 10만 원 실적' 같은 부가 조건을 하루라도 놓치면 그달 전체 이자가 깎여 나가기도 하니 조건 없는 무실적 기본금리가 몇 %인지 먼저 확인하시는 게 안전해요."
       ],
       [
         "비상금이 1,000만 원을 넘어 3,000만 원 이상으로 커진다면 <b>상한선이 있는 고금리 파킹통장 2~3개로 500만~1,000만 원씩 먼저 한도를 채우고, 나머지 금액은 금액 제한 없이 일정 금리를 주는 증권사 CMA(RP형·발행어음형)나 저축은행 단일금리 파킹통장으로 넘기는 분산 전략</b>이 가장 효율적입니다.",
@@ -8554,8 +8837,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "국민연금은 최소 가입 기간 120개월(10년)을 채워야 만 60~65세 이후 평생 매월 노령연금을 수령할 수 있습니다. 추납은 기존에 단 한 번이라도 국민연금을 낸 이력이 있는 상태에서 실직·사업 중단으로 못 냈던 <b>'납부예외'</b> 기간이나, 전업주부로 지냈던 <b>'적용제외'</b> 기간을 최대 119개월(10년 미만)까지 사후 납부로 복원해 주는 제도예요.",
-        "중요한 건 지금 당장 전업주부(적용제외) 상태에서는 추납 신청이 바로 안 되고, 먼저 <b>임의가입</b> 등으로 현재 연금 자격을 활성화해 1개월 분 이상 정상 납부 중인 상태여야 과거의 경력단절 기간에 대한 추납 신청 자격을 얻을 수 있다는 점입니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "중요한 건 지금 당장 전업주부(적용제외) 상태에서는 추납 신청이 바로 안 되고, 먼저 <b>임의가입</b> 등으로 현재 연금 자격을 활성화해 1개월 분 이상 정상 납부 중인 상태여야 과거의 경력단절 기간에 대한 추납 신청 자격을 얻을 수 있다는 점입니다."
       ],
       [
         "2026년부터 국민연금 보험료율이 기존 9%에서 매년 0.5%p씩 올라 최종 13%까지 상향 적용되는데, 여기서 많은 분이 헷갈리시는 규칙이 하나 있어요. 추납 보험료를 계산할 때 적용되는 요율은 <b>'신청을 누른 날'이 아니라 '납부기한이 속한 달'의 보험료율</b>을 따라갑니다.",
@@ -8618,8 +8900,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "우리가 잠을 잘 때 오른쪽으로 돌아누우면 위장 구조상 식도와 연결되는 위 입구(분문)가 아래쪽이나 옆으로 쏠리면서 <b>고여 있던 위산이 식도 쪽으로 훨씬 쉽게 흘러내립니다.</b> 반면 해부학적으로 위장은 왼쪽 갈비뼈 아래쪽으로 볼록하게 주머니처럼 자리 잡고 있기 때문에, <b>왼쪽으로 돌아누워 자면 위 내용물이 자연스럽게 아래쪽 위 주머니에 안전하게 담겨 식도 입구까지 올라올 틈이 크게 줄어듭니다.</b>",
-        "여기에 베개만 높여 목을 꺾는 대신, 등부터 머리까지 상체 전체를 15도 정도 완만하게 받쳐주는 <b>경사 웨지 베개나 침대 상체 높임 쿠션</b>을 활용해 중력 도움까지 받으면 밤사이 목 이물감과 아침 쉰 목소리가 눈에 띄게 편해집니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "여기에 베개만 높여 목을 꺾는 대신, 등부터 머리까지 상체 전체를 15도 정도 완만하게 받쳐주는 <b>경사 웨지 베개나 침대 상체 높임 쿠션</b>을 활용해 중력 도움까지 받으면 밤사이 목 이물감과 아침 쉰 목소리가 눈에 띄게 편해집니다."
       ],
       [
         "식도와 위 사이에는 위산이 거꾸로 올라오지 못하게 조여주는 '하부식도괄약근(LES)'이라는 근육 밸브가 있는데, 의외의 음식들이 이 밸브를 힘없이 열어젖힙니다. 대표적인 것이 <b>모닝 커피(카페인), 초콜릿, 민트(박하사탕·페퍼민트차), 술, 탄산음료, 기름진 튀김과 야식</b>이에요.",
@@ -8682,8 +8963,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "먼저 내 검진표의 네 가지 숫자를 정확히 읽어야 목표가 보입니다. 일반적으로 건강한 성인 기준 <b>총콜레스테롤은 200 미만, 중성지방은 150 미만, 좋은 HDL 콜레스테롤은 남자 40·여자 50(이상적으론 60) 이상, 나쁜 LDL 콜레스테롤은 130 미만</b>을 정상·안정 범위로 봅니다.",
-        "다만 <b>이미 당뇨병이 있으시다면 LDL 목표치가 100 미만으로, 고혈압·흡연·고령 등 위험 요인이 겹치거나 협심증·뇌졸중 병력이 있다면 70(또는 55) 미만</b>까지 훨씬 엄격하게 관리해야 하므로 단순히 130만 보고 안심해선 안 되고 내 기저질환에 맞춘 기준을 의사와 함께 설정해야 합니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "다만 <b>이미 당뇨병이 있으시다면 LDL 목표치가 100 미만으로, 고혈압·흡연·고령 등 위험 요인이 겹치거나 협심증·뇌졸중 병력이 있다면 70(또는 55) 미만</b>까지 훨씬 엄격하게 관리해야 하므로 단순히 130만 보고 안심해선 안 되고 내 기저질환에 맞춘 기준을 의사와 함께 설정해야 합니다."
       ],
       [
         "한 달 식단 변화에서 가장 첫 번째 미션은 포화지방·트랜스지방을 싹 비우는 거예요. 구이류 기름진 소고기·삼겹살, 소시지·베이컨 같은 가공육, 그리고 <b>식물성 프림이 들어간 커피믹스(포화지방 덩어리!), 마가린, 페스츄리 빵, 치즈 듬뿍 올라간 배달 음식</b>을 한 달만 절반 이하로 줄여도 간이 LDL을 만드는 속도가 뚝 떨어집니다.",
@@ -8746,8 +9026,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "가장 먼저 짚어야 할 점은 <b>하이브리드 차량이나 전기차로 다른 일반 차에 점프 전류를 빌려주면 절대 안 된다</b>는 사실입니다. 일반 내연기관 차의 시동 순간엔 매우 큰 시동 전류(CCA)가 흐르는데, 하이브리드·전기차의 소형 12V 보조 배터리는 용량이 작고 인버터·전자제어장치(DC-DC 컨버터)와 정밀하게 물려 있어 구원용으로 연결하면 과부하 손상을 입을 수 있기 때문이에요.",
-        "반대로 현대·기아 최신 하이브리드 차량 중에는 운전석 왼쪽 하단에 <b>'12V BATT RESET(배터리 리셋)' 버튼</b>이 달려 있는 모델도 많습니다. 방전이 되었을 때 보닛을 열기 전에 이 버튼부터 한 번 누르고 15초 내로 시동을 걸면 고전압 배터리 전력을 빌려 자체 복구가 되니 내 차 매뉴얼을 먼저 확인해 보세요.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "반대로 현대·기아 최신 하이브리드 차량 중에는 운전석 왼쪽 하단에 <b>'12V BATT RESET(배터리 리셋)' 버튼</b>이 달려 있는 모델도 많습니다. 방전이 되었을 때 보닛을 열기 전에 이 버튼부터 한 번 누르고 15초 내로 시동을 걸면 고전압 배터리 전력을 빌려 자체 복구가 되니 내 차 매뉴얼을 먼저 확인해 보세요."
       ],
       [
         "일반 차량끼리 또는 휴대용 점프스타터로 점프를 뜰 때는 반드시 연결 순서를 지키셔야 스파크와 쇼트를 막을 수 있습니다. <b>① 빨간(+) 집게를 방전된 차(+) 단자에 꽂고 → ② 다른 쪽 빨간(+) 집게를 구원 차(+) 단자에 연결합니다. → ③ 검은(-) 집게는 구원 차(-) 단자에 꽂고 → ④ 마지막 검은(-) 집게는 방전된 차의 배터리(-) 단자가 아니라 엔진룸 내 페인트가 칠해지지 않은 차체 금속 볼트(접지)</b>에 물려 주세요.",
@@ -8810,13 +9089,12 @@ const RESERVE_FACT_KB = {
   "겨울 햇빛 부족 비타민D 결핍 식후 복용과 4000IU 상한": {
     "intro": [
       "해가 짧아지고 두꺼운 패딩으로 손끝만 빼고 온몸을 감싸는 겨울철에는 한국인 열 명 중 여덟 명 이상이 비타민D 부족 또는 결핍 상태에 빠지기 쉽습니다. 비타민D가 모자라면 단순히 뼈만 약해지는 게 아니라 <b>이유 모를 만성 피로감과 근육 무력감, 우울감, 면역력 저하</b>까지 겹쳐 겨울 나기가 훨씬 힘들어져요.",
-      "\"나 그래도 낮에 회사 창가 자리에서 햇빛 자주 쬐는데 괜찮지 않을까?\" 하실 수 있지만, <b>피부에서 비타민D를 합성시키는 자외선 B(UVB)는 유리창을 통과하지 못해 실내 창가에서는 합성이 거의 0%</b>입니다. 부족분을 음식과 영양제로 똑똑하게 채우는 요령을 정리해 드릴게요."
+      "\"낮에 실내 창가 자리에서 햇빛을 자주 쬐니 괜찮지 않을까?\" 생각하기 쉽지만, <b>피부에서 비타민D를 합성시키는 자외선 B(UVB)는 유리창을 통과하지 못해 실내 창가에서는 합성이 거의 0%</b>입니다."
     ],
     "sections": [
       [
         "겨울철 비타민D를 자연적으로 얻으려면 점심시간에 잠깐이라도 바깥에 나가 창문 없는 야외에서 15분 정도 걸으시는 게 좋아요. 다만 우리나라 위도상 한겨울인 11월~2월 사이에는 태양 고도가 낮아 대기층이 UVB 자외선을 많이 걸러내기 때문에 야외 산책만으로는 하루 필요량을 다 채우기 어려워 식품과 보충제를 적절히 보완하는 게 현실적입니다.",
-        "음식 중에는 <b>연어·고등어·참치 같은 등푸른생선과 달걀노른자, 자외선에 말린 표고버섯, 비타민D 강화 우유</b>에 많이 들어 있습니다. 다만 음식만으로 매일 1,000 IU 이상 챙기기는 쉽지 않아 종합비타민이나 단독 제제로 부족분을 채우는 경우가 많아요.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "음식 중에는 <b>연어·고등어·참치 같은 등푸른생선과 달걀노른자, 자외선에 말린 표고버섯, 비타민D 강화 우유</b>에 많이 들어 있습니다. 다만 음식만으로 매일 1,000 IU 이상 챙기기는 쉽지 않아 종합비타민이나 단독 제제로 부족분을 채우는 경우가 많아요."
       ],
       [
         "비타민D 영양제를 드실 때 가장 많은 분이 놓치는 부분이 <b>'먹는 시간'</b>입니다. 비타민D는 물에 녹는 비타민C·B군과 달리 <b>기름에 녹는 지용성 비타민</b>이기 때문에, 아침 공복에 물 한 잔과 맹목적으로 삼키면 절반 가까이가 제대로 흡수되지 못한 채 빠져나갈 수 있어요.",
@@ -8876,8 +9154,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "우리가 밤새 잠을 자는 동안 몸에서는 땀으로 평균 종이컵 1~2잔 분량의 수분이 배출되어 요와 매트리스, 이불 솜 안으로 스며듭니다. 눈뜨자마자 이불을 덮어 버리면 그 따뜻한 열기와 습기가 빠져나갈 틈이 없어 이불 밑이 <b>온종일 진드기가 산란하기 완벽한 습식 찜질방</b>이 되어 버려요.",
-        "정답은 아주 간단합니다. 일어나면 <b>창문을 살짝 열어 공기를 순환시키면서 이불을 발치 쪽으로 절반 이상 반대로 확 젖혀 매트리스 표면과 이불 안쪽 면이 최소 30분~1시간 동안 시원한 공기와 마주하도록 말린 뒤</b> 출근 직전에 정리해 주세요. 이 30분의 건조 시간만으로도 진드기 생존율이 크게 떨어집니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "정답은 아주 간단합니다. 일어나면 <b>창문을 살짝 열어 공기를 순환시키면서 이불을 발치 쪽으로 절반 이상 반대로 확 젖혀 매트리스 표면과 이불 안쪽 면이 최소 30분~1시간 동안 시원한 공기와 마주하도록 말린 뒤</b> 출근 직전에 정리해 주세요. 이 30분의 건조 시간만으로도 진드기 생존율이 크게 떨어집니다."
       ],
       [
         "매트리스 자체를 청소할 때는 <b>절대로 고온 스팀청소기를 대거나 분무기·물걸레를 직접 뿌리지 마세요.</b> 스팀 수증기가 매트리스 겉 천을 통과해 내부 고밀도 폼과 스펀지 깊숙이 들어가면 잘 마르지 않아 보이지 않는 안쪽에서 곰팡이가 자랄 수 있습니다.",
@@ -8937,8 +9214,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "목둘레와 소매 끝 황변의 주범은 몸에서 나온 피지 기름기와 땀, 샴푸 잔여물이 공기와 만나 산화한 것이에요. 그래서 첫 단계는 <b>기름기를 떼어내는 주방용 중성세제 초벌(애벌) 문지름</b>이 핵심입니다. 마른 상태의 누런 목둘레에 주방세제를 소량 묻히고 미지근한 물을 조금 적셔 손가락이나 부드러운 칫솔로 가볍게 1분만 비벼 기름 막을 먼저 풀어주세요.",
-        "그다음 <b>50℃ 안팎의 따뜻한 물(손을 넣었을 때 뜨끈하지만 바로 뺄 정도는 아닌 온도)</b> 약 2~3L에 과탄산소다 1~2큰술(밥숟가락 기준)을 먼저 물에 완전히 녹여 줍니다. 가루가 녹지 않은 채 옷 위에 직접 닿으면 부분 탈색이나 얼룩이 생길 수 있으니 꼭 물에 다 푼 다음 옷을 30분~1시간 담가 두세요. 찬물에서는 과탄산소다가 거의 작동하지 않아 효과가 떨어집니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "그다음 <b>50℃ 안팎의 따뜻한 물(손을 넣었을 때 뜨끈하지만 바로 뺄 정도는 아닌 온도)</b> 약 2~3L에 과탄산소다 1~2큰술(밥숟가락 기준)을 먼저 물에 완전히 녹여 줍니다. 가루가 녹지 않은 채 옷 위에 직접 닿으면 부분 탈색이나 얼룩이 생길 수 있으니 꼭 물에 다 푼 다음 옷을 30분~1시간 담가 두세요. 찬물에서는 과탄산소다가 거의 작동하지 않아 효과가 떨어집니다."
       ],
       [
         "단, 모든 얼룩에 50℃ 온수와 과탄산소다를 쓰면 안 됩니다! 만약 옷에 묻은 것이 <b>피, 우유, 달걀, 고기 핏물 같은 단백질 얼룩이라면 뜨거운 물을 붓는 순간 단백질이 계란 흰자처럼 딱딱하게 응고되어 평생 안 지워지게 됩니다.</b>",
@@ -8998,8 +9274,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "일반 직냉식 냉동실은 벽면 플라스틱 바로 안쪽에 알루미늄 냉각관(냉매 배관)이 지나가기 때문에, 날카로운 금속 도구는 절대 대면 안 됩니다. 성에가 두껍다면 먼저 음식물만 아이스박스나 보냉백에 잠시 옮기고, <b>냉장고 전원 플러그를 뽑은 뒤 바닥에 물이 넘치지 않게 도톰한 수건을 깔아 주세요.</b>",
-        "그다음 <b>50~60℃ 정도의 따뜻한 물(펄펄 끓는 물은 플라스틱 변형 위험이 있으니 조금 식힌 온수)</b>을 큰 스테인리스 냄비나 사기 그릇에 담아 성에 아래 선반에 얹고 문을 살짝 닫아 15~20분 기다립니다. 따뜻한 수증기가 천장과 벽 얼음의 접촉면을 스르륵 녹이면 덩어리가 통째로 뚝 떨어지는데, 이때 <b>부드러운 실리콘 주걱이나 플라스틱 주걱</b>으로만 살짝 밀어내 주면 내벽 흠집 0%로 깨끗해집니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "그다음 <b>50~60℃ 정도의 따뜻한 물(펄펄 끓는 물은 플라스틱 변형 위험이 있으니 조금 식힌 온수)</b>을 큰 스테인리스 냄비나 사기 그릇에 담아 성에 아래 선반에 얹고 문을 살짝 닫아 15~20분 기다립니다. 따뜻한 수증기가 천장과 벽 얼음의 접촉면을 스르륵 녹이면 덩어리가 통째로 뚝 떨어지는데, 이때 <b>부드러운 실리콘 주걱이나 플라스틱 주걱</b>으로만 살짝 밀어내 주면 내벽 흠집 0%로 깨끗해집니다."
       ],
       [
         "얼음과 물기를 마른 수건으로 하나도 남김없이 완벽히 닦아낸 뒤, 작은 팁으로 <b>키친타월에 식용유를 한두 방울만 묻혀 성에가 잘 꼈던 냉동실 천장과 내벽에 손에 느껴지지 않을 정도로 얇게 한 번 스쳐 발라 두세요.</b> 기름 막이 얇은 코팅 역할을 해 나중에 수분이 다시 얼어붙더라도 벽면에 세게 달라붙지 않아 다음 청소 때 툭 건드리기만 해도 떨어집니다.",
@@ -9059,8 +9334,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "LG·삼성 전자레인지 사용설명서를 보면 공통으로 강조하는 금지 사항이 있습니다. 우선 <b>표백제·락스·MIT 보존제 물티슈·연마 수세미를 조리실 내부에 쓰면 안 되고</b>, 스팀을 내겠다고 <b>입구가 좁거나 뚜껑이 닫힌 밀폐용기를 그대로 가열해서도 안 됩니다.</b> 내부 증기 압력이 급격히 높아져 가열 직후나 꺼내는 순간 내용물이 튈 위험이 크기 때문이에요.",
-        "또한 음식 냄새가 유독 안 빠지는 분들의 전자레인지를 열어보면 유리 회전판만 닦고 그 밑에서 돌아가는 <b>바퀴 달린 동그란 롤러 링 바닥 틈과 조리실 위쪽 천장</b>은 그대로 방치된 경우가 대부분입니다. 국물과 기름이 튀어 가장 먼저 눌어붙는 사각지대가 바로 그 두 곳이에요.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "또한 음식 냄새가 유독 안 빠지는 분들의 전자레인지를 열어보면 유리 회전판만 닦고 그 밑에서 돌아가는 <b>바퀴 달린 동그란 롤러 링 바닥 틈과 조리실 위쪽 천장</b>은 그대로 방치된 경우가 대부분입니다. 국물과 기름이 튀어 가장 먼저 눌어붙는 사각지대가 바로 그 두 곳이에요."
       ],
       [
         "청소법은 생각보다 훨씬 간단합니다. 입구가 넓은 <b>전자레인지용 내열 유리 그릇에 물 2컵(약 350~400ml)을 붓고 얇게 썬 레몬 2~3조각이나 식초 1~2큰술</b>을 넣어 주세요. 뚜껑을 덮지 않은 상태에서 전자레인지에 넣고 <b>3~4분간 강으로 가열해 내부에 구석구석 수증기가 꽉 차게 만듭니다.</b>",
@@ -9115,13 +9389,12 @@ const RESERVE_FACT_KB = {
   "겨울 기온 10도 떨어질 때 타이어 공기압 경고등 대처": {
     "intro": [
       "가을에서 겨울로 넘어가는 환절기나 갑작스러운 한파가 온 날 아침, 시동을 걸자마자 계기판에 노란색 느낌표 타이어 모양 경고등(TPMS)이 들어와 놀란 경험 많으시죠. 타이어에 못이 박혔나 싶어 걱정부터 들지만, 사실 <b>기온이 10℃ 내려갈 때마다 타이어 안의 공기가 수축해 압력이 약 1~2 PSI(4~7%)씩 자연스럽게 떨어져서 켜지는 경우가 가장 흔합니다.</b>",
-      "그렇다고 경고등을 무시한 채 계속 달리면 제동거리가 길어지고 눈길 미끄럼 사고나 연비 저하로 이어지기 쉬워요. 내 차 적정 수치를 찾아 안전하게 보충하는 기준을 깔끔하게 짚어드릴게요."
+      "경고등을 무시한 채 주행하면 제동거리가 길어지고 눈길 미끄럼 위험과 연비 저하로 이어지기 쉽습니다. 차종별 적정 냉간 수치와 보충 기준을 확인해 두세요."
     ],
     "sections": [
       [
         "가장 먼저 확인하실 것은 계기판에 찍힌 <b>네 바퀴의 공기압 숫자 차이</b>입니다. 네 바퀴가 전반적으로 비슷하게 29~31 PSI 정도로 같이 떨어졌다면 단순한 겨울철 기온 하강 때문이라 공기만 채워주면 돼요. 하지만 <b>나머지 세 바퀴는 32 PSI인데 딱 한 바퀴만 24~25 PSI 이하로 혼자 푹 내려앉았다면 피스(나사)가 박혔거나 미세 실펑크</b>가 난 것이므로 공기만 보충하지 마시고 바로 가까운 정비소나 타이어 매장을 방문하셔야 합니다.",
-        "적정 공기압은 차종마다, 앞바퀴·뒷바퀴마다 다르니 인터넷에서 남들이 말하는 숫자를 따라 하지 마세요. <b>운전석 문을 열면 차체 B필러 기둥(또는 주유구 덮개 안쪽)에 붙어 있는 하얀색 라벨</b>을 보시면 우리 차의 정확한 '표준 냉간 공기압(예: 34~36 PSI)'이 딱 적혀 있습니다. 간혹 타이어 옆면 고무에 적힌 'MAX PRESS 50 PSI'를 적정 수치로 착각해 가득 채우시는 분이 계신데, 그건 타이어가 터지기 직전 한계 수치이므로 절대 넣으시면 안 돼요.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "적정 공기압은 차종마다, 앞바퀴·뒷바퀴마다 다르니 인터넷에서 남들이 말하는 숫자를 따라 하지 마세요. <b>운전석 문을 열면 차체 B필러 기둥(또는 주유구 덮개 안쪽)에 붙어 있는 하얀색 라벨</b>을 보시면 우리 차의 정확한 '표준 냉간 공기압(예: 34~36 PSI)'이 딱 적혀 있습니다. 간혹 타이어 옆면 고무에 적힌 'MAX PRESS 50 PSI'를 적정 수치로 착각해 가득 채우시는 분이 계신데, 그건 타이어가 터지기 직전 한계 수치이므로 절대 넣으시면 안 돼요."
       ],
       [
         "공기압을 맞출 때는 <b>최소 2시간 이상 주차해 타이어가 차가운 '냉간(Cold)' 상태</b>에서 측정하는 게 정석입니다. 만약 주행 중이라 타이어가 따뜻하게 데워진 상태에서 셀프 주유소나 정비소 주입기를 쓰게 되었다면, 내부 공기가 팽창해 있으니 <b>B필러 라벨 수치보다 약 2~3 PSI 정도 높여 맞춘 뒤</b> 다음 날 아침 냉간 상태에서 수치가 딱 맞는지 한 번 확인하시면 오차를 줄일 수 있어요.",
@@ -9176,13 +9449,12 @@ const RESERVE_FACT_KB = {
   "베란다 벽면 검은 곰팡이 마른 솔질하면 안 되는 이유": {
     "intro": [
       "겨울철 결로가 심한 베란다 외벽이나 세탁기 뒤쪽 구석에 시커먼 곰팡이가 점처럼 번진 걸 보면 당장 철솔이나 마른 빗자루로 긁어내고 싶어지죠. <b>하지만 마른 상태에서 솔로 문지르는 행동은 곰팡이 포자 수백만 개를 공기 중으로 흩뿌려 거실과 침실 벽까지 곰팡이를 이사시키는 것과 같습니다.</b>",
-      "락스를 분무기에 담아 벽에 칙칙 뿌리는 것 역시 안개 입자가 호흡기로 바로 들어가고 눈·피부에 튈 수 있어 위험해요. 포자 비산 없이 안전하고 확실하게 뿌리까지 걷어내는 방법을 정리해 드릴게요."
+      "락스를 분무기에 담아 벽에 뿌리는 방식은 안개 입자가 호흡기로 흡입되고 눈·피부에 튈 수 있어 위험합니다. 포자가 날리지 않게 젤 타입이나 휴지 습포로 처리하는 편이 안전해요."
     ],
     "sections": [
       [
         "곰팡이 제거 작업의 첫 원칙은 <b>마스크·고무장갑·보안경 착용과 바깥 창문 활짝 열기(환기)</b>입니다. 곰팡이는 눈에 보이는 검은 겉부분이 아니라 페인트나 도배지 미세 틈 속에 뿌리(균사)를 박고 살기 때문에, 솔로 긁는 대신 액체나 젤로 적셔서 포자가 날리지 않게 잠재운 채로 살균해야 합니다.",
-        "또한 작업할 때 냄새나 살균력을 높이겠다고 <b>락스에 구연산·식초·주방세제를 절대로 섞지 마세요.</b> 유독성 염소가스가 발생해 밀폐된 베란다에서 매우 위험하므로 반드시 물로만 희석하거나 전용 제품 단독으로만 사용하셔야 합니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "또한 작업할 때 냄새나 살균력을 높이겠다고 <b>락스에 구연산·식초·주방세제를 절대로 섞지 마세요.</b> 유독성 염소가스가 발생해 밀폐된 베란다에서 매우 위험하므로 반드시 물로만 희석하거나 전용 제품 단독으로만 사용하셔야 합니다."
       ],
       [
         "분무기 대신 가장 안전하고 깔끔한 방식은 <b>'젤 타입 곰팡이 제거제 도포' 또는 '키친타월 락스 불림 팩'</b>입니다. 키친타월을 곰팡이 부위에 먼저 덮어둔 뒤 물과 락스를 약 1:1~2:1 정도로 희석한 용액을 붓이나 스포이트로 키친타월에 스며들도록 적셔 밀착시켜 주세요. 젤 타입 제품이라면 흐르지 않게 바로 발라주기만 하면 됩니다.",
@@ -9245,8 +9517,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "전기포트 바닥의 하얀 알갱이는 알칼리성 미네랄 침전물이라 일반 주방세제 거품으로는 잘 녹지 않아요. 반면 구연산은 레몬·감귤류에 들어있는 안전한 약산성 성분이라 <b>끓는 물과 만나면 석회질 덩어리를 인체에 무해한 성분으로 순식간에 분해</b>합니다.",
-        "세척에 들어가기 전 절대 잊지 말아야 할 안전 수칙은 <b>전기포트 본체를 싱크대 물에 푹 담그지 않는 것</b>입니다. 포트 바닥 하단 가운데에는 전원 받침대와 맞물리는 금속 접속 단자가 있어서, 이 안으로 물이 스며들면 전원 차단이나 누전 고장의 직접적인 원인이 됩니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "세척에 들어가기 전 절대 잊지 말아야 할 안전 수칙은 <b>전기포트 본체를 싱크대 물에 푹 담그지 않는 것</b>입니다. 포트 바닥 하단 가운데에는 전원 받침대와 맞물리는 금속 접속 단자가 있어서, 이 안으로 물이 스며들면 전원 차단이나 누전 고장의 직접적인 원인이 됩니다."
       ],
       [
         "세척 방법은 손에 물 거의 안 묻히고 20분이면 끝납니다. 먼저 전기포트 최대 수위선(MAX, 약 1L 전후)을 넘지 않게 물을 채우고 <b>식용 구연산 1~2큰술(약 15~20g)</b>을 풀어주세요. 수위선을 넘겨 가득 채우면 끓을 때 거품이 넘쳐 화상이나 누전 위험이 있으니 꼭 MAX 아래로 맞추셔야 해요.",
@@ -9306,8 +9577,7 @@ const RESERVE_FACT_KB = {
     "sections": [
       [
         "욕실에 주로 생기는 두 가지 오염은 정체가 서로 다릅니다. 수건걸이나 바닥 물 고이는 곳에 생기는 미끈한 <b>분홍 물때는 곰팡이가 아니라 공기 중 세균(세라티아 균 등)과 샴푸·비누 찌꺼기</b>가 만나 자란 바이오필름이라 굳이 독한 락스까지 꺼내지 않아도 중성세제나 과탄산소다 페이스트만으로 쉽게 닦여요.",
-        "반면 실리콘이나 시멘트 깊숙이 박힌 <b>검은 점 곰팡이</b>를 지울 때만 락스나 전용 젤 제거제를 쓰는데, 이때도 원액이 아닌 물과 희석한 용액을 휴지에 적셔 살짝 올려 20분 기다렸다가 <b>부드러운 틈새 칫솔로 가볍게 쓸어낸 뒤 찬물로 충분히 헹구는 것</b>이 백시멘트 파임을 막는 핵심입니다.",
-        "솔직히 이 부분은 처음 해 보면 헷갈리기 쉬워서, 위 기준 한 가지만 먼저 챙기셔도 시행착오가 확 줄어듭니다."
+        "반면 실리콘이나 시멘트 깊숙이 박힌 <b>검은 점 곰팡이</b>를 지울 때만 락스나 전용 젤 제거제를 쓰는데, 이때도 원액이 아닌 물과 희석한 용액을 휴지에 적셔 살짝 올려 20분 기다렸다가 <b>부드러운 틈새 칫솔로 가볍게 쓸어낸 뒤 찬물로 충분히 헹구는 것</b>이 백시멘트 파임을 막는 핵심입니다."
       ],
       [
         "화장실 청소를 할 때 가장 무서운 안전사고는 '락스 + 식초/구연산/산성 욕실세제'의 동시 사용입니다. 환기가 좁은 욕실 안에서 두 가지가 만나면 순간적으로 <b>치명적인 유독성 염소가스</b>가 뿜어져 나오므로, 세제는 한 번에 딱 한 종류만 단독으로 쓰고 창문과 환풍기를 켠 상태에서 찬물 헹굼을 원칙으로 하셔야 합니다.",
@@ -9361,13 +9631,525 @@ const RESERVE_FACT_KB = {
   }
 };
 
-function buildAdaptiveArticle(item, plan, title) {
+const HOMEFEED_CURATED_ARTICLES = {
+  "2027년 공휴일·대체공휴일 황금연휴 달력과 연차 추천 날짜": {
+    title: "2027년 쉬는 날 119일이라는데, 추석에 연차 이틀만 써도 9일 쉬네요",
+    paragraphs: [
+      "내년 달력 열어보고 쉬는 날부터 세어보게 되더라고요. 우주항공청 월력요항 기준으로 2027년 주 5일제 휴일은 총 119일이에요.",
+      "언뜻 매년 비슷해 보이지만 실제로는 체감이 꽤 다르거든요. 2026년부터 공휴일로 지정된 노동절과 제헌절이 토요일과 겹쳐서 월요일 대체공휴일이 새로 붙었기 때문이에요.",
+      "[📸 캡처 자리 1: 스마트폰 기본 달력 앱에서 2027년 5월·9월 연휴 구간 화면 캡처 (대체공휴일 날짜에 빨간 동그라미 표시)]",
+      "덕분에 사흘 이상 쉬는 연휴만 열 번이나 되더라고요. 그중 연차 효율이 제일 큰 구간은 추석이랑 5월 초 두 곳이에요.",
+      {
+        type: "mini_table",
+        headers: ["구간", "연차 사용", "연속 휴무"],
+        rows: [
+          ["5월 1일~5일", "5월 4일(화) 1일", "5일 연휴"],
+          ["9월 11일~19일", "9월 13·17일 2일", "9일 황금연휴"],
+          ["10월 2일~4일", "연차 0일", "3일 연휴"]
+        ]
+      },
+      "반대로 4월이랑 11월은 법정 공휴일이 하루도 없어요. 주말만 보고 버티면 꽤 길게 느껴질 수 있는 달인 셈이죠.",
+      "[📸 사진 자리 2: 다이어리나 메모 앱에 내년 휴가 후보 날짜 2~3곳 적어둔 화면 캡처]",
+      "항공권이랑 숙소 열리기 전에 5월이랑 추석 연차 쓸 날부터 가볍게 체크해 두면 좋겠더라고요."
+    ],
+    tags: "#2027년공휴일 #2027대체공휴일 #2027추석연휴 #황금연휴 #연차추천"
+  },
+  "2026 연말정산 간소화서비스 일정·누락 영수증 5종": {
+    title: "연말정산 간소화 1월 15일에 바로 내면 안 되는 이유가 따로 있었네요",
+    paragraphs: [
+      "연말정산 시즌 되면 홈택스 PDF 하나만 내려받아 바로 내는 경우가 많잖아요. 그런데 1월 15일 오픈 당일 자료는 최종본이 아니더라고요.",
+      "병원이나 학원이 1월 18일까지 추가 자료를 뒤늦게 올리는 일이 꽤 있거든요. 그래서 확정본이 열리는 1월 20일 이후에 한 번 더 내려받는 편이 안전해요.",
+      "[📸 캡처 자리 1: 홈택스 또는 손택스 앱 '연말정산 간소화 자료 조회' 첫 화면 캡처 (조회 버튼에 네모 표시)]",
+      "카드로 결제했다고 다 자동으로 뜨는 것도 아니에요. 안경이나 콘택트렌즈 구입비, 보청기, 취학 전 학원비 일부는 간소화에 0원으로 잡히는 경우가 흔하거든요.",
+      {
+        type: "mini_table",
+        headers: ["누락 잦은 항목", "공제 한도", "필요 서류"],
+        rows: [
+          ["안경·콘택트렌즈", "1인 연 50만 원", "시력교정용 영수증"],
+          ["월세 세액공제", "연 1,000만 원", "계약서·이체내역"]
+        ]
+      },
+      "특히 안경원은 영수증에 '시력교정용' 문구랑 구입자 성명이 찍혀 있어야 인정돼요. 이 한 줄 빠지면 다시 요청해야 하더라고요.",
+      "[📸 사진 자리 2: 안경원 영수증 실물 사진(개인정보 가림) 또는 홈택스 월세 이체내역 화면 캡처]",
+      "이번 달 회사 제출 마감 전에 1월 20일 이후 확정본이랑 안경·월세 영수증만 한 번 훑어보시면 충분할 거예요."
+    ],
+    tags: "#2026연말정산 #연말정산간소화 #누락영수증 #안경구입비공제 #홈택스"
+  },
+  "2027년 최저임금 시급 10,700원 월급·4대보험 실수령액": {
+    title: "2027년 최저시급 10,700원이라는데, 통장에 찍히는 월급은 얼마일까",
+    paragraphs: [
+      "2027년 1월 1일부터 최저임금이 시급 10,700원으로 확정됐어요. 올해 10,320원보다 380원 오른 금액이더라고요.",
+      "주 40시간 기준 월 환산 시간인 209시간을 곱하면 세전 월급은 2,236,300원이에요. 그런데 4대보험이랑 소득세를 떼고 나면 실제 체감 금액은 좀 달라지거든요.",
+      "[📸 캡처 자리 1: 네이버 임금계산기나 급여명세서 앱에서 시급 10,700원 입력 결과 화면 캡처]",
+      {
+        type: "mini_table",
+        headers: ["구분", "2026년", "2027년"],
+        rows: [
+          ["최저 시급", "10,320원", "10,700원"],
+          ["세전 월급(209h)", "2,156,880원", "2,236,300원"],
+          ["예상 실수령액", "약 194만 원대", "약 201만 원대"]
+        ]
+      },
+      "여기에 수습 기간 10% 감액 조건도 많이 헷갈리더라고요. 근로계약 기간이 1년 미만이면 수습이라도 90% 감액이 아예 불가능해요.",
+      "편의점이나 카페 단순 노무 직종도 감액 대상에서 빠져 있거든요. 계약서에 적힌 기간이랑 직무부터 꼭 보셔야 하는 셈이죠.",
+      "[📸 사진 자리 2: 근로계약서 시급·계약기간 기재 칸 사진(개인정보 모자이크) 또는 급여 계산 화면 캡처]",
+      "새해 알바나 이직 계약서 쓰기 전에 계약 기간이 1년 이상인지부터 가볍게 확인해 보시면 좋겠어요."
+    ],
+    tags: "#2027최저임금 #최저시급10700원 #월급실수령액 #주휴수당 #수습기간급여"
+  },
+  "12월 31일 마감 운전면허 갱신·적성검사 온라인 신청과 과태료": {
+    title: "운전면허 갱신 연말에 3시간 기다린다더니, 집에서 5분이면 끝나더라고요",
+    paragraphs: [
+      "매년 12월 마지막 주 되면 면허시험장 대기 시간이 서너 시간씩 밀린대요. 지갑 속 면허증 앞면에 올해 12월 31일이 적힌 분들이 한꺼번에 몰리거든요.",
+      "그런데 2종 보통이나 최근 2년 안에 국가건강검진을 받은 1종 보통은 시험장에 갈 필요가 없더라고요. 안전운전 통합민원에서 집에서 5분이면 접수가 끝나요.",
+      "[📸 캡처 자리 1: 안전운전 통합민원(또는 정부24) 앱 첫 화면 캡처 (운전면허 갱신 메뉴에 빨간 네모 표시)]",
+      "국민건강보험공단 검진 기록이 자동으로 연동돼서 시력검사도 따로 안 받아도 되거든요. 수령 장소만 집 근처 경찰서나 시험장으로 골라 두면 끝인 셈이죠.",
+      {
+        type: "mini_table",
+        headers: ["면허 구분", "기한 초과 과태료", "1년 경과 시"],
+        rows: [
+          ["1종 면허", "3만 원", "면허 취소"],
+          ["2종 면허", "2만 원", "과태료 유지"]
+        ]
+      },
+      "특히 1종 면허는 1년 넘기면 과태료로 끝나는 게 아니라 면허 자체가 취소돼요. 만 70세 이상이나 1종 대형·특수는 현장 방문이 필요하고요.",
+      "[📸 사진 자리 2: 지갑 속 내 운전면허증 앞면 갱신 기간 부분 사진 (이름·번호 모자이크)]",
+      "오늘 지갑에서 면허증 꺼내서 앞면 적성검사 기간 날짜부터 한 번 슬쩍 확인해 보세요."
+    ],
+    tags: "#운전면허갱신 #적성검사 #안전운전통합민원 #면허갱신과태료 #운전면허온라인신청"
+  },
+  "2026~2027 독감 무료 예방접종 대상(14세 확대)·기간": {
+    title: "독감 무료 접종 끝난 줄 알았는데, 올해는 만 14세까지 내년 봄까지 되네요",
+    paragraphs: [
+      "가을에 독감 주사 놓쳤다고 겨울엔 그냥 넘어가는 경우가 많잖아요. 그런데 독감 무료 접종은 12월에 끝나는 게 아니라 다음 해 4월 30일까지 이어지더라고요.",
+      "특히 2026~2027절기부터는 어린이 무료 대상이 만 14세(중학교 2학년)까지 한 살 더 넓어졌어요. 작년엔 유료로 맞던 중2 학생도 올해는 무료인 셈이죠.",
+      "[📸 캡처 자리 1: 예방접종도우미 앱 '지정 의료기관 찾기' 검색 화면 캡처 (무료 접종 필터 표시)]",
+      {
+        type: "mini_table",
+        headers: ["무료 대상", "지원 범위", "접종 기한"],
+        rows: [
+          ["어린이·청소년", "생후 6개월~만 14세", "4월 30일까지"],
+          ["어르신·임신부", "만 65세 이상 / 임신부", "4월 30일까지"]
+        ]
+      },
+      "다만 동네 병원에 무작정 가면 무료 백신 물량이 떨어져 헛걸음하는 일이 꽤 있거든요. 출발 전에 예방접종도우미에서 지정 병원 보고 전화로 잔여분만 물어보면 편해요.",
+      "접종 후 항체가 자리 잡는 데 보통 2주 정도 걸린다고 하더라고요. 유행 한복판이 오기 전에 맞춰 두는 편이 낫겠죠.",
+      "[📸 사진 자리 2: 동네 지정 병원 안내 화면 또는 신분증·산모수첩 준비 사진]",
+      "가족 중에 만 14세 이하 아이나 만 65세 이상 어르신 계시면 이번 주에 동네 지정 병원부터 한 번 확인해 보세요."
+    ],
+    tags: "#독감무료예방접종 #독감접종대상 #예방접종도우미 #만14세독감무료 #겨울독감"
+  },
+  "2026 여권 재발급 온라인 신청(정부24)·수수료 52,000원": {
+    title: "여권 재발급 구청 두 번 안 가도 되는데, 사진 때문에 반려되는 이유가 있었네",
+    paragraphs: [
+      "해외여행 앞두고 여권 만료일 보고 급하게 구청부터 찾아가게 되잖아요. 그런데 기존에 전자여권을 한 번이라도 만든 성인은 정부24에서 온라인 신청이 가능하더라고요.",
+      "온라인으로 접수해 두면 찾을 때 신분증이랑 구여권 들고 딱 한 번만 가면 돼요. 2026년 3월 기준으로 10년 복수여권 58면 수수료는 52,000원이에요.",
+      "[📸 캡처 자리 1: 정부24 앱 '여권 재발급 온라인 신청' 메뉴 화면 캡처]",
+      {
+        type: "mini_table",
+        headers: ["여권 종류", "면수", "수수료"],
+        rows: [
+          ["10년 복수여권", "58면", "52,000원"],
+          ["10년 복수여권", "26면", "49,000원"]
+        ]
+      },
+      "막상 온라인 신청이 늦어지는 가장 큰 원인은 사진 반려거든요. 6개월 지난 예전 사진이거나, 포토샵으로 턱선을 과하게 깎았거나, 안경테에 빛이 반사되면 거의 바로 반려돼요.",
+      "배경이 살짝 회색빛이 도는 셀카도 탈락률이 높더라고요. 사진관 원본 파일 그대로 올리는 게 제일 빠르다고 해요.",
+      "[📸 사진 자리 2: 여권 앞면 유효기간 확인 사진(개인정보 모자이크) 또는 정부24 사진 규격 안내 화면 캡처]",
+      "출국 예정 있다면 여권 잔여기간이 6개월 넘게 남아 있는지 오늘 한 번 펼쳐 보시면 좋겠어요."
+    ],
+    tags: "#여권재발급 #정부24여권 #여권수수료 #여권사진규정 #해외여행준비"
+  },
+  "비행기 보조배터리 기내 반입 규정(1인 2개·지퍼백·선반 금지)": {
+    title: "보조배터리 비행기 탈 때 지퍼백 없으면 걸린다는데, 선반에 넣어도 안 되네요",
+    paragraphs: [
+      "예전처럼 보조배터리 서너 개를 백팩에 대충 넣어 공항 가면 요즘엔 검색대에서 바로 걸리더라고요. 기내 반입 규정이 훨씬 까다로워졌거든요.",
+      "가장 많이 헷갈리는 게 용량과 개수예요. 흔히 쓰는 100Wh 이하(약 27,000mAh 이하)는 1인당 5개까지 되지만, 100~160Wh 대용량은 항공사 승인받아도 딱 2개까지만 가능해요.",
+      "[📸 캡처 자리 1: 항공사 앱 기내 수하물·보조배터리 반입 안내 화면 캡처 (핵심 기준 줄 표시)]",
+      {
+        type: "mini_table",
+        headers: ["배터리 용량", "기내 반입", "위탁 수하물"],
+        rows: [
+          ["100Wh 이하", "최대 5개", "불가"],
+          ["100~160Wh", "승인 후 2개", "불가"]
+        ]
+      },
+      "더 중요한 건 보관 방식이에요. 단자에 절연테이프를 붙이거나 투명 지퍼백에 하나씩 개별 밀봉해야 하고, 기내에 올라타서도 머리 위 선반에 넣으면 안 돼요.",
+      "앞좌석 주머니나 몸에 지니고 있어야 하거든요. 뒷면 용량 글씨가 지워진 오래된 배터리는 아예 반입이 거절될 수도 있더라고요.",
+      "[📸 사진 자리 2: 투명 지퍼백에 보조배터리 1개씩 넣고 뒷면 용량 표기가 보이게 찍은 실물 사진]",
+      "출국 짐 쌀 때 보조배터리 뒷면 Wh 표기랑 지퍼백 몇 장만 같이 챙겨 두면 공항에서 당황할 일이 없겠어요."
+    ],
+    tags: "#보조배터리기내반입 #비행기보조배터리 #기내수하물규정 #보조배터리지퍼백 #해외여행준비"
+  },
+  "겨울철 노로바이러스 장염 잠복기·증상과 지사제 주의": {
+    title: "겨울 장염에 손소독제 뿌려도 소용없다는데, 지사제도 함부로 먹으면 안 되네요",
+    paragraphs: [
+      "식중독은 여름 병이라고 생각하기 쉬운데, 노로바이러스는 영하 20도에서도 버텨서 오히려 겨울에 확 늘어나더라고요.",
+      "의외로 많이 놓치는 부분이 위생 관리예요. 알코올 손소독제로는 노로바이러스가 거의 죽지 않거든요. 흐르는 물에 비누로 30초 이상 씻어야 제거된다고 해요.",
+      "[📸 캡처 자리 1: 질병관리청 노로바이러스 예방 수칙 또는 손 씻기 안내 페이지 화면 캡처]",
+      "또 구토나 설사가 심할 때 급한 마음에 집에 있던 지사제부터 먹는 경우가 많잖아요. 그런데 바이러스성 장염에 지사제를 쓰면 몸 밖으로 빠져나가야 할 바이러스가 장 안에 오래 남아서 회복이 더 느려질 수 있더라고요.",
+      "초반에는 억지로 멈추려 하기보다 미지근한 물이나 이온음료를 한 모금씩 자주 마셔서 탈수부터 막는 게 우선이에요.",
+      "화장실 변기 뚜껑을 닫고 물을 내리는 습관도 중요하거든요. 비말로 욕실 손잡이나 수건에 옮겨 붙어서 가족이 연달아 걸리는 일이 흔하더라고요.",
+      "[📸 사진 자리 2: 집 화장실 세면대 비누 사진 또는 따뜻한 보리차·이온음료 준비 사진]",
+      "겨울철 생굴이나 조개류 먹을 때는 속까지 85도 이상 충분히 익혔는지부터 한 번 더 보고 먹어야겠어요."
+    ],
+    tags: "#노로바이러스 #겨울장염 #노로바이러스증상 #장염지사제 #손씻기"
+  },
+  "2026 연말정산 전세대출 원리금·주담대 이자 주택자금 공제": {
+    title: "전세대출·주담대 이자 연말정산, 12월 31일 세대주 기준 하나에 갈리더라고요",
+    paragraphs: [
+      "연말정산 항목 중에 환급액 차이가 꽤 크게 나는 게 주택자금 공제예요. 전세대출 원리금 상환액이랑 주담대 이자 상환액을 공제받을 수 있거든요.",
+      "그런데 막상 찾아보면 제일 많이 탈락하는 지점이 딱 하나예요. 바로 12월 31일 기준으로 무주택 세대주인지 여부더라고요.",
+      "[📸 캡처 자리 1: 정부24 주민등록등본 열람 화면에서 세대주 확인 메뉴 캡처 (개인정보 가림)]",
+      {
+        type: "mini_table",
+        headers: ["항목", "공제율", "연간 한도"],
+        rows: [
+          ["전세대출 원리금", "상환액의 40%", "연 400만 원"],
+          ["주담대 이자", "이자 전액", "최대 2,000만 원"]
+        ]
+      },
+      "전세대출은 국민주택규모(85㎡ 이하)이면서 임대인 계좌로 은행에서 직접 입금된 대출이어야 인정돼요. 일반 신용대출로 전세금을 메운 건 해당 안 되는 셈이죠.",
+      "주담대 이자도 상환 기간과 고정금리·비거치 조건에 따라 공제 한도가 600만 원에서 2,000만 원까지 크게 갈리더라고요.",
+      "[📸 사진 자리 2: 은행 앱 대출 상환 증명서 또는 홈택스 주택자금 항목 조회 화면 캡처]",
+      "올해 전세대출이나 주담대 갚고 있다면 연말 전에 등본상 세대주랑 대출 요건부터 한 번 확인해 보세요."
+    ],
+    tags: "#주택자금공제 #전세대출연말정산 #주담대이자공제 #2026연말정산 #무주택세대주"
+  },
+  "2026 기초연금 수급자격 선정기준액(단독 247만·부부 395만)": {
+    title: "부모님 기초연금 월급 250만 원이면 탈락인 줄 알았는데, 공제 빼면 다르네요",
+    paragraphs: [
+      "부모님이 만 65세 되셔도 집 한 채 있거나 일을 조금 하시면 아예 안 될 거라 생각하고 신청을 미루는 경우가 많더라고요.",
+      "그런데 2026년 기초연금 선정기준액이 단독가구 월 247만 원, 부부가구 월 395만 원까지 올라갔어요. 게다가 월급 그대로 따지는 게 아니거든요.",
+      "[📸 캡처 자리 1: 복지로 앱 '기초연금 모의계산' 첫 화면 캡처 (계산하기 버튼 표시)]",
+      "근로소득에서 기본 공제 112만 원을 먼저 빼고, 남은 금액에서도 30%를 또 깎아줘요. 그래서 실제 월급이 250만 원을 넘어도 계산되는 소득인정액은 기준선 아래로 내려가는 경우가 꽤 있더라고요.",
+      {
+        type: "mini_table",
+        headers: ["가구 구분", "2026 선정기준액", "확인 방법"],
+        rows: [
+          ["단독가구", "월 247만 원 이하", "복지로 모의계산"],
+          ["부부가구", "월 395만 원 이하", "주민센터·국민연금"]
+        ]
+      },
+      "반대로 의외로 탈락하는 함정도 있어요. 시가 4,000만 원 이상 고급 승용차를 보유하거나, 자녀에게 증여한 재산 기록이 남아 있으면 소득으로 잡히거든요.",
+      "[📸 사진 자리 2: 복지로 기초연금 소득인정액 계산 결과 예시 화면 캡처]",
+      "만 65세 생일 한 달 전부터 미리 신청할 수 있으니, 부모님 해당되시면 복지로 모의계산부터 2분만 돌려보셔도 좋겠어요."
+    ],
+    tags: "#2026기초연금 #기초연금수급자격 #소득인정액 #복지로모의계산 #부모님연금"
+  },
+  "2026 육아휴직급여 상한액 250만 원·사후지급금 폐지·단기휴직": {
+    title: "육아휴직급여 월 250만 원에 25% 묶어두던 사후지급금도 아예 없어졌네요",
+    paragraphs: [
+      "예전엔 육아휴직 쓰려고 해도 월 150만 원 상한에 25%는 복직 후 6개월 뒤에 주는 사후지급금으로 묶여서 생활비 부담이 컸잖아요.",
+      "지금은 조건이 꽤 크게 바뀌었더라고요. 1~3개월 차 상한액이 월 250만 원까지 올라갔고, 복직 후에 나눠 주던 사후지급금 제도가 아예 폐지됐어요.",
+      "[📸 캡처 자리 1: 고용24 앱 '육아휴직급여 신청' 메뉴 첫 화면 캡처]",
+      {
+        type: "mini_table",
+        headers: ["휴직 기간", "지급 비율", "월 상한액"],
+        rows: [
+          ["1~3개월", "통상임금 100%", "월 250만 원"],
+          ["4~6개월", "통상임금 100%", "월 200만 원"],
+          ["7개월 이후", "통상임금 80%", "월 160만 원"]
+        ]
+      },
+      "휴직하는 달에 전액을 바로 받을 수 있는 셈이죠. 여기에 2026년 8월부터는 방학 때 1~2주 단위로 끊어 쓰는 단기 육아휴직도 새로 열렸거든요.",
+      "긴 휴직 내기 눈치 보이던 맞벌이 가정에서는 방학이나 입학 시즌에 짧게 나눠 쓰기 훨씬 수월해진 거예요.",
+      "[📸 사진 자리 2: 고용24 육아휴직급여 모의계산 화면 캡처]",
+      "내년 휴직이나 방학 돌봄 고민 중이라면 고용24에서 내 통상임금 기준 예상 급여부터 한 번 계산해 보세요."
+    ],
+    tags: "#2026육아휴직급여 #사후지급금폐지 #단기육아휴직 #고용24 #맞벌이육아"
+  },
+  "겨울 전기요금 누진제 200·400kWh 구간과 난방가전 전기세": {
+    title: "가스비 아끼려 전기 온풍기 켰다가, 겨울 누진제 200kWh 넘기면 배보다 배꼽이네요",
+    paragraphs: [
+      "겨울에 보일러비 좀 줄여 보려고 거실에 전기 온풍기나 히터 꺼내는 집이 많잖아요. 그런데 겨울 전기요금 누진 구간은 여름보다 훨씬 좁더라고요.",
+      "여름엔 300kWh까지 1단계인데, 겨울엔 200kWh만 넘어도 바로 2단계, 400kWh를 넘기면 단가가 3배 가까이 뛰는 3단계에 걸리거든요.",
+      "[📸 캡처 자리 1: 한전 파워플래너 앱 '실시간 전기사용량' 화면 캡처 (200·400kWh 구간 표시)]",
+      {
+        type: "mini_table",
+        headers: ["난방 가전", "소비전력", "하루 4시간·한 달"],
+        rows: [
+          ["전기 온풍기", "약 2,000W", "약 240kWh 추가"],
+          ["카본·전기매트", "약 150W", "약 18kWh 추가"]
+        ]
+      },
+      "평소 한 달에 250kWh 쓰는 집에서 2,000W 온풍기를 하루 4시간만 켜도 금방 400kWh 선을 넘어 버리는 셈이죠.",
+      "결국 집 전체 공기는 도시가스 보일러로 데우고, 잠자리나 발밑만 150W급 매트로 보조하는 조합이 광열비 부담이 제일 적더라고요.",
+      "[📸 사진 자리 2: 집에서 쓰는 난방가전 뒷면 소비전력(W) 스티커 실물 사진]",
+      "오늘 거실에 둔 난방기 뒷면 소비전력 숫자부터 한 번 확인해 보시면 전기세 폭탄 피하기 쉬워요."
+    ],
+    tags: "#겨울전기요금 #전기요금누진제 #온풍기전기세 #한전파워플래너 #난방비절약"
+  },
+  "통신비 미환급금 스마트초이스 1분 조회와 부가서비스 해지": {
+    title: "번호이동하고 잊고 있던 통신비 환급금, 스마트초이스에서 1분이면 뜨더라고요",
+    paragraphs: [
+      "핸드폰 번호이동하거나 이사하면서 인터넷 해지하면 정산이 다 끝났다고 생각하기 쉽잖아요. 그런데 장비 보증금이나 할인 정산 차액이 통신사에 그대로 남아 있는 경우가 꽤 있더라고요.",
+      "한국통신사업자연합회에서 운영하는 스마트초이스에 들어가면 SKT·KT·LG U+는 물론 알뜰폰 미환급액까지 로그인 없이 한 번에 조회돼요.",
+      "[📸 캡처 자리 1: 스마트초이스 모바일 웹 '통신 미환급액 조회' 메뉴 화면 캡처]",
+      "이름이랑 주민번호, 통신사만 넣으면 1분 안에 결과가 나오거든요. 환급금이 있으면 본인 계좌로 바로 신청할 수 있고, 조회 가능 시간은 오전 9시부터 오후 8시까지예요.",
+      "조회할 때 통신사 앱에서 유료 부가서비스 목록도 같이 열어보는 게 좋아요. 본인인증 팝업이나 개통할 때 끼워 넣은 월 1,100~9,900원짜리 서비스가 몇 년씩 새고 있는 집이 생각보다 많더라고요.",
+      "[📸 사진 자리 2: 내 통신사 앱(T월드·마이케이티·당신의U+) '가입 부가서비스' 화면 캡처]",
+      "미환급금 1분 조회해 보면서 내 통신사 앱에 안 쓰는 유료 부가서비스 없는지도 같이 한 번 훑어보세요."
+    ],
+    tags: "#통신비미환급금 #스마트초이스 #통신비환급조회 #부가서비스해지 #통신비절약"
+  },
+  "겨울 정전기 방지법 니트·패딩·차문 따끔거림 해결 루틴": {
+    title: "겨울 차문 열 때마다 따끔한 정전기, 섬유유연제 잘못 쓰면 패딩은 망가지네요",
+    paragraphs: [
+      "겨울 난방 틀기 시작하면 차문이나 현관 손잡이 잡을 때마다 파직 하고 튀어서 은근히 신경 쓰이잖아요. 실내 습도가 40% 아래로 떨어지면 정전기가 훨씬 잘 쌓이더라고요.",
+      "차문 열기 전에 맨손 대신 차 키 금속 부분이나 동전을 손잡이에 1초 먼저 대면 정전기가 그쪽으로 빠져나가서 따끔거림이 거의 안 느껴져요.",
+      "[📸 사진 자리 1: 차 키 금속 부분이나 동전으로 차문 손잡이에 먼저 대는 모습 실물 사진]",
+      "옷 관리할 때 섬유유연제를 모든 겨울옷에 다 쓰는 분도 많은데, 이건 소재를 가려야 하더라고요. 니트에는 정량 사용이 도움 되지만, 방수 기능성 패딩이나 수건은 코팅이 막혀 보온력과 흡수력이 떨어지거든요.",
+      "대신 옷장 안에서 니트랑 패딩 사이에 신문지나 순면 커버를 한 장 끼워 두면 마찰 자체가 줄어서 정전기가 확 덜 생겨요. 입을 때도 피부에 닿는 이너를 순면으로 맞추면 차이가 꽤 크더라고요.",
+      "[📸 사진 자리 2: 옷장 속 니트 사이에 순면 커버나 옷걸이 간격을 띄워 보관한 실물 사진]",
+      "외출 전에 손등에 핸드크림 한 번 바르고 차 키 먼저 대는 습관만 들여도 겨울 내내 꽤 편해질 거예요."
+    ],
+    tags: "#겨울정전기방지 #차문정전기 #니트정전기 #정전기없애는법 #겨울옷관리"
+  },
+  "수면무호흡증·코골이 수면다원검사 건강보험 비용과 실비": {
+    title: "코골이 검사 100만 원이라더니, 13만 원에 받는 조건이 따로 있었네",
+    paragraphs: [
+      "코골이가 심하거나 자도 자도 낮에 졸린데, 수면다원검사 비용이 70~100만 원 넘는다는 얘기 때문에 미루는 경우가 많잖아요.",
+      "찾아보니까 모든 사람이 비급여로 내는 게 아니더라고요. 건강보험 급여 조건에만 맞으면 본인부담 20%만 내면 돼서 비용이 확 줄어드는 셈이죠.",
+      "[📸 캡처 자리 1: 건강보험심사평가원 또는 병원 예약 앱에서 '수면다원검사 급여' 검색 화면 캡처]",
+      {
+        type: "mini_table",
+        headers: ["적용 구분", "본인부담", "예상 검사비"],
+        rows: [
+          ["건강보험 급여(의원급)", "20%", "약 12~14만 원대"],
+          ["건강보험 급여(종합병원)", "20%", "약 15~18만 원대"],
+          ["비급여(단순 코골이)", "100%", "약 70~100만 원대"]
+        ]
+      },
+      "핵심은 딱 하나예요. 단순 코골이만으로는 비급여 처리되고, 수면무호흡 의심 증상이나 낮 졸림, 고혈압·당뇨 같은 동반 소견으로 의사 처방이 나와야 급여가 적용되거든요.",
+      "또 급여로 검사받고 수면무호흡증 진단을 받으면 실비보험 청구도 가능하고, 양압기 대여료까지 건강보험 지원을 받을 수 있더라고요.",
+      "[📸 사진 자리 2: 근처 이비인후과·신경과 수면클리닉 초진 예약 화면 캡처]",
+      "자다 숨이 멈춘다는 얘기를 들었거나 낮 피로가 심하다면 비급여 걱정부터 하기 전에 수면클리닉 초진에서 급여 해당 여부부터 물어보시면 좋겠어요."
+    ],
+    tags: "#수면다원검사비용 #수면다원검사건강보험 #코골이검사 #수면무호흡증 #수면다원검사실비"
+  },
+  "2026 연말정산 초등 1~2학년 예체능 학원비 교육비 공제": {
+    title: "초등학생 학원비는 공제 안 된다더니, 올해부터 1~2학년 예체능은 15% 되네요",
+    paragraphs: [
+      "그동안 아이가 초등학교만 들어가면 학원비는 연말정산 공제가 전혀 안 돼서 아쉽다는 얘기가 많았잖아요. 그런데 2026년 1월 1일 이후 지출분부터 기준이 새로 열렸더라고요.",
+      "만 9세 미만 초등 1~2학년 자녀가 다니는 예체능 학원비와 체육시설 이용료도 연 300만 원 한도 안에서 15% 세액공제를 받을 수 있게 됐어요.",
+      "[📸 캡처 자리 1: 국세청 홈택스 교육비 세액공제 안내 화면 캡처 (초등 1~2학년 예체능 항목 표시)]",
+      {
+        type: "mini_table",
+        headers: ["학원 종류", "공제 여부", "한도·공제율"],
+        rows: [
+          ["태권도·피아노·미술·수영", "공제 가능", "연 300만 원 · 15%"],
+          ["영어·수학·논술·코딩", "공제 제외", "해당 없음"]
+        ]
+      },
+      "제일 헷갈리는 게 영어·수학 학원인데, 일반 교과 학원은 여전히 제외예요. 태권도나 피아노, 미술, 수영 같은 예체능만 해당되는 셈이죠.",
+      "시행 첫해라 학원에서 국세청에 자료를 자동 전송하지 않아 간소화에 빠질 수도 있거든요. 학원에 교육비 납입증명서를 미리 요청해 두는 게 안전하더라고요.",
+      "[📸 사진 자리 2: 학원 결제 영수증 또는 교육비 납입증명서 요청 문자 화면 캡처(개인정보 가림)]",
+      "초등 1~2학년 아이가 예체능 학원에 다니고 있다면 연말정산 전에 학원에 자료 전송 여부부터 한 번 물어보세요."
+    ],
+    tags: "#초등학원비공제 #예체능학원비연말정산 #2026교육비세액공제 #태권도학원비공제 #연말정산"
+  }
+};
+
+function getHomefeedTitleFor(item) {
+  if (!item) return '';
+  const kw = String(item.keyword || '').trim();
+  const compact = normalizePhotoOwnerKey(kw);
+  const direct = HOMEFEED_CURATED_ARTICLES[kw]
+    || HOMEFEED_CURATED_ARTICLES[Object.keys(HOMEFEED_CURATED_ARTICLES).find(k => normalizePhotoOwnerKey(k) === compact)];
+  if (direct && direct.title) return direct.title;
+
+  // Clean conversational sentence-style title without search-SEO words ("총정리", "완벽 가이드", "체크리스트")
+  const shortTopic = String(item.shortLabel || kw)
+    .replace(/(총정리|완벽\s*가이드|체크리스트|필수\s*정리|A\s*to\s*Z)/gi, '')
+    .replace(/[!]+/g, '')
+    .trim();
+  if (item.category === '재테크·지원금') {
+    return `${shortTopic}, 그냥 넘어가면 헷갈리는 핵심 조건이 따로 있더라고요`;
+  }
+  if (item.category === '건강·다이어트') {
+    return `${shortTopic}, 막상 찾아보니 평소 알고 있던 거랑 기준이 좀 다르네요`;
+  }
+  if (item.category === '가전·리빙') {
+    return `${shortTopic}, 그냥 쓰다가 놓치기 쉬운 주의점 하나가 있더라고요`;
+  }
+  return `${shortTopic}, 직접 찾아보니 의외로 이것 하나만 알면 편하더라고요`;
+}
+
+function getHomefeedTagsFor(item) {
+  if (!item) return '';
+  const kw = String(item.keyword || '').trim();
+  const compact = normalizePhotoOwnerKey(kw);
+  const direct = HOMEFEED_CURATED_ARTICLES[kw]
+    || HOMEFEED_CURATED_ARTICLES[Object.keys(HOMEFEED_CURATED_ARTICLES).find(k => normalizePhotoOwnerKey(k) === compact)];
+  if (direct && direct.tags) return direct.tags;
+
+  const rawTags = String(item.tags || '')
+    .split(/\s+/)
+    .map(t => t.trim())
+    .filter(t => t.startsWith('#') && !/꿀팁|기린의돈길|총정리/.test(t));
+  const picked = rawTags.slice(0, 5);
+  if (picked.length >= 4) return picked.join(' ');
+  const fallbackBase = kw.replace(/[^가-힣a-zA-Z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2).slice(0, 4).map(w => `#${w}`);
+  const merged = [...new Set([...picked, ...fallbackBase])].slice(0, 5);
+  return merged.join(' ');
+}
+
+function formatAuthorMemoSentence(rawMemo) {
+  const clean = String(rawMemo || '').trim();
+  if (!clean) return '';
+  const safe = escapeHtml(clean);
+  if (/[.!?다요죠네음]$/.test(clean)) {
+    return `${safe}${/[.!?]$/.test(clean) ? '' : '.'}`;
+  }
+  return `${safe} 싶어서 직접 찾아봤거든요.`;
+}
+
+function renderHomefeedParagraphHtml(block) {
+  if (!block) return '';
+  if (typeof block === 'object' && block.type === 'mini_table') {
+    const miniHeaders = Array.isArray(block.headers) ? block.headers : [];
+    const miniRows = Array.isArray(block.rows) ? block.rows.slice(0, 3) : [];
+    return renderNaverTableHtml({ headers: miniHeaders, rows: miniRows });
+  }
+  const text = String(block).trim();
+  if (!text) return '';
+  if (text.startsWith('[📸')) {
+    return `<p data-capture-guide="true" style="margin: 6px 0 14px 0; padding: 10px 12px; background: #f8fafc; border-left: 3px solid #0f766e; border-radius: 6px; line-height: 1.7; font-size: 14.5px; color: #0f766e; font-weight: 700;">${text}</p>\n${NAVER_BLANK_LINE_HTML}`;
+  }
+  // Enforce mobile rhythm: max 2 sentences & <= ~80 chars per paragraph block
+  const sentences = splitIntoKoreanSentences(text);
+  const blocks = [];
+  let buf = '';
+  for (const s of sentences) {
+    const plainNext = (buf ? `${buf} ${s}` : s).replace(/<[^>]+>/g, '');
+    if (buf && (plainNext.length > 80 || buf.split(/(?<=[.!?])\s+/).length >= 2)) {
+      blocks.push(buf);
+      buf = s;
+    } else {
+      buf = buf ? `${buf} ${s}` : s;
+    }
+  }
+  if (buf) blocks.push(buf);
+
+  return blocks
+    .map(b => `<p style="margin: 0 0 14px 0; line-height: 1.85; font-size: 16px; color: #222222;">${b}</p>`)
+    .join(`\n${NAVER_BLANK_LINE_HTML}\n`) + `\n${NAVER_BLANK_LINE_HTML}`;
+}
+
+function buildHomefeedCaptureGuidesFor(item) {
+  const kw = String(item?.keyword || '');
+  const cat = String(item?.category || '');
+  if (/면허|적성검사/.test(kw)) {
+    return [
+      "[📸 캡처 자리 1: 안전운전 통합민원 또는 정부24 앱 첫 화면 캡처 (메뉴 버튼에 빨간 네모 표시)]",
+      "[📸 사진 자리 2: 지갑 속 내 면허증 앞면 실물 사진 (개인정보 모자이크)]"
+    ];
+  }
+  if (/연말정산|세액공제|주택자금|교육비|학원비|기초연금|육아휴직|파킹통장|국민연금|통신비/.test(kw) || cat === '재테크·지원금') {
+    return [
+      "[📸 캡처 자리 1: 정부24·홈택스·복지로·금융앱 등 해당 조회 첫 화면 캡처 (핵심 버튼에 네모 표시)]",
+      "[📸 사진 자리 2: 영수증·명세서 실물 사진(개인정보 모자이크) 또는 핵심 기준 안내 화면 캡처]"
+    ];
+  }
+  if (/수면|코골이|독감|노로|역류성|콜레스테롤|비타민|건강/.test(kw) || cat === '건강·다이어트') {
+    return [
+      "[📸 캡처 자리 1: 병원 예약 앱 또는 질병관리청·건강보험 안내 화면 캡처 (기준 문구 표시)]",
+      "[📸 사진 자리 2: 집에서 직접 챙기는 식단·영양제 뒷면 라벨 또는 생활 루틴 실물 사진]"
+    ];
+  }
+  return [
+    "[📸 캡처 자리 1: 관련 공식 안내 페이지나 모바일 앱 핵심 기준 화면 캡처 (중요 숫자 표시)]",
+    "[📸 사진 자리 2: 실제 사용하는 물건·기기 라벨이나 현장에서 바로 찍은 실물 사진 1장]"
+  ];
+}
+
+function buildHomefeedArticle(item, authorMemo = '') {
+  const kw = item.keyword;
+  const compact = normalizePhotoOwnerKey(kw);
+  const title = getHomefeedTitleFor(item);
+  const tags = getHomefeedTagsFor(item);
+  const memoSentence = formatAuthorMemoSentence(authorMemo);
+
+  const curated = HOMEFEED_CURATED_ARTICLES[kw]
+    || HOMEFEED_CURATED_ARTICLES[Object.keys(HOMEFEED_CURATED_ARTICLES).find(k => normalizePhotoOwnerKey(k) === compact)];
+
+  let blocks = [];
+  if (curated && Array.isArray(curated.paragraphs)) {
+    blocks = [...curated.paragraphs];
+    if (memoSentence) {
+      blocks.unshift(memoSentence);
+    }
+  } else {
+    // Dynamic homefeed concise condensation from RESERVE_FACT_KB or custom topic (strictly 650~900 chars, zero h2/Q&A/bullets/sources/links)
+    const kb = RESERVE_FACT_KB[kw] || RESERVE_FACT_KB[Object.keys(RESERVE_FACT_KB).find(k => normalizePhotoOwnerKey(k) === compact)];
+    const guides = buildHomefeedCaptureGuidesFor(item);
+    const stripHtmlTags = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+    if (kb) {
+      const firstIntro = stripHtmlTags((kb.intro || [])[0] || '');
+      const secondIntro = stripHtmlTags((kb.intro || [])[1] || '');
+      const introSents = splitIntoKoreanSentences(firstIntro).slice(0, 2);
+      const secTexts = [];
+      let miniTable = null;
+      (kb.sections || []).forEach(sec => {
+        (sec || []).forEach(b => {
+          if (typeof b === 'string') {
+            const clean = stripHtmlTags(b);
+            if (clean && clean.length >= 25) secTexts.push(clean);
+          } else if (!miniTable && b && b.type === 'table' && Array.isArray(b.rows) && b.rows.length >= 2) {
+            miniTable = { type: 'mini_table', headers: (b.headers || []).slice(0, 3), rows: b.rows.slice(0, 3).map(r => (r || []).slice(0, 3)) };
+          }
+        });
+      });
+
+      if (memoSentence) blocks.push(memoSentence);
+      if (introSents.length) blocks.push(introSents.join(' '));
+      if (secondIntro) blocks.push(splitIntoKoreanSentences(secondIntro).slice(0, 2).join(' '));
+      blocks.push(guides[0]);
+      if (miniTable) blocks.push(miniTable);
+      if (secTexts[0]) blocks.push(splitIntoKoreanSentences(secTexts[0]).slice(0, 2).join(' '));
+      if (secTexts[1]) blocks.push(splitIntoKoreanSentences(secTexts[1]).slice(0, 2).join(' '));
+      blocks.push(guides[1]);
+      if (kb.closing) blocks.push(stripHtmlTags(kb.closing));
+    } else {
+      if (memoSentence) blocks.push(memoSentence);
+      blocks.push(`${escapeHtml(kw)} 내용을 찾아보면 설명이 너무 길어서 정작 핵심 기준이 한눈에 안 들어오더라고요.`);
+      blocks.push(`막상 중요한 건 대상 조건이랑 금액 차이 딱 한두 가지인 경우가 많거든요.`);
+      blocks.push(guides[0]);
+      blocks.push(`겉으로 보이는 안내 문구만 보고 바로 넘어가면 세부 조건 하나 때문에 적용이 달라지는 일이 꽤 있더라고요.`);
+      blocks.push(`진행하기 전에 공식 페이지에서 올해 기준 날짜랑 내 해당 요건부터 먼저 대조해 두는 편이 훨씬 수월해요.`);
+      blocks.push(guides[1]);
+      blocks.push(`미리 해당 조건부터 1분만 확인해 두시면 나중에 번거로울 일이 줄어들 거예요.`);
+    }
+  }
+
+  const bodyHtml = blocks.map(renderHomefeedParagraphHtml).filter(Boolean).join('\n  ');
+
+  return `
+<div data-publish-mode="homefeed" style="font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #222222; line-height: 1.85; font-size: 16px;">
+  <h1 style="font-size: 21.5px; font-weight: 800; color: #111111; line-height: 1.45; margin: 0 0 22px 0; padding-bottom: 14px; border-bottom: 1.5px solid #e2e8f0;">
+    ${escapeHtml(title)}
+  </h1>
+
+  ${bodyHtml}
+
+  <p style="margin: 18px 0 6px 0; color: #03C75A; font-weight: 700; font-size: 14.5px; line-height: 1.75;">${escapeHtml(tags)}</p>
+</div>`;
+}
+
+function extractHomefeedCaptureGuides(htmlStr) {
+  const matches = String(htmlStr || '').match(/\[📸[^\]]+\]/g) || [];
+  return matches.map(m => m.trim());
+}
+
+function buildAdaptiveArticle(item, plan, title, authorMemo = '') {
   const kw = item.keyword;
   const cat = item.category;
   const compact = normalizePhotoOwnerKey(kw);
-  const pm = getPlanMeta(plan);
   const kb = RESERVE_FACT_KB[kw] || RESERVE_FACT_KB[Object.keys(RESERVE_FACT_KB).find(k => normalizePhotoOwnerKey(k) === compact)];
   const subs = getArticleSubheadings(item, plan);
+  const memoSentence = formatAuthorMemoSentence(authorMemo);
 
   const includeShop = Boolean(STUDIO_OPTIONS.includeShoppingConnect) && Boolean(item.shoppingConnect || kb?.shoppingConnect);
   const shopMeta = item.shoppingConnectMeta || kb?.shoppingConnectMeta || (includeShop ? buildDynamicShoppingConnectMeta(kw, cat) : null);
@@ -9377,14 +10159,12 @@ function buildAdaptiveArticle(item, plan, title) {
   </div>`
     : '';
 
-  const internalLinksHtml = buildCRankInternalLinksHtml(kw, cat);
+  const internalLinksHtml = buildCRankInternalLinksHtml(kw, cat, 'search');
 
   if (kb) {
     let introParas = [...(kb.intro || [])];
-    if (plan === 2 && introParas.length >= 2) {
-      introParas[1] = `${pm.leadTone} ${introParas[1]}`;
-    } else if (plan === 3 && introParas.length >= 2) {
-      introParas[1] = `${pm.leadTone} ${introParas[1]}`;
+    if (memoSentence) {
+      introParas = [memoSentence, ...introParas];
     }
 
     return wrapArticleShell({
@@ -9400,7 +10180,7 @@ function buildAdaptiveArticle(item, plan, title) {
     });
   }
 
-  // Clean natural human editorial fallback for user-typed custom topics (zero boxes/greetings/checklists)
+  // Clean natural editorial fallback for user-typed custom topics (zero clichés, zero fake anecdotes)
   const domainSources = cat === '재테크·지원금'
     ? [
         { label: '정부24 공식 안내', url: 'https://www.gov.kr' },
@@ -9416,10 +10196,12 @@ function buildAdaptiveArticle(item, plan, title) {
           { label: '제조사 고객지원 매뉴얼', url: 'https://www.samsungsvc.co.kr' }
         ];
 
-  const introParagraphs = [
-    `막상 <b>${kw}</b> 기준을 찾아보면 말만 길고 정작 내 상황에 맞는 핵심 숫자가 빠져 답답할 때가 많죠.`,
-    `솔직히 처음 보면 조건이 헷갈리기 쉬워서, 꼭 확인할 기준과 순서만 표와 리스트로 깔끔하게 정리해 드릴게요.`
-  ];
+  const introParagraphs = [];
+  if (memoSentence) introParagraphs.push(memoSentence);
+  introParagraphs.push(
+    `막상 <b>${escapeHtml(kw)}</b> 기준을 찾아보면 말만 길고 정작 내 상황에 맞는 핵심 숫자가 빠져 답답할 때가 많죠.`,
+    `처음 확인하면 요건이 갈리는 지점이 많아 공식 기준과 절차부터 먼저 대조해 두는 편이 안전합니다.`
+  );
 
   const sections = [
     [
@@ -9427,7 +10209,7 @@ function buildAdaptiveArticle(item, plan, title) {
       `${cat === '재테크·지원금' ? '공식 기관 기준표에서 내 소득·연령·가구 요건부터 먼저 대조해 보세요.' : cat === '건강·다이어트' ? '무리하게 바꾸기보다 현재 생활 패턴과 증상 신호를 먼저 점검하는 편이 안전합니다.' : '재질 손상이나 사용 온도처럼 기본 안전 조건부터 먼저 확인하시면 시행착오가 줄어요.'}`
     ],
     [
-      `핵심 확인 포인트를 한눈에 보실 수 있게 표로 묶었습니다.`,
+      `핵심 확인 항목을 표로 묶어 두었습니다.`,
       {
         type: 'table',
         headers: ['확인 항목', '체크 기준', '주의할 점'],
@@ -9439,14 +10221,14 @@ function buildAdaptiveArticle(item, plan, title) {
       }
     ],
     [
-      `진행 전 아래 3가지 순서대로만 체크해 두시면 헛걸음을 크게 줄일 수 있습니다.`,
+      `진행 전 아래 3가지 순서대로 확인해 두면 헛걸음을 줄일 수 있습니다.`,
       {
         type: 'list',
         ordered: true,
         items: [
           `<b>공식 기준 확인:</b> 출처 기관 페이지에서 최신 날짜·수치를 먼저 대조합니다.`,
           `<b>누락 방지:</b> 필요한 서류나 준비물을 한 번에 모아 두고 시작하세요.`,
-          `<b>실전 점검:</b> 제 경험상 마감 며칠 전에 미리 확인해 두는 편이 훨씬 수월하더라고요.`
+          `<b>일정 여유 확보:</b> 마감 직전에는 접속이 몰릴 수 있으니 며칠 앞두고 미리 확인하는 편이 수월합니다.`
         ]
       }
     ]
@@ -9910,9 +10692,13 @@ function splitParagraphIntoReadableBlocks(pInnerHtml) {
     .join(`\n${NAVER_BLANK_LINE_HTML}\n`) + `\n${NAVER_BLANK_LINE_HTML}`;
 }
 
-function enhanceArticleReadability(rawHtml, item) {
+function enhanceArticleReadability(rawHtml, item, publishMode) {
   if (!rawHtml) return '';
+  const mode = publishMode || (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.publishMode) || 'homefeed';
   let out = String(rawHtml);
+  if (mode === 'homefeed') {
+    return out;
+  }
   let secCounter = 0;
   out = out.replace(/(<h2\b[^>]*data-editorial-h2="true"[^>]*>)([\s\S]*?)(<\/h2>)/gi, (_, open, title, close) => {
     secCounter++;
@@ -9928,11 +10714,16 @@ function enhanceArticleReadability(rawHtml, item) {
 }
 
 function buildNaverArticleFor(item, plan) {
+  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.publishMode) || 'homefeed';
+  const memo = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.authorMemo) ? STUDIO_OPTIONS.authorMemo : '';
+  if (mode === 'homefeed') {
+    return buildHomefeedArticle(item, memo);
+  }
   const title = item.titles[currentSelectedTitleIdx] || item.titles[0];
   const rawHtml = (typeof item.articleBuilder === 'function')
-    ? item.articleBuilder(item, plan, title)
-    : buildAdaptiveArticle(item, plan, title);
-  return enhanceArticleReadability(rawHtml, item);
+    ? item.articleBuilder(item, plan, title, memo)
+    : buildAdaptiveArticle(item, plan, title, memo);
+  return enhanceArticleReadability(rawHtml, item, 'search');
 }
 
 
@@ -10009,7 +10800,7 @@ function makeSkeletonSvg(titleText, catText) {
     <rect x="64" y="66" width="140" height="30" rx="15" fill="#03c75a"/>
     <text x="134" y="86" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">${safeC}</text>
     <text x="64" y="155" font-family="sans-serif" font-size="26" font-weight="bold" fill="#0f172a">${safeT}</text>
-    <text x="64" y="200" font-family="sans-serif" font-size="15" fill="#0f766e" font-weight="600">무텍스트 고화질 실사 3~4장 매칭 중</text>
+    <text x="64" y="200" font-family="sans-serif" font-size="15" fill="#0f766e" font-weight="600">대표 썸네일 1장 매칭 중</text>
   </svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
@@ -10299,20 +11090,20 @@ function handleSidebarInstantCreate() {
   const input = document.getElementById('sidebar-seed-input');
   const seed = (input?.value || '').trim();
   if (!seed) {
-    showToast('💡 작성할 키워드나 상황을 입력해 주세요!');
+    showToast('작성할 키워드나 상황을 입력해 주세요.');
     input?.focus();
     return;
   }
   openWriterFor(seed, 'AUTO', 1);
   if (typeof savePersistedCustomItems === 'function') savePersistedCustomItems(CUSTOM_ITEMS);
-  showToast(`✨ "${seed}" 에디토리얼 원고를 스튜디오에 열었습니다!`);
+  showToast(`✨ "${seed}" 원고를 스튜디오에 열었습니다.`);
 }
 
 function handleSidebarDiscover() {
   const sbInput = document.getElementById('sidebar-seed-input');
   const seed = (sbInput?.value || '').trim();
   if (!seed) {
-    showToast('💡 발굴할 주제를 입력해 주세요!');
+    showToast('발굴할 주제를 입력해 주세요.');
     sbInput?.focus();
     return;
   }
@@ -10328,7 +11119,7 @@ function runKeywordDiscovery() {
   const catEl = document.getElementById('discovery-cat-select');
   const seed = (inputEl?.value || '').trim();
   if (!seed) {
-    showToast('💡 먼저 관심 상황이나 고민 주제를 입력해 주세요!');
+    showToast('먼저 관심 상황이나 고민 주제를 입력해 주세요.');
     inputEl?.focus();
     return;
   }
@@ -10383,7 +11174,7 @@ function handleInstantWriteSubmit() {
   const planEl = document.getElementById('discovery-plan-select');
   const seed = (inputEl?.value || '').trim();
   if (!seed) {
-    showToast('💡 작성할 주제나 키워드를 입력해 주세요!');
+    showToast('작성할 주제나 키워드를 입력해 주세요.');
     inputEl?.focus();
     return;
   }
@@ -10391,7 +11182,7 @@ function handleInstantWriteSubmit() {
   const plan = Number(planEl?.value || 1);
   openWriterFor(seed, cat, plan);
   if (typeof savePersistedCustomItems === 'function') savePersistedCustomItems(CUSTOM_ITEMS);
-  showToast(`✨ "${seed}" 에디토리얼 원고와 고화질 사진 3~4장을 스튜디오에 열었습니다!`);
+  showToast(`✨ "${seed}" 원고를 스튜디오에 열었습니다.`);
 }
 
 function quickSeedClick(seedText) {
@@ -10608,6 +11399,102 @@ function renderRadarGrid() {
 
 // ==================== DUAL-PANE EDITORIAL STUDIO CONTROLLER ====================
 
+function syncPublishModeUI() {
+  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.publishMode) || 'homefeed';
+  const isHomefeed = mode === 'homefeed';
+
+  const btnHome = document.getElementById('pubmode-btn-homefeed');
+  const btnSearch = document.getElementById('pubmode-btn-search');
+  if (btnHome) {
+    btnHome.classList.toggle('active', isHomefeed);
+    btnHome.setAttribute('aria-selected', isHomefeed ? 'true' : 'false');
+  }
+  if (btnSearch) {
+    btnSearch.classList.toggle('active', !isHomefeed);
+    btnSearch.setAttribute('aria-selected', !isHomefeed ? 'true' : 'false');
+  }
+
+  const hintEl = document.getElementById('publish-mode-hint');
+  if (hintEl) {
+    hintEl.textContent = isHomefeed
+      ? '650~900자 초단문 · 직접 캡처 2~3곳 · AI 이미지 OFF'
+      : '상세 정보형 · 표/단계/출처 유지 · 대표 썸네일 1장';
+  }
+
+  const planWrap = document.getElementById('plan-switcher-wrap');
+  if (planWrap) {
+    planWrap.style.display = isHomefeed ? 'none' : 'inline-flex';
+  }
+
+  const markerBtn = document.getElementById('btn-toggle-markers');
+  if (markerBtn) {
+    markerBtn.style.display = isHomefeed ? 'none' : 'inline-flex';
+  }
+}
+
+function setPublishMode(mode, silent = false) {
+  const nextMode = mode === 'search' ? 'search' : 'homefeed';
+  STUDIO_OPTIONS.publishMode = nextMode;
+  // Separate AI image behavior by mode:
+  // - homefeed: AI image auto-generation OFF by default (prevents Naver 'AI 활용' badge)
+  // - search: 1 representative thumbnail only
+  STUDIO_OPTIONS.photoViewMode = nextMode === 'homefeed' ? 'off' : 'single';
+
+  syncPublishModeUI();
+  renderArticlePreview();
+  renderTitlesTab();
+  renderSeoTab();
+  renderAiPromptTab();
+  populateWriterPhotos();
+
+  const item = currentKeywordItem || getDefaultFreshItem();
+  setStatusBadge(
+    nextMode === 'homefeed'
+      ? `<b>${escapeHtml(item.shortLabel || item.keyword)} · 홈판 노출용 (AI 이미지 OFF)</b>`
+      : `<b>${escapeHtml(item.shortLabel || item.keyword)} · 검색 유입용 (대표 1장)</b>`
+  );
+  if (!silent) {
+    showToast(
+      nextMode === 'homefeed'
+        ? '📱 홈판 노출용 (초단문·캡처형) 전환 · AI 이미지 자동 생성 OFF'
+        : '🔎 검색 유입용 (상세 정보형) 전환 · 대표 썸네일 1장 모드'
+    );
+  }
+}
+
+function syncAuthorMemoInputs(sourceId = '') {
+  const memo = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.authorMemo) ? STUDIO_OPTIONS.authorMemo : '';
+  ['studio-memo-input', 'sidebar-memo-input', 'discovery-memo-input'].forEach(id => {
+    if (id === sourceId) return;
+    const el = document.getElementById(id);
+    if (el && el.value !== memo) el.value = memo;
+  });
+  const clearBtn = document.getElementById('btn-clear-memo');
+  if (clearBtn) clearBtn.style.display = memo.trim() ? 'inline-flex' : 'none';
+}
+
+function handleAuthorMemoInput(rawValue, sourceId = '') {
+  STUDIO_OPTIONS.authorMemo = String(rawValue || '');
+  syncAuthorMemoInputs(sourceId);
+  if (currentView === 'writer') {
+    renderArticlePreview();
+    renderAiPromptTab();
+    if (STUDIO_OPTIONS.photoViewMode === 'off') {
+      renderHomefeedCaptureDock();
+    }
+  }
+}
+
+function clearAuthorMemo() {
+  STUDIO_OPTIONS.authorMemo = '';
+  syncAuthorMemoInputs();
+  if (currentView === 'writer') {
+    renderArticlePreview();
+    renderAiPromptTab();
+  }
+  showToast('작성자 메모를 비웠습니다.');
+}
+
 function renderWriterView() {
   const item = currentKeywordItem || getDefaultFreshItem();
   const kwLabelEl = document.getElementById('writer-active-kw');
@@ -10634,6 +11521,8 @@ function renderWriterView() {
     if (btn) btn.classList.toggle('active', currentPlan === p);
   });
 
+  syncPublishModeUI();
+  syncAuthorMemoInputs();
   setMobileStudioPane(mobileStudioPane);
   renderArticlePreview();
   renderTitlesTab();
@@ -10644,7 +11533,12 @@ function renderWriterView() {
   const editorScroll = document.querySelector('.studio-left-pane .studio-pane-scroll');
   if (editorScroll) editorScroll.scrollTop = 0;
 
-  setStatusBadge(`<b>${escapeHtml(item.shortLabel || item.keyword)} · Plan ${currentPlan}</b>`);
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+  setStatusBadge(
+    isHomefeed
+      ? `<b>${escapeHtml(item.shortLabel || item.keyword)} · 홈판 노출용</b>`
+      : `<b>${escapeHtml(item.shortLabel || item.keyword)} · 검색 유입용 Plan ${currentPlan}</b>`
+  );
 }
 
 function toggleShoppingConnectParagraph() {
@@ -10680,6 +11574,7 @@ function switchPlan(planNum) {
   history.replaceState(null, '', `#/writer?${q}`);
   renderArticlePreview();
   renderSeoTab();
+  renderAiPromptTab();
   populateWriterPhotos();
   setStatusBadge(`<b>Plan ${currentPlan}</b> 적용`);
   showToast(`Plan ${currentPlan} 전환`);
@@ -10699,19 +11594,9 @@ function jumpToPhotoGroup(subIdx) {
   if (window.innerWidth < 760) {
     setMobileStudioPane('photos');
   }
-  if (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode === 'single') {
-    setPhotoViewMode('all');
+  if (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode === 'off') {
+    setPhotoViewMode('single');
   }
-  setTimeout(() => {
-    const grp = document.querySelector(`.photo-sub-group[data-sub-idx="${subIdx}"]`);
-    if (grp) {
-      grp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      grp.classList.remove('is-spotlighted');
-      void grp.offsetWidth;
-      grp.classList.add('is-spotlighted');
-      setTimeout(() => grp.classList.remove('is-spotlighted'), 1800);
-    }
-  }, 60);
 }
 
 // Preview-only elements: NEVER included in copyAllOneTouch() or buildNaverArticleFor()
@@ -10719,6 +11604,9 @@ function injectPreviewOnlyGuides() {
   const preview = document.getElementById('blog-preview-wrapper');
   if (!preview || !currentKeywordItem) return;
   preview.querySelectorAll('.preview-capture-tip-badge').forEach(el => el.remove());
+
+  // Homefeed mode already embeds inline [📸 캡처 자리] guides directly in the body
+  if ((STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed') return;
 
   const needsCapture = Boolean(currentKeywordItem.needsCaptureTip) || currentKeywordItem.category === '재테크·지원금';
   if (!needsCapture) return;
@@ -10734,7 +11622,7 @@ function injectPreviewOnlyGuides() {
   tipEl.setAttribute('data-preview-only', 'true');
   tipEl.setAttribute('data-nosnippet', 'true');
   tipEl.innerHTML = `
-    <span>💡 [직접 보강 팁: 정부24·홈택스·금융앱 실제 화면 캡처 1장 추가 시 노출 상승]</span>
+    <span>[직접 보강 팁: 정부24·홈택스·금융앱 실제 화면 캡처 1장 추가 시 신뢰도 상승]</span>
     <span class="capture-tip-sub">미리보기 전용 안내 배지 (원터치 본문 복사·Ctrl+C 시 본문에서 자동 제외됩니다)</span>
   `;
   targetH2.insertAdjacentElement('afterend', tipEl);
@@ -10745,35 +11633,39 @@ function injectCleanJumpChipsIntoPreview() {
   if (!preview) return;
   preview.querySelectorAll('.preview-photo-jump-chip').forEach(el => el.remove());
   if (!showInlinePhotoMarkers) return;
+  if ((STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed') return;
 
-  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'single';
+  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'off';
+  if (mode === 'off') return;
   const h2Els = [...preview.querySelectorAll('[data-editorial-h2="true"]')];
-  h2Els.forEach((h2El, subIdx) => {
-    if (mode === 'single' && subIdx > 0) return;
-    if (subIdx > 3) return;
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'preview-photo-jump-chip';
-    chip.setAttribute('data-preview-only', 'true');
-    chip.setAttribute('data-nosnippet', 'true');
-    chip.innerHTML = subIdx === 0
-      ? `⭐ [도입부 대표 1장] 썸네일 고화질 사진 보기 →`
-      : `📸 [보조 사진 ${subIdx + 1}] 고화질 사진 보기 →`;
-    chip.onclick = () => jumpToPhotoGroup(subIdx);
-    h2El.insertAdjacentElement('afterend', chip);
-  });
+  if (!h2Els.length) return;
+  const chip = document.createElement('button');
+  chip.type = 'button';
+  chip.className = 'preview-photo-jump-chip';
+  chip.setAttribute('data-preview-only', 'true');
+  chip.setAttribute('data-nosnippet', 'true');
+  chip.innerHTML = `⭐ [대표 썸네일 1장] 고화질 사진 보기 →`;
+  chip.onclick = () => jumpToPhotoGroup(0);
+  h2Els[0].insertAdjacentElement('afterend', chip);
 }
 
 function analyzeArticleSeoMetrics(item, plan, htmlStr) {
   const plain = extractCleanPlainText(htmlStr || '');
   const noSpace = plain.replace(/\s+/g, '');
   const internalLinks = (String(htmlStr || '').match(/blog\.naver\.com\/giraffemoneyroad\/\d+/gi) || []).length;
-  const subCount = typeof getArticleSubheadings === 'function' ? getArticleSubheadings(item, plan).length : 4;
-  const estMinutes = Math.max(3, Math.round(noSpace.length / 900));
+  const captureSlots = extractHomefeedCaptureGuides(htmlStr).length;
+  // Body length excluding [📸 ...] placeholders and hashtag line for homefeed 650~900 check
+  const bodyOnly = plain
+    .replace(/\[📸[^\]]+\]/g, '')
+    .replace(/#[^\n]+$/g, '')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+  const estMinutes = Math.max(1, Math.round(noSpace.length / 700));
   return {
     charWithSpace: plain.length,
+    bodyWithSpace: bodyOnly.length,
     charNoSpace: noSpace.length,
-    subCount,
+    captureSlots,
     internalLinks,
     estMinutes
   };
@@ -10790,30 +11682,61 @@ function renderArticlePreview() {
   const banner = document.getElementById('seo-crank-live-banner');
   if (banner && currentKeywordItem) {
     const m = analyzeArticleSeoMetrics(currentKeywordItem, currentPlan, articleHtml);
-    const extraPill = currentKeywordItem.shoppingConnect
-      ? `<span style="background:#fff7ed; border:1px solid #fed7aa; border-radius:6px; padding:2px 7px; color:#c2410c;">🛒 쇼핑 커넥트 ${STUDIO_OPTIONS.includeShoppingConnect ? 'ON' : 'OFF(선택)'}</span>`
-      : (currentKeywordItem.needsCaptureTip || currentKeywordItem.category === '재테크·지원금')
-        ? `<span style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:2px 7px; color:#1d4ed8;">📱 금융·공공앱 실제 캡처 1장 보강 권장</span>`
-        : '';
-    banner.innerHTML = `
-      <div style="background:linear-gradient(135deg,#f0fdf4 0%,#f8fafc 100%); border:1.5px solid #86efac; border-radius:10px; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:#0f172a;">
-        <div style="display:flex; align-items:center; gap:6px; font-weight:800; color:#15803d;">
-          <span>🟢 네이버 홈판·체류시간 에디토리얼 모드</span>
+    const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+    const hasMemo = Boolean((STUDIO_OPTIONS.authorMemo || '').trim());
+    if (isHomefeed) {
+      banner.innerHTML = `
+        <div style="background:linear-gradient(135deg,#f0fdf4 0%,#f8fafc 100%); border:1.5px solid #86efac; border-radius:10px; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:#0f172a;">
+          <div style="display:flex; align-items:center; gap:6px; font-weight:800; color:#15803d;">
+            <span>📱 홈판 노출용 (초단문·캡처형)</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-weight:700;">
+            <span style="background:#ffffff; border:1px solid #bae6fd; border-radius:6px; padding:2px 7px; color:#0369a1;">📝 전체 공백포함 <b>${m.charWithSpace.toLocaleString()}자</b> (목표 650~900자)</span>
+            <span style="background:#ffffff; border:1px solid #99f6e4; border-radius:6px; padding:2px 7px; color:#0f766e;">📸 캡처·사진 자리 <b>${m.captureSlots}곳</b></span>
+            <span style="background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; padding:2px 7px; color:#166534;">🚫 AI 이미지 <b>${STUDIO_OPTIONS.photoViewMode === 'off' ? 'OFF' : '1장 수동'}</b></span>
+            ${hasMemo ? `<span style="background:#fef9c3; border:1px solid #fde047; border-radius:6px; padding:2px 7px; color:#854d0e;">✍️ 내 메모 반영됨</span>` : ''}
+          </div>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; font-weight:700;">
-          <span style="background:#ffffff; border:1px solid #bae6fd; border-radius:6px; padding:2px 7px; color:#0369a1;">📝 공백제외 <b>${m.charNoSpace.toLocaleString()}자</b> (체류 ${m.estMinutes}분+)</span>
-          <span style="background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; padding:2px 7px; color:#166534;">🖼️ 고화질 사진 <b>${m.subCount}장</b> (섹션별 1장)</span>
-          <span style="background:#ffffff; border:1px solid #c7d2fe; border-radius:6px; padding:2px 7px; color:#3730a3;">🔗 연관 내 글 <b>${m.internalLinks}건</b></span>
-          ${extraPill}
+      `;
+    } else {
+      banner.innerHTML = `
+        <div style="background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1.5px solid #93c5fd; border-radius:10px; padding:9px 12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:#0f172a;">
+          <div style="display:flex; align-items:center; gap:6px; font-weight:800; color:#1e3a8a;">
+            <span>🔎 검색 유입용 (상세 정보형)</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-weight:700;">
+            <span style="background:#ffffff; border:1px solid #bae6fd; border-radius:6px; padding:2px 7px; color:#0369a1;">📝 공백제외 <b>${m.charNoSpace.toLocaleString()}자</b></span>
+            <span style="background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; padding:2px 7px; color:#166534;">⭐ 대표 썸네일 <b>1장</b></span>
+            <span style="background:#ffffff; border:1px solid #c7d2fe; border-radius:6px; padding:2px 7px; color:#3730a3;">🔗 동일 카테고리 추천글 <b>${m.internalLinks > 0 ? `${m.internalLinks}건` : '없음(숨김)'}</b></span>
+            ${hasMemo ? `<span style="background:#fef9c3; border:1px solid #fde047; border-radius:6px; padding:2px 7px; color:#854d0e;">✍️ 내 메모 반영됨</span>` : ''}
+          </div>
         </div>
-      </div>
-    `;
+      `;
+    }
   }
 }
 
 function renderTitlesTab() {
   const container = document.getElementById('titles-container');
   const tabBtn = document.getElementById('wtab-btn-titles');
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+
+  if (isHomefeed) {
+    const homeTitle = getHomefeedTitleFor(currentKeywordItem);
+    if (tabBtn) tabBtn.textContent = '🎯 홈판 제목';
+    if (!container) return;
+    container.innerHTML = `
+      <div style="font-size:12px; color:#475569; padding:2px 2px 6px 2px;">
+        홈판 노출용 모드에서는 '~총정리!', '~완벽 가이드' 같은 검색형 제목 대신 일상 말투의 문장형 제목 1개를 사용합니다.
+      </div>
+      <button type="button" class="title-choice-btn selected" onclick="copySelectedTitle()">
+        <span><b>홈판 제목.</b> ${escapeHtml(homeTitle)}</span>
+        <span class="title-copy-badge">✅ 적용됨 · 복사</span>
+      </button>
+    `;
+    return;
+  }
+
   const titles = currentKeywordItem.titles || [];
   if (tabBtn) tabBtn.textContent = `🎯 제목 ${titles.length}종`;
   if (!container) return;
@@ -10833,47 +11756,46 @@ function renderSeoTab() {
   const container = document.getElementById('seo-meta-container');
   if (!container) return;
   const item = currentKeywordItem;
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
   const pm = getPlanMeta(currentPlan);
-  const recLinks = typeof getRecommendedInternalLinks === 'function'
+  const displayTags = isHomefeed ? getHomefeedTagsFor(item) : (item.tags || '');
+  const recLinks = (!isHomefeed && typeof getRecommendedInternalLinks === 'function')
     ? getRecommendedInternalLinks(item.keyword, item.category, 3)
     : [];
 
-  const linksHtml = recLinks.length > 0
-    ? recLinks.map(p => `
+  const linksHtml = isHomefeed
+    ? `<div style="font-size:12px; color:#64748b;">홈판 노출용 모드에서는 '함께 읽어보면 도움 되는 글' 섹션을 출력하지 않습니다.</div>`
+    : (recLinks.length > 0
+      ? recLinks.map(p => {
+          const spacedTitle = normalizeKoreanLinkTitle(p.title);
+          return `
         <div class="internal-link-item">
           <div style="min-width:0; flex:1;">
-            <div style="font-size:12px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(p.title)}">
-              ${escapeHtml(p.title)}
+            <div style="font-size:12px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(spacedTitle)}">
+              ${escapeHtml(spacedTitle)}
             </div>
             <div style="font-size:11px; color:#0284c7; word-break:break-all;">${escapeHtml(p.url)}</div>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
             <button type="button" class="btn-outline btn-xs" onclick="copyPlainString('${escapeHtml(p.url)}', '🔗 URL 복사 완료')">🔗 URL</button>
-            <button type="button" class="btn-green-tint btn-xs" onclick="copyInternalLinkWithPrompt('${escapeHtml(p.url)}', '${escapeHtml(normalizeKoreanLinkTitle(p.title))}')">📋 문구+URL</button>
+            <button type="button" class="btn-green-tint btn-xs" onclick="copyInternalLinkWithPrompt('${escapeHtml(p.url)}', '${escapeHtml(spacedTitle)}')">📋 문구+URL</button>
           </div>
         </div>
-      `).join('')
-    : `<div style="font-size:12px; color:#64748b;">관련 글 없음</div>`;
-
-  const shopHintBox = item.shoppingConnect && item.shoppingConnectMeta
-    ? `<div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; padding:10px;">
-        <div style="font-size:12px; font-weight:800; color:#c2410c; margin-bottom:4px;">🛒 쇼핑 커넥트 연계 아이템 추천</div>
-        <div style="font-size:12px; color:#431407;">추천 상품군: <b>${escapeHtml(item.shoppingConnectMeta.productHint)}</b></div>
-      </div>`
-    : '';
+      `;
+        }).join('')
+      : `<div style="font-size:12px; color:#64748b;">현재 카테고리(${escapeHtml(item.category)})와 정확히 일치하는 관련 기발행 글이 없어 본문 하단 섹션이 자동 숨김 처리됩니다.</div>`);
 
   container.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-      <div style="font-size:14px; font-weight:800; color:#0f172a;">${escapeHtml(pm.label)}</div>
+      <div style="font-size:14px; font-weight:800; color:#0f172a;">${isHomefeed ? '📱 홈판 노출용 (초단문·캡처형) · 태그 4~6개' : escapeHtml(pm.label)}</div>
       <button type="button" class="btn-naver btn-xs" onclick="copyTags()">🏷️ 태그 복사</button>
     </div>
     <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; font-size:13px; color:#028a3e; font-weight:700; line-height:1.65; user-select:text;">
-      ${escapeHtml(item.tags)}
+      ${escapeHtml(displayTags)}
     </div>
-    ${shopHintBox}
     <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px;">
       <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-        <div style="font-size:10.5px; color:#64748b;">롱테일 주제</div>
+        <div style="font-size:10.5px; color:#64748b;">주제</div>
         <div style="font-size:12.5px; font-weight:800; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.shortLabel || item.keyword)}</div>
       </div>
       <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
@@ -10887,7 +11809,7 @@ function renderSeoTab() {
     </div>
     <div class="internal-link-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span style="font-size:12.5px; font-weight:800; color:#0f172a;">🔗 관련 기발행 글 (내부링크)</span>
+        <span style="font-size:12.5px; font-weight:800; color:#0f172a;">🔗 동일 카테고리 관련 글 (검색 유입용 전용)</span>
         <button type="button" class="select-all-link" onclick="setActiveView('published')">전체 →</button>
       </div>
       ${linksHtml}
@@ -10895,7 +11817,59 @@ function renderSeoTab() {
   `;
 }
 
-function buildSearchViewsAiPrompt(item, plan) {
+function buildHomefeedAiPrompt(item, authorMemo = '') {
+  const kb = RESERVE_FACT_KB[item.keyword] || null;
+  const memoText = String(authorMemo || '').trim();
+  const verifiedFacts = [];
+  if (item.hook) verifiedFacts.push(`- 핵심 요약: ${item.hook}`);
+  if (kb && Array.isArray(kb.sections)) {
+    kb.sections.forEach(sec => {
+      (sec || []).forEach(b => {
+        if (b && b.type === 'table' && Array.isArray(b.rows)) {
+          verifiedFacts.push(`- 기준표(${(b.headers || []).join(' / ')}): ` + b.rows.map(r => r.join(' | ')).join(' ; '));
+        }
+      });
+    });
+  }
+
+  return `당신은 네이버 홈피드(홈판) 독자들이 모바일로 가볍게 스크롤하며 끝까지 읽게 만드는 생활·금융·건강 블로거다.
+백과사전처럼 모든 정보를 다 설명하려 하지 말고, "나도 궁금해서 직접 찾아봤는데 의외의 핵심 1가지를 발견해서 지인에게 톡으로 알려주는 느낌"으로 짧고 담백하게 작성한다.
+
+[핵심 기획 규칙]
+1. 원포인트 집중: 주제의 A부터 Z까지 다 쓰지 마라. 독자가 가장 놀라거나 헷갈려할 '핵심 반전·가격 차이·숨은 조건' 딱 1~2가지만 골라 집중한다.
+2. 분량 제한: 본문 전체 길이는 공백 포함 650~900자 이내로 짧게 끊어라. 절대 길게 늘이지 마라.
+3. 홈판용 제목: '~총정리!', '~완벽 가이드' 같은 검색형 제목 금지. 일상 말투로 궁금증을 유발하는 문장형 제목 1개를 작성한다.
+   (예: "코골이 검사 100만 원이라더니, 13만 원에 받는 조건이 따로 있었네")
+
+[절대 금지 요소 (홈판 AI 티 제거)]
+- 번호 소제목(1., 2., 3., 4.) 사용 전면 금지
+- Q&A 형식(Q., A.) 및 볼드 불릿 리스트(- **항목**: 설명) 금지
+- '참고 기준:' 출처 문구 및 '함께 읽어보면 도움 되는 글' 섹션 출력 금지
+- 과장된 멘트("솔직히", "모르고 지나치면 손해", "놓치면 후회", "꿀팁 대방출", 느낌표 남발) 및 마무리 이모지(👉 등) 금지
+- [작성자 메모]에 없는 가짜 물리적 경험("저도 작년에 시험장 갔다가 4시간 기다려서", "겨울에 크게 앓고 나서야") 절대 지어내지 마라.
+
+[문체 및 모바일 호흡]
+- '~더라고요', '~거든요', '~했어요', '~인 셈이죠' 같은 차분한 구어체 위주로 쓴다.
+- 한 문단은 최대 2문장(공백 포함 80자 이내)으로 짧게 끊고, 문단마다 빈 줄을 넣어 모바일 화면에서 여백이 넉넉하게 보이도록 한다.
+- 숫자나 금액 비교가 꼭 필요한 경우에만 2~3줄짜리 초미니 표 1개만 예외적으로 허용한다.
+
+[사진·캡처 가이드 삽입 (매우 중요)]
+- 본문 흐름 중간중간에 글쓴이가 스마트폰으로 1분 만에 찍거나 캡처해서 넣을 수 있는 위치 2~3곳을 대괄호로 정확히 지정해 줘.
+- 형식 예시:
+  [📸 캡처 자리 1: 정부24 또는 안전운전 통합민원 앱 첫 화면 캡처 (메뉴 버튼에 빨간 네모 표시)]
+  [📸 사진 자리 2: 지갑 속 내 면허증/카드 실물 사진 (개인정보 모자이크) 또는 핵심 기준 안내 화면 캡처]
+
+[마무리 및 태그]
+- 요약 문단 없이, 독자가 가볍게 공감하거나 바로 해볼 만한 담백한 한 문장으로 끝낸다.
+- 맨 아래에는 본문과 직결된 자연스러운 해시태그 4~6개만 남긴다.
+
+[작성 요청 정보]
+- 주제/키워드: ${item.keyword}
+- 카테고리: ${item.category}
+- [작성자 메모]: ${memoText ? memoText : '(입력 없음 — 가짜 물리적 경험담 절대 창작 금지)'}${verifiedFacts.length ? `\n\n[팩트 참고 데이터 (수치·기준 추측 금지)]\n${verifiedFacts.join('\n')}` : ''}`;
+}
+
+function buildSearchViewsAiPrompt(item, plan, authorMemo = '') {
   const titles = item.titles || [item.keyword];
   const selTitle = titles[currentSelectedTitleIdx] || titles[0];
   const subs = typeof getArticleSubheadings === 'function' ? getArticleSubheadings(item, plan) : [];
@@ -10904,10 +11878,13 @@ function buildSearchViewsAiPrompt(item, plan) {
     ? kb.sources.map(s => `- ${s.label} (${s.url})`).join('\n')
     : `- ${getDefaultSourceNote(item.keyword, item.category)}`;
   const pm = typeof getPlanMeta === 'function' ? getPlanMeta(plan) : { label: 'Plan 1 · 공감 해결형' };
-  const recLinks = typeof getRecommendedInternalLinks === 'function'
+  const memoText = String(authorMemo || '').trim();
+  const matchedRecPosts = typeof getRecommendedInternalLinks === 'function'
     ? getRecommendedInternalLinks(item.keyword, item.category, 3)
-        .map(p => `- ${normalizeKoreanLinkTitle(p.title)} (${p.url})`).join('\n')
-    : '- (발행 글 연동)';
+    : [];
+  const recLinksBlock = matchedRecPosts.length > 0
+    ? matchedRecPosts.map(p => `- ${normalizeKoreanLinkTitle(p.title)} (${p.url})`).join('\n')
+    : '- (동일 카테고리·주제 일치 글 없음 → 하단 \'함께 읽어보면 도움 되는 글\' 섹션 자체를 출력하지 마세요)';
 
   // Extract verified facts/table from KB so the AI never hallucinates numbers/dates
   const verifiedFacts = [];
@@ -10922,60 +11899,73 @@ function buildSearchViewsAiPrompt(item, plan) {
     });
   }
 
-  return `[네이버 블로그 실전 에디토리얼 작성 시스템 프롬프트 — 6대 규칙 강제 적용]
+  return `[네이버 블로그 검색 유입용 (상세 정보형) 시스템 프롬프트]
 
 # 타깃 정보
 - 메인 키워드: ${item.keyword}
 - 카테고리: ${item.category} | 추정 월간 검색량: ${item.searchVol || '상위 수요'}
 - 선택 제목: ${selTitle}
 - 기획 톤: ${pm.label}
+- [작성자 메모]: ${memoText ? `${memoText} (도입부에 자연스럽게 반영)` : '(입력 없음 — 가짜 경험담 절대 생성 금지)'}
 
-# [규칙 1] 이미지 1장 제한 & HTML/마크다운 표(Table) 필수 대체
-- AI 이미지는 본문 중간에 반복 넣지 말고, 글 전체에서 **대표 썸네일(또는 도입부) 1장만** 사용합니다.
-- 대신 일정·금액·자격 조건·비교 항목 등 데이터가 3개 이상 나열되는 구간에는 이미지 대신 **네이버 블로그 에디터에 바로 복붙 가능한 깔끔한 표(HTML Table 또는 마크다운 표)를 최소 1개 이상** 반드시 작성합니다.
+# [규칙 1] 대표 썸네일 1장만 사용 & HTML/마크다운 표 필수
+- AI 이미지는 본문 중간에 반복 넣지 말고, 글 전체에서 **대표 썸네일 1장만** 사용합니다.
+- 일정·금액·자격 조건·비교 항목 등 데이터가 3개 이상 나열되는 구간은 **네이버 블로그 에디터에 바로 복붙 가능한 깔끔한 표(HTML Table 또는 마크다운 표)**와 단계별 정리로 구성합니다.
 
-# [규칙 2] 획일적 구조 깨기 & 소제목 25자 이내 단축
-- [긴 소제목 → 이미지 → 2문단] 패턴을 4번 똑같이 반복하지 마세요.
-- 섹션마다 **짧은 요약 문단 / 표 정리 / 번호·불릿 리스트 / Q&A·체크포인트**를 자연스럽게 섞어 구성합니다.
-- 모든 소제목은 **공백 포함 25자 이내**로 짧고 직관적으로 쓰고, 본문과 어긋나는 과장·낚시성 표현을 금지합니다.
+# [규칙 2] 명확한 구조 & 소제목 25자 이내
+- 섹션마다 **핵심 요약 문단 / 표 정리 / 단계별 리스트 / 체크포인트**를 자연스럽게 조합합니다.
+- 모든 소제목은 **공백 포함 25자 이내**로 짧고 직관적으로 작성합니다.
 - 권장 소제목 초안:
 ${subs.map((s, i) => `  ${i + 1}) ${s}`).join('\n')}
 
-# [규칙 3] 모바일 가독성 강제 (벽돌 문장 절대 금지)
-- 한 문장은 **공백 포함 45~55자 이내**로 짧게 끊어 씁니다.
-- **2문장마다 반드시 빈 줄(줄바꿈)**을 넣어 모바일 화면에서 여백을 확보합니다.
-- 날짜·항목·단계가 3개 이상 이어질 때 절대 쉼표(,)나 ①②③으로 한 문단에 뭉쳐 쓰지 말고, 반드시 **줄바꿈 리스트 또는 표**로 분리합니다.
+# [규칙 3] 모바일 가독성 강제
+- 한 문장은 **공백 포함 55자 이내**로 짧게 끊어 씁니다.
+- **2문장마다 반드시 빈 줄(줄바꿈)**을 유지해 모바일 화면 여백을 확보합니다.
+- 항목·단계가 3개 이상 이어질 때 한 문단에 뭉쳐 쓰지 말고 반드시 **줄바꿈 리스트 또는 표**로 분리합니다.
 
-# [규칙 4] AI 상투어 금지 & 사람 말투 + 1줄 행동 마무리
-- 아래 AI 특유 보도자료/홍보성 금지어를 **단 한 번도 쓰지 마세요**:
-  금지어: "풍성해졌습니다", "완성됩니다", "설계하기 좋은", "선점해 보세요", "알아보겠습니다", "중요합니다", "주목할 만합니다", "결론적으로", "다양한 혜택을 누릴 수 있습니다"
-- 문체는 **'~합니다'와 '~해요 / ~거든요 / ~더라고요'**가 자연스럽게 섞인 차분한 실전 정보 블로거 톤으로 통일합니다.
-- 글 전체에 **최소 2곳 이상**, 독자가 헷갈리기 쉬운 지점이나 현실적인 판단 기준을 짚어주는 **1인칭 코멘트**(예: "솔직히 이 조건은 헷갈리기 쉬워서 ~만 먼저 보시면 됩니다", "제 기준으로 이 날짜가 가성비가 제일 좋아요")를 자연스럽게 넣습니다.
-- 마지막에 "~은 정말 좋은 해입니다. 미리 챙겨 보세요" 같은 뻔한 요약 마무리는 삭제하고, **독자가 당장 실행할 구체적 행동 1줄**로 담백하게 끝냅니다.
+# [규칙 4] 공장형 예고 멘트·"솔직히"·가짜 경험담·마무리 이모지 전면 금지
+- 도입부 예고 멘트("~정리해 드릴게요", "~짚어 드릴게요", "깔끔히 정리해 드릴게요", "실전 위주로 정리해 드릴게요")를 절대 쓰지 마세요.
+- "솔직히", "모르고 지나치면 손해", "놓치면 후회" 같은 과장 표현과 보도자료형 금지어("풍성해졌습니다", "완성됩니다", "설계하기 좋은", "선점해 보세요", "알아보겠습니다", "결론적으로")를 단 한 번도 쓰지 마세요.
+- [작성자 메모]에 없는 가짜 물리적 경험담("저도 작년에 ~했다가", "제 경험상 ~")을 절대 창작하지 마세요.
+- 마무리 문장 앞에 👉, 💡 같은 이모지를 자동 삽입하지 말고, 독자가 당장 실행할 담백한 한 문장으로 끝냅니다.
 
-# [규칙 5] 하단 추천글·제목 한국어 띄어쓰기 정상화
-- 제목, 본문 키워드, 하단 '함께 읽어보면 도움 되는 글' 링크 텍스트 모두 검색어처럼 붙여 쓰지 말고 자연스러운 한국어 띄어쓰기를 적용합니다.
-  (나쁜 예: 신용카드소멸포인트조회 / 좋은 예: 신용카드 소멸 포인트 조회)
-- 추천 내부 링크 후보(띄어쓰기 정상화 완료):
-${recLinks}
+# [규칙 5] 하단 추천글 조건부 출력 & 정상 한국어 띄어쓰기
+- '함께 읽어보면 도움 되는 글'은 현재 글과 **같은 카테고리·같은 주제**의 글이 있을 때만 정상 한국어 띄어쓰기로 출력하고, 일치하는 글이 없으면 섹션 자체를 숨깁니다.
+- 동일 카테고리 추천글 후보:
+${recLinksBlock}
 
-# [규칙 6] 팩트 엄수(추측 금지) & 해시태그·공식 출처 유지
-- 본문의 모든 수치·날짜·금액·규정은 아래 검증된 기준 데이터에만 근거해 작성하며, **없는 숫자나 규정을 절대 추측·창작하지 마세요**.
+# [규칙 6] 팩트 엄수 & '참고 기준' 출처 유지
+- 본문의 모든 수치·날짜·금액·규정은 아래 검증된 기준 데이터에만 근거해 작성하며, 없는 숫자나 규정을 추측하지 마세요.
 ${verifiedFacts.join('\n')}
-- 글 맨 하단에 관련 해시태그 **8~10개**와 **참고 기준(공식 출처)**을 반드시 표기합니다:
+- 글 맨 하단에 관련 해시태그와 **참고 기준(공식 출처)**을 표기합니다:
   · 태그: ${item.tags || ''}
 ${sourceList}`;
+}
+
+function getActiveAiPromptText(item, plan) {
+  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.publishMode) || 'homefeed';
+  const memo = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.authorMemo) ? STUDIO_OPTIONS.authorMemo : '';
+  return mode === 'homefeed'
+    ? buildHomefeedAiPrompt(item, memo)
+    : buildSearchViewsAiPrompt(item, plan, memo);
 }
 
 function renderAiPromptTab() {
   const box = document.getElementById('ai-prompt-container');
   if (!box || !currentKeywordItem) return;
-  const promptText = buildSearchViewsAiPrompt(currentKeywordItem, currentPlan);
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+  const promptText = getActiveAiPromptText(currentKeywordItem, currentPlan);
   box.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
       <div>
-        <div style="font-size:13.5px; font-weight:800; color:#0f172a;">🤖 검색·조회수 최적화 AI 리라이팅 프롬프트</div>
-        <div style="font-size:12px; color:#64748b;">ChatGPT·Claude·Gemini에 붙여넣어 본인만의 문체로 자연스럽게 변주할 때 사용하세요.</div>
+        <div style="font-size:13.5px; font-weight:800; color:#0f172a;">
+          ${isHomefeed ? '🤖 홈판 노출용 (초단문·캡처형) 시스템 프롬프트' : '🤖 검색 유입용 (상세 정보형) 시스템 프롬프트'}
+        </div>
+        <div style="font-size:12px; color:#64748b;">
+          ${isHomefeed
+            ? '650~900자 원포인트 구어체 + [작성자 메모] + 1분 캡처 자리 2~3곳 자동 반영 프롬프트입니다.'
+            : '표·단계·출처 강점은 유지하면서 예고 멘트·솔직히·가짜 경험담을 차단한 상세 정보형 프롬프트입니다.'}
+        </div>
       </div>
       <button type="button" class="btn-naver btn-xs" onclick="copyAiSearchPrompt()">📋 프롬프트 복사</button>
     </div>
@@ -10985,8 +11975,13 @@ function renderAiPromptTab() {
 
 function copyAiSearchPrompt() {
   if (!currentKeywordItem) return;
-  const text = buildSearchViewsAiPrompt(currentKeywordItem, currentPlan);
-  copyPlainString(text, '🤖 검색·조회수 최적화 AI 프롬프트가 복사되었습니다!', '<b>AI 프롬프트 복사 완료</b>');
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+  const text = getActiveAiPromptText(currentKeywordItem, currentPlan);
+  copyPlainString(
+    text,
+    isHomefeed ? '🤖 홈판 노출용 시스템 프롬프트가 복사되었습니다!' : '🤖 검색 유입용 시스템 프롬프트가 복사되었습니다!',
+    '<b>AI 프롬프트 복사 완료</b>'
+  );
 }
 
 function switchWriterTab(tabName) {
@@ -11000,29 +11995,30 @@ function switchWriterTab(tabName) {
 }
 
 function syncPhotoControlsUI() {
-  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'single';
+  const photoMode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'off';
+  const offBtn = document.getElementById('photo-mode-off-btn');
   const singleBtn = document.getElementById('photo-mode-single-btn');
-  const allBtn = document.getElementById('photo-mode-all-btn');
-  const subCount = (currentResolvedPhotos && currentResolvedPhotos.length)
-    ? currentResolvedPhotos.length
-    : (currentKeywordItem && typeof getArticleSubheadings === 'function' ? getArticleSubheadings(currentKeywordItem, currentPlan).length : 4);
+  const cleanBadge = document.getElementById('photo-clean-badge');
 
-  if (singleBtn) singleBtn.classList.toggle('active', mode === 'single');
-  if (allBtn) {
-    allBtn.classList.toggle('active', mode === 'all');
-    allBtn.textContent = `🖼️ 보조 포함 (${subCount}장)`;
+  if (offBtn) offBtn.classList.toggle('active', photoMode === 'off');
+  if (singleBtn) singleBtn.classList.toggle('active', photoMode === 'single');
+  if (cleanBadge) {
+    cleanBadge.textContent = photoMode === 'off' ? '🛡️ AI 활용 배지 방지' : '⭐ 대표 썸네일 1장 전용';
   }
 
   const dlAllBtn = document.getElementById('btn-download-all');
   if (dlAllBtn) {
-    dlAllBtn.textContent = mode === 'single'
-      ? '📥 홈판 대표 1장 저장'
-      : `📥 고화질 사진 저장 (${subCount}장)`;
+    if (photoMode === 'off') {
+      dlAllBtn.style.display = 'none';
+    } else {
+      dlAllBtn.style.display = 'inline-flex';
+      dlAllBtn.textContent = '📥 대표 썸네일 1장 저장';
+    }
   }
 
   const mobilePhotoBtn = document.getElementById('mobile-btn-photos');
   if (mobilePhotoBtn) {
-    mobilePhotoBtn.textContent = mode === 'single' ? '⭐ 대표 썸네일 (1장)' : `🖼️ 보조 사진 (${subCount}장)`;
+    mobilePhotoBtn.textContent = photoMode === 'off' ? '📸 캡처 가이드 (AI OFF)' : '⭐ 대표 썸네일 (1장)';
   }
 
   if (typeof getPhotoInventoryStats === 'function') {
@@ -11035,7 +12031,7 @@ function syncPhotoControlsUI() {
     }
     const heroDedup = document.getElementById('hero-photo-dedup-chip');
     if (heroDedup) {
-      heroDedup.innerHTML = `<strong>미사용 고화질 ${stats.freshRemaining}/${stats.freshTotal} · 중복차단 ON</strong>`;
+      heroDedup.innerHTML = `<strong>홈판 AI OFF · 검색 대표 1장 · 미사용 ${stats.freshRemaining}/${stats.freshTotal}</strong>`;
     }
   }
 }
@@ -11051,10 +12047,8 @@ function handlePhotoUsagePillClick() {
     `  · 건강·식단: ${stats.byGroup.HEALTH.freshUnused}/${stats.byGroup.HEALTH.freshTotal}장`,
     `- 내가 사용 완료(복사·저장·발행완료) 잠금: ${stats.userUsedFresh}장`,
     stats.userUsedFresh > 0
-      ? `
-[확인]을 누르면 수동 잠금 이력(${stats.userUsedFresh}장)을 초기화합니다.`
-      : `
-기발행 100편과 겹치지 않는 순수 실사 풀만 배정 중입니다.`
+      ? `\n[확인]을 누르면 수동 잠금 이력(${stats.userUsedFresh}장)을 초기화합니다.`
+      : `\n기발행 글과 겹치지 않는 순수 실사 풀만 배정 중입니다.`
   ].join('\n');
 
   if (stats.userUsedFresh > 0) {
@@ -11066,7 +12060,7 @@ function handlePhotoUsagePillClick() {
       showToast('🔓 수동 사진 사용 잠금 이력을 초기화했습니다!');
     }
   } else {
-    showToast(`🔒 고화질 미사용 실사 ${stats.freshRemaining}/${stats.freshTotal}장 · 기발행 100편 사진 차단 중`);
+    showToast(`🔒 고화질 미사용 실사 ${stats.freshRemaining}/${stats.freshTotal}장 · 기발행 사진 차단 중`);
   }
 }
 
@@ -11084,17 +12078,55 @@ async function swapPhotoSlotToNextUnused(idx) {
   invalidatePhotoAllocationCache();
   await populateWriterPhotos();
   if (currentView === 'radar') renderRadarGrid();
-  showToast('🔄 다른 고화질 실사 사진으로 교체했습니다!');
+  showToast('🔄 다른 대표 썸네일 사진으로 교체했습니다!');
 }
 
 function setPhotoViewMode(mode) {
+  const next = mode === 'single' ? 'single' : 'off';
   if (typeof STUDIO_OPTIONS !== 'undefined') {
-    STUDIO_OPTIONS.photoViewMode = (mode === 'single') ? 'single' : 'all';
+    STUDIO_OPTIONS.photoViewMode = next;
   }
   syncPhotoControlsUI();
-  renderPhotoStripCards(currentResolvedPhotos || []);
-  const cnt = (currentResolvedPhotos && currentResolvedPhotos.length) || 4;
-  showToast(mode === 'single' ? '⭐ 홈판 대표 1장 보기로 전환했습니다!' : `🖼️ 소제목당 1장 (총 ${cnt}장) 보기로 전환했습니다!`);
+  renderArticlePreview();
+  populateWriterPhotos();
+  showToast(
+    next === 'off'
+      ? '🚫 AI 이미지 자동 생성 OFF (홈판 직접 캡처 가이드 표시)'
+      : '⭐ 대표 썸네일 1장 모드로 전환했습니다!'
+  );
+}
+
+function renderHomefeedCaptureDock() {
+  const strip = document.getElementById('top-photo-strip');
+  if (!strip) return;
+  const articleHtml = currentKeywordItem ? buildHomefeedArticle(currentKeywordItem, STUDIO_OPTIONS.authorMemo || '') : '';
+  const guides = extractHomefeedCaptureGuides(articleHtml);
+  const guideCardsHtml = (guides.length ? guides : buildHomefeedCaptureGuidesFor(currentKeywordItem)).map((g, idx) => {
+    const cleanText = g.replace(/^\[📸\s*/, '').replace(/\]$/, '');
+    return `
+      <div class="homefeed-capture-card">
+        <div class="homefeed-capture-slot-tag">직접 촬영·캡처 ${idx + 1}</div>
+        <div>${escapeHtml(cleanText)}</div>
+      </div>
+    `;
+  }).join('');
+
+  strip.className = '';
+  strip.innerHTML = `
+    <div class="homefeed-capture-dock">
+      <div class="homefeed-ai-off-banner">
+        <div style="font-size:13.5px; font-weight:800; color:#15803d;">🚫 AI 이미지 자동 생성 OFF (홈판 기본값)</div>
+        <div style="font-size:12px; color:#334155; line-height:1.6;">
+          네이버 홈판에서 <b>'AI 활용' 배지 노출을 방지</b>하기 위해 AI 이미지를 자동 생성하지 않습니다. 아래 위치에 스마트폰으로 1분 만에 찍거나 캡처한 실사 이미지를 바로 올려 보세요.
+        </div>
+      </div>
+      ${guideCardsHtml}
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:4px; border-top:1px solid #e2e8f0; flex-wrap:wrap;">
+        <span style="font-size:11.5px; color:#64748b;">검색 유입용 모드로 바꾸면 대표 썸네일 1장이 자동 표시됩니다.</span>
+        <button type="button" class="btn-outline btn-xs" onclick="setPhotoViewMode('single')">⭐ 대표 1장 수동 켜기</button>
+      </div>
+    </div>
+  `;
 }
 
 async function populateWriterPhotos() {
@@ -11102,46 +12134,33 @@ async function populateWriterPhotos() {
   const strip = document.getElementById('top-photo-strip');
   if (!strip) return;
 
-  const kw = currentKeywordItem.keyword;
-  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'single';
-  const rawHint = getInitialThumbSrc(currentKeywordItem);
-  const subheadings = typeof getArticleSubheadings === 'function'
-    ? getArticleSubheadings(currentKeywordItem, currentPlan)
-    : ['소제목 1', '소제목 2', '소제목 3', '소제목 4'];
-
+  const photoMode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'off';
   syncPhotoControlsUI();
 
-  if (mode === 'single') {
-    strip.className = '';
-    strip.innerHTML = `
-      <div class="photo-spotlight-card">
-        <div class="spotlight-thumb-wrap">
-          <img src="${rawHint}" alt="${escapeHtml(kw)} 홈판 대표 사진 준비 중" />
-        </div>
-        <div class="spotlight-title">${escapeHtml(kw)} 대표 썸네일 준비 중...</div>
-      </div>`;
-  } else {
-    strip.className = 'photo-groups-stack';
-    strip.innerHTML = subheadings.map((st, subIdx) => `
-      <div class="photo-sub-group" data-sub-idx="${subIdx}">
-        <div class="photo-group-header">
-          <div class="photo-group-title-wrap">
-            <span class="photo-sub-num">${subIdx === 0 ? '★ 대표 · 소제목 1' : `소제목 ${subIdx + 1}`}</span>
-            <span class="photo-group-title">${escapeHtml(st)}</span>
-          </div>
-        </div>
-        <div class="photo-single-card ${subIdx === 0 ? 'is-hero-slot' : ''}">
-          <img class="photo-single-thumb" src="${subIdx === 0 ? rawHint : makeSkeletonSvg(`${kw} #${subIdx + 1}`, currentKeywordItem.category)}" alt="이미지 준비 중" />
-        </div>
-      </div>
-    `).join('');
+  if (photoMode === 'off') {
+    currentResolvedPhotos = [];
+    renderHomefeedCaptureDock();
+    return;
   }
+
+  const kw = currentKeywordItem.keyword;
+  const rawHint = getInitialThumbSrc(currentKeywordItem);
+
+  strip.className = '';
+  strip.innerHTML = `
+    <div class="photo-spotlight-card">
+      <div class="spotlight-thumb-wrap">
+        <img src="${rawHint}" alt="${escapeHtml(kw)} 대표 썸네일 준비 중" />
+      </div>
+      <div class="spotlight-title">${escapeHtml(kw)} 대표 썸네일 1장 준비 중...</div>
+    </div>`;
 
   if (!ALL_CATALOG_PHOTO_IDS.length) return;
   try {
     const resolved = await resolveImagesForItem(currentKeywordItem);
     if (token !== currentWriterRenderToken) return;
-    currentResolvedPhotos = resolved || [];
+    // Strictly keep only 1 representative thumbnail
+    currentResolvedPhotos = (resolved && resolved.length) ? [resolved[0]] : [];
     renderPhotoStripCards(currentResolvedPhotos);
   } catch (err) {
     console.error('Photo resolution failed:', err);
@@ -11150,73 +12169,41 @@ async function populateWriterPhotos() {
 
 function renderPhotoStripCards(photos) {
   const strip = document.getElementById('top-photo-strip');
-  if (!strip || !photos || photos.length === 0) return;
+  if (!strip) return;
 
-  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'single';
+  const photoMode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'off';
   syncPhotoControlsUI();
 
-  if (mode === 'single') {
-    const hero = photos[0];
-    strip.className = '';
-    strip.innerHTML = `
-      <div class="photo-spotlight-card">
-        <div class="spotlight-thumb-wrap">
-          <img id="widget-photo-img-0" src="${hero.dataUrl}" alt="${escapeHtml(hero.title)}" crossorigin="anonymous"
-               title="우클릭 → [이미지 복사] 후 네이버 블로그 에디터에 Ctrl+V 하세요!" />
-        </div>
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <span class="n-zero-badge">★ 홈판 대표 썸네일 (소제목 1)</span>
-          <span class="photo-type-pill ${hero.isFallback ? 'is-fallback' : (hero.isUsedBySelf ? 'is-used-self' : '')}">${escapeHtml(hero.badgeType || '고화질 실사')}</span>
-        </div>
-        <div class="spotlight-title">${escapeHtml(hero.title)}</div>
-        <div class="spotlight-desc">${escapeHtml(hero.desc || '네이버 홈판 대표사진 지정용 무텍스트 고화질 실사 사진입니다.')}</div>
-        <div class="spotlight-actions">
-          <button type="button" class="photo-bitmap-btn" style="flex:1;" onclick="copyPhotoToClipboard(0)">
-            📋 대표 사진 복사 (Ctrl+V용)
-          </button>
-          <button type="button" class="btn-outline btn-xs" onclick="swapPhotoSlotToNextUnused(0)" title="다른 미사용 실사 사진으로 교체">🔄 교체</button>
-          <button type="button" class="btn-green-tint btn-xs" onclick="downloadSinglePhoto(0)">💾 저장</button>
-          <button type="button" class="btn-outline btn-xs" onclick="setPhotoViewMode('all')">🖼️ ${photos.length}장 모두 보기</button>
-        </div>
-      </div>
-    `;
+  if (photoMode === 'off') {
+    renderHomefeedCaptureDock();
     return;
   }
 
-  const subheadings = typeof getArticleSubheadings === 'function'
-    ? getArticleSubheadings(currentKeywordItem, currentPlan)
-    : [];
+  if (!photos || photos.length === 0) return;
 
-  strip.className = 'photo-groups-stack';
-  strip.innerHTML = photos.map((p, idx) => {
-    const subTitle = escapeHtml(subheadings[idx] || `소제목 ${idx + 1}`);
-    const slotLabel = idx === 0 ? '★ 홈판 대표 · 소제목 1' : `소제목 ${idx + 1}`;
-    return `
-      <div class="photo-sub-group" data-sub-idx="${idx}">
-        <div class="photo-group-header">
-          <div class="photo-group-title-wrap">
-            <span class="photo-sub-num">${slotLabel}</span>
-            <span class="photo-group-title" title="${subTitle}">${subTitle}</span>
-          </div>
-          <div class="photo-slot-actions-right">
-            <button type="button" class="photo-swap-btn" onclick="swapPhotoSlotToNextUnused(${idx})" title="다른 고화질 사진으로 교체">🔄 교체</button>
-            <button type="button" class="photo-save-btn" onclick="downloadSinglePhoto(${idx})" title="이 고화질 사진 저장">💾 저장</button>
-          </div>
-        </div>
-        <div class="photo-single-card ${idx === 0 ? 'is-hero-slot' : ''}">
-          <img class="photo-single-thumb" id="widget-photo-img-${idx}" src="${p.dataUrl}" alt="${escapeHtml(p.title)}" crossorigin="anonymous"
-               title="우클릭 → [이미지 복사] 후 네이버 에디터에 Ctrl+V 하세요!" />
-          <div class="photo-single-footer">
-            <span class="photo-type-pill ${p.isFallback ? 'is-fallback' : (p.isUsedBySelf ? 'is-used-self' : '')}">${escapeHtml(p.badgeType || '고화질 실사')}</span>
-            <div class="photo-caption-line" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
-          </div>
-          <button type="button" class="photo-bitmap-btn" onclick="copyPhotoToClipboard(${idx})">
-            📋 고화질 사진 복사 (Ctrl+V)
-          </button>
-        </div>
+  const hero = photos[0];
+  strip.className = '';
+  strip.innerHTML = `
+    <div class="photo-spotlight-card">
+      <div class="spotlight-thumb-wrap">
+        <img id="widget-photo-img-0" src="${hero.dataUrl}" alt="${escapeHtml(hero.title)}" crossorigin="anonymous"
+             title="우클릭 → [이미지 복사] 후 네이버 블로그 에디터에 Ctrl+V 하세요!" />
       </div>
-    `;
-  }).join('');
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="n-zero-badge">★ 검색 유입용 대표 썸네일 (1장 전용)</span>
+        <span class="photo-type-pill ${hero.isFallback ? 'is-fallback' : (hero.isUsedBySelf ? 'is-used-self' : '')}">${escapeHtml(hero.badgeType || '고화질 실사')}</span>
+      </div>
+      <div class="spotlight-title">${escapeHtml(hero.title)}</div>
+      <div class="spotlight-desc">${escapeHtml(hero.desc || '검색 유입용 상세 정보 글의 대표 썸네일 1장만 제공합니다.')}</div>
+      <div class="spotlight-actions">
+        <button type="button" class="photo-bitmap-btn" style="flex:1;" onclick="copyPhotoToClipboard(0)">
+          📋 대표 썸네일 복사 (Ctrl+V용)
+        </button>
+        <button type="button" class="btn-outline btn-xs" onclick="swapPhotoSlotToNextUnused(0)" title="다른 미사용 실사 사진으로 교체">🔄 교체</button>
+        <button type="button" class="btn-green-tint btn-xs" onclick="downloadSinglePhoto(0)">💾 저장</button>
+      </div>
+    </div>
+  `;
 }
 
 // ==================== CLIPBOARD & CORS BLOB DOWNLOAD ENGINES ====================
@@ -11299,8 +12286,9 @@ function copyAllOneTouch() {
     ]).catch(() => {});
   }
 
-  setStatusBadge('✅ <b>에디토리얼 원고 복사됨 (미리보기 팁 제외)</b>');
-  showToast('🚀 원고 본문 복사 완료! (캡처 팁 배지는 자동 제외됨)');
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+  setStatusBadge(isHomefeed ? '✅ <b>홈판 초단문 원고 복사됨</b>' : '✅ <b>검색 정보형 원고 복사됨</b>');
+  showToast(isHomefeed ? '🚀 홈판 초단문 원고 복사 완료! ([📸 캡처 자리]에 사진만 넣어주세요)' : '🚀 검색 유입용 원고 복사 완료!');
 }
 
 function copyPlainString(str, toastMsg, statusHtml) {
@@ -11330,17 +12318,19 @@ function copyPlainString(str, toastMsg, statusHtml) {
 }
 
 function copyInternalLinkWithPrompt(url, title) {
-  const text = `👉 함께 읽어보면 도움이 되는 관련 글도 정리해 두었어요.\n${url}`;
-  copyPlainString(text, `📋 "${String(title || '').slice(0, 18)}..." 문구+URL 복사 완료!`);
+  const cleanTitle = normalizeKoreanLinkTitle(title || '');
+  const text = `${cleanTitle}\n${url}`;
+  copyPlainString(text, `📋 "${cleanTitle.slice(0, 18)}..." 링크 복사 완료!`);
 }
 
 function copySelectedTitle() {
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
   const titles = currentKeywordItem.titles || [currentKeywordItem.keyword];
-  const titleStr = titles[currentSelectedTitleIdx] || titles[0];
+  const titleStr = isHomefeed ? getHomefeedTitleFor(currentKeywordItem) : (titles[currentSelectedTitleIdx] || titles[0]);
   copyPlainString(
     titleStr,
-    `📌 제목 복사됨`,
-    `✅ <b>제목 ${currentSelectedTitleIdx + 1} 복사됨</b>`
+    '📌 제목 복사됨',
+    isHomefeed ? '✅ <b>홈판 제목 복사됨</b>' : `✅ <b>제목 ${currentSelectedTitleIdx + 1} 복사됨</b>`
   );
 }
 
@@ -11348,11 +12338,15 @@ function selectAndCopyTitle(idx) {
   currentSelectedTitleIdx = Number(idx) || 0;
   renderTitlesTab();
   renderArticlePreview();
+  renderAiPromptTab();
   copySelectedTitle();
 }
 
 function copyTags() {
-  const tagsStr = currentKeywordItem.tags || `#${currentKeywordItem.keyword}`;
+  const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
+  const tagsStr = isHomefeed
+    ? getHomefeedTagsFor(currentKeywordItem)
+    : (currentKeywordItem.tags || `#${currentKeywordItem.keyword}`);
   copyPlainString(
     tagsStr,
     '🏷️ 태그 복사됨',
@@ -11379,7 +12373,7 @@ async function copyPhotoToClipboard(idx) {
     return;
   }
 
-  const slotLabel = idx === 0 ? '★ 홈판 대표 (소제목 1)' : `소제목 ${idx + 1}`;
+  const slotLabel = '★ 대표 썸네일 1장';
 
   try {
     const img = await loadImageElement(photo.dataUrl);
@@ -11399,14 +12393,14 @@ async function copyPhotoToClipboard(idx) {
     if (photo.photoId && currentKeywordItem) {
       recordPhotoUsage([photo.photoId], currentKeywordItem.keyword, 'copy');
       photo.isUsedBySelf = true;
-      photo.badgeType = idx === 0 ? '★ 홈판 대표 · 사용됨' : '✓ 이 글 사용됨';
+      photo.badgeType = '★ 대표 썸네일 · 사용됨';
       renderPhotoStripCards(currentResolvedPhotos);
     }
     setStatusBadge(`🖼️ <b>${slotLabel}</b> 고화질 사진 복사 완료!`);
     showToast(`📸 ${slotLabel} 복사 완료 · 타 글 중복 방지 잠금됨!`);
   } catch (err) {
-    showToast('👉 사진 위에서 [우클릭 → 이미지 복사] 또는 [💾 저장]을 이용해 주세요!');
-    setStatusBadge(`💡 권한 안내: <b>${slotLabel} 우클릭 → [이미지 복사]</b> 또는 <b>[💾 저장]</b>을 이용하세요.`);
+    showToast('사진 위에서 [우클릭 → 이미지 복사] 또는 [💾 저장]을 이용해 주세요.');
+    setStatusBadge(`권한 안내: <b>${slotLabel} 우클릭 → [이미지 복사]</b> 또는 <b>[💾 저장]</b>을 이용하세요.`);
   }
 }
 
@@ -11444,7 +12438,7 @@ async function downloadSinglePhoto(idx) {
   if (photo.photoId && currentKeywordItem) {
     recordPhotoUsage([photo.photoId], currentKeywordItem.keyword, 'download');
     photo.isUsedBySelf = true;
-    photo.badgeType = idx === 0 ? '★ 홈판 대표 · 사용됨' : '✓ 이 글 사용됨';
+    photo.badgeType = '★ 대표 썸네일 · 사용됨';
     renderPhotoStripCards(currentResolvedPhotos);
   }
   await triggerDownloadUrl(photo.dataUrl, photo.filename || `photo_0${idx + 1}.jpg`);
@@ -11452,6 +12446,11 @@ async function downloadSinglePhoto(idx) {
 }
 
 async function downloadAllImages() {
+  const photoMode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'off';
+  if (photoMode === 'off') {
+    showToast('홈판 노출용 모드에서는 AI 이미지 생성이 OFF입니다. 직접 캡처 가이드를 활용해 주세요.');
+    return;
+  }
   if (!currentResolvedPhotos || currentResolvedPhotos.length === 0) {
     await populateWriterPhotos();
   }
@@ -11459,33 +12458,7 @@ async function downloadAllImages() {
     showToast('⚠️ 다운로드할 이미지를 준비하지 못했습니다.');
     return;
   }
-
-  const mode = (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.photoViewMode) || 'single';
-  if (mode === 'single') {
-    await downloadSinglePhoto(0);
-    return;
-  }
-
-  const usedIds = currentResolvedPhotos.map(p => p?.photoId).filter(Boolean);
-  if (usedIds.length && currentKeywordItem) {
-    recordPhotoUsage(usedIds, currentKeywordItem.keyword, 'download');
-    currentResolvedPhotos.forEach((p, i) => {
-      if (p?.photoId) {
-        p.isUsedBySelf = true;
-        p.badgeType = i === 0 ? '★ 홈판 대표 · 사용됨' : '✓ 이 글 사용됨';
-      }
-    });
-    renderPhotoStripCards(currentResolvedPhotos);
-  }
-  const count = currentResolvedPhotos.length;
-  showToast(`📥 ${currentKeywordItem.shortLabel || currentKeywordItem.keyword} 고화질 사진 ${count}장 저장 중...`);
-  for (let idx = 0; idx < currentResolvedPhotos.length; idx++) {
-    const p = currentResolvedPhotos[idx];
-    await triggerDownloadUrl(p.dataUrl, p.filename || `blog_photo_0${idx + 1}.jpg`);
-    if (idx < currentResolvedPhotos.length - 1) {
-      await new Promise(r => setTimeout(r, 240));
-    }
-  }
+  await downloadSinglePhoto(0);
 }
 
 // ==================== SCHEDULE QUEUE VIEW ====================
@@ -11541,7 +12514,7 @@ function renderScheduleView() {
       <span class="sched-stat-chip is-green">✅ 대기 글 <strong>${currentScheduleQueue.length}건</strong></span>
       <span class="sched-stat-chip">⏱️ 주기 <strong>${intervalHours}시간 (${intervalHours >= 24 ? '1일 1건' : `${Math.round(24 / intervalHours)}건/일`})</strong></span>
       <span class="sched-stat-chip">🚫 기발행 제외 <strong>${skippedCount}건</strong> (${rssCount}편 대조)</span>
-      <span class="sched-stat-chip">🖼️ 고화질 실사 <strong>총 ${totalPhotos}장</strong> (글당 3~4장)</span>
+      <span class="sched-stat-chip">🖼️ 이미지 분리 <strong>홈판 AI OFF · 검색 대표 1장</strong></span>
       ${manualWritten.length > 0 ? `<button type="button" class="restore-written-btn" onclick="restoreWrittenKeywords()">↩️ 지운 글 ${manualWritten.length}건 복원</button>` : ''}
     `;
   }
@@ -11609,7 +12582,7 @@ function openScheduledSlot(slotNum) {
   if (!slot) return;
   openWriterFor(slot.item.keyword, slot.item.category, slot.plan);
   setStatusBadge(`⏰ <b>[예약 #${slot.slotNum} · ${escapeHtml(slot.scheduledFull)}]</b> 준비 완료!`);
-  showToast(`⏰ 예약 #${slot.slotNum} 원고+고화질 사진 3~4장을 스튜디오에 열었습니다!`);
+  showToast(`⏰ 예약 #${slot.slotNum} 원고를 스튜디오에 열었습니다.`);
 }
 
 function copyScheduledTitle(slotNum) {
@@ -11632,7 +12605,7 @@ function copyFullScheduleSummary() {
   const rssCount = typeof getTotalPublishedCount === 'function' ? getTotalPublishedCount() : 112;
   const lines = [
     '[기린의돈길 (giraffemoneyroad) 비중복 롱테일 예약발행 큐]',
-    `생성 기준: 기존 기발행 ${rssCount}편 제외 · 소제목당 고화질 사진 1장(글당 3~4장)`,
+    `생성 기준: 기존 기발행 ${rssCount}편 제외 · 홈판 AI 이미지 OFF / 검색 대표 썸네일 1장`,
     ''
   ];
   currentScheduleQueue.forEach(s => {
@@ -11669,7 +12642,8 @@ function renderPublishedPostsView() {
   container.innerHTML = filtered.map((p, idx) => {
     const url = p.url || (p.logNo ? `https://blog.naver.com/giraffemoneyroad/${p.logNo}` : 'https://blog.naver.com/giraffemoneyroad');
     const safeUrl = escapeHtml(url);
-    const safeTitle = escapeHtml(p.title || p.kw || '');
+    const spacedTitle = normalizeKoreanLinkTitle(p.title || p.kw || '');
+    const safeTitle = escapeHtml(spacedTitle);
     return `
       <div class="pub-post-row">
         <div class="pub-post-info">
@@ -11682,7 +12656,7 @@ function renderPublishedPostsView() {
         </div>
         <div class="pub-post-btns">
           <button type="button" class="btn-outline btn-xs" onclick="copyPlainString('${safeUrl}', '🔗 블로그 글 URL 복사 완료!')">🔗 URL 복사</button>
-          <button type="button" class="btn-green-tint btn-xs" onclick="copyInternalLinkWithPrompt('${safeUrl}', '${safeTitle}')">📋 안내문+URL</button>
+          <button type="button" class="btn-green-tint btn-xs" onclick="copyInternalLinkWithPrompt('${safeUrl}', '${safeTitle}')">📋 제목+URL</button>
           <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-xs">↗ 열기</a>
         </div>
       </div>
@@ -12027,6 +13001,15 @@ function initApp() {
     });
   }
 
+  ['studio-memo-input', 'sidebar-memo-input', 'discovery-memo-input'].forEach(memoId => {
+    const memoEl = document.getElementById(memoId);
+    if (memoEl) {
+      memoEl.addEventListener('input', function (e) {
+        handleAuthorMemoInput(e.target.value || '', memoId);
+      });
+    }
+  });
+
   const filterSearch = document.getElementById('radar-search-input');
   if (filterSearch) {
     filterSearch.addEventListener('input', function (e) {
@@ -12064,6 +13047,8 @@ function initApp() {
     schedIntervalSel.addEventListener('change', renderScheduleView);
   }
 
+  syncPublishModeUI();
+  syncAuthorMemoInputs();
   syncPhotoControlsUI();
   updatePublishedStatsUI();
   window.addEventListener('hashchange', parseRouteAndApply);

@@ -5682,7 +5682,21 @@ function detectPublishedPostCategory(post) {
 function getRecommendedInternalLinks(rawKeyword, rawCategory, limit = 3) {
   const kw = normalizeKwKey(rawKeyword);
   const cat = String(rawCategory || '').trim();
-  const posts = getAllPublishedPosts().filter(p => p.url && p.title && normalizeKwKey(p.kw) !== kw);
+  const homeCur = typeof HOMEFEED_CURATED_ARTICLES !== 'undefined'
+    ? (HOMEFEED_CURATED_ARTICLES[rawKeyword] || HOMEFEED_CURATED_ARTICLES[Object.keys(HOMEFEED_CURATED_ARTICLES).find(k => normalizeKwKey(k) === kw)])
+    : null;
+  const selfTitles = [
+    homeCur?.title,
+    ...(typeof RESERVE_CURATED_TITLES !== 'undefined' ? (RESERVE_CURATED_TITLES[rawKeyword] || []) : [])
+  ].filter(Boolean).map(normalizeKwKey);
+  const posts = getAllPublishedPosts().filter(p => {
+    if (!p.url || !p.title || normalizeKwKey(p.kw) === kw) return false;
+    const pTitleNorm = normalizeKwKey(p.title);
+    if (selfTitles.some(st => st && (pTitleNorm === st || (st.length >= 14 && pTitleNorm.includes(st.slice(0, 14)))))) {
+      return false;
+    }
+    return true;
+  });
   if (!posts.length || !cat) return [];
 
   // Only consider published posts whose category strictly matches the current article's category
@@ -5714,6 +5728,11 @@ function getRecommendedInternalLinks(rawKeyword, rawCategory, limit = 3) {
       cat: '생활·꿀팁',
       kwTest: /욕실|줄눈|물때|청소|싱크대|텀블러/,
       postTest: /욕실|물때|하수구|냄새|청소|텀블러/
+    },
+    {
+      cat: '생활·꿀팁',
+      kwTest: /소상공인|바우처/,
+      postTest: /근로장려금|지원금|바우처/
     },
     {
       cat: '가전·리빙',
@@ -5772,12 +5791,12 @@ function getRecommendedInternalLinks(rawKeyword, rawCategory, limit = 3) {
     }
   ];
 
-  const stopTokens = new Set(['방법', '기준', '조건', '신청', '조회', '정리', '이유', '추천', '비용', '가격', '할인', '비교', '예방', '관리', '해결', '대처', '주의', '겨울', '겨울철', '최신', '온라인', '무료', '자동', '확인', '한도', '기간', '일정', '루틴', '사용', '청소']);
+  const stopTokens = new Set(['방법', '기준', '조건', '신청', '조회', '정리', '총정리', '이유', '추천', '비용', '가격', '할인', '비교', '예방', '관리', '해결', '대처', '주의', '겨울', '겨울철', '최신', '온라인', '무료', '자동', '확인', '한도', '기간', '일정', '루틴', '사용', '청소']);
   const kwTokens = String(rawKeyword || '')
     .replace(/[^가-힣a-zA-Z0-9\s·]/g, ' ')
     .split(/[\s·]+/)
     .map(t => t.trim())
-    .filter(t => t.length >= 2 && !/^\d+$/.test(t) && !stopTokens.has(t));
+    .filter(t => t.length >= 2 && !/^\d+(?:년|월|일|원|만)?$/.test(t) && !stopTokens.has(t));
 
   const matchedRule = clusterMatchers.find(m => m.cat === cat && m.kwTest.test(kw));
 
@@ -7744,20 +7763,21 @@ function renderSectionBlockHtml(block) {
 
 function buildCRankInternalLinksHtml(kw, category, publishMode) {
   const mode = publishMode || (typeof STUDIO_OPTIONS !== 'undefined' && STUDIO_OPTIONS.publishMode) || 'homefeed';
-  if (mode === 'homefeed') return '';
+  const limit = mode === 'homefeed' ? 2 : 3;
   const recPosts = typeof getRecommendedInternalLinks === 'function'
-    ? getRecommendedInternalLinks(kw, category, 3)
+    ? getRecommendedInternalLinks(kw, category, limit)
     : [];
   if (!recPosts.length) return '';
 
+  const heading = mode === 'homefeed' ? '같이 보면 좋은 글' : '함께 읽어보면 도움 되는 글';
   const rowsHtml = recPosts.map((p) => {
     const cleanTitle = normalizeKoreanLinkTitle(p.title);
     return `    <p style="text-align: center; margin: 0 0 8px 0; font-size: 14.5px; line-height: 1.7; color: #334155;">• <a href="${p.url}" target="_blank" style="color: #028a3e; text-decoration: underline; font-weight: 600;">${cleanTitle}</a></p>`;
   }).join('\n');
 
   return `
-  <div style="text-align: center; margin: 26px 0 20px 0; padding-top: 16px; border-top: 1px solid #e2e8f0;">
-    <p style="text-align: center; margin: 0 0 10px 0; font-size: 14.5px; font-weight: 800; color: #0f172a;">함께 읽어보면 도움 되는 글</p>
+  <div data-internal-links="true" style="text-align: center; margin: 26px 0 20px 0; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+    <p style="text-align: center; margin: 0 0 10px 0; font-size: 14.5px; font-weight: 800; color: #0f172a;">${heading}</p>
     ${rowsHtml}
   </div>`;
 }
@@ -11517,7 +11537,7 @@ function buildHomefeedArticle(item, authorMemo = '') {
       blocks.unshift(memoSentence);
     }
   } else {
-    // Dynamic homefeed concise condensation from RESERVE_FACT_KB or custom topic (strictly 650~900 chars, zero h2/Q&A/bullets/sources/links)
+    // Dynamic homefeed concise condensation from RESERVE_FACT_KB or custom topic (strictly 650~900 chars, zero h2/Q&A/bullets/sources)
     const kb = RESERVE_FACT_KB[kw] || RESERVE_FACT_KB[Object.keys(RESERVE_FACT_KB).find(k => normalizePhotoOwnerKey(k) === compact)];
     const guides = buildHomefeedCaptureGuidesFor(item);
     const stripHtmlTags = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
@@ -11561,6 +11581,7 @@ function buildHomefeedArticle(item, authorMemo = '') {
   }
 
   const bodyHtml = blocks.map(renderHomefeedParagraphHtml).filter(Boolean).join('\n  ');
+  const internalLinksHtml = buildCRankInternalLinksHtml(kw, item.category, 'homefeed');
 
   return `
 <div data-publish-mode="homefeed" style="text-align: center; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #222222; line-height: 1.85; font-size: 16px;">
@@ -11569,6 +11590,8 @@ function buildHomefeedArticle(item, authorMemo = '') {
   </h1>
 
   ${bodyHtml}
+
+  ${internalLinksHtml}
 
   <p style="text-align: center; margin: 18px 0 6px 0; color: #03C75A; font-weight: 700; font-size: 14.5px; line-height: 1.75;">${escapeHtml(tags)}</p>
 </div>`;
@@ -13145,6 +13168,7 @@ function renderArticlePreview() {
             <span style="background:#ffffff; border:1px solid #bae6fd; border-radius:6px; padding:2px 7px; color:#0369a1;">📝 전체 공백포함 <b>${m.charWithSpace.toLocaleString()}자</b> (목표 650~900자)</span>
             <span style="background:#ffffff; border:1px solid #99f6e4; border-radius:6px; padding:2px 7px; color:#0f766e;">📸 캡처·사진 자리 <b>${m.captureSlots}곳</b></span>
             <span style="background:#ffffff; border:1px solid #bbf7d0; border-radius:6px; padding:2px 7px; color:#166534;">🚫 AI 이미지 <b>${STUDIO_OPTIONS.photoViewMode === 'off' ? 'OFF' : '1장 수동'}</b></span>
+            <span style="background:#ffffff; border:1px solid #c7d2fe; border-radius:6px; padding:2px 7px; color:#3730a3;">🔗 관련 내 글 <b>${m.internalLinks > 0 ? `${m.internalLinks}건` : '없음(숨김)'}</b></span>
             ${hasMemo ? `<span style="background:#fef9c3; border:1px solid #fde047; border-radius:6px; padding:2px 7px; color:#854d0e;">✍️ 내 메모 반영됨</span>` : ''}
           </div>
         </div>
@@ -13210,16 +13234,15 @@ function renderSeoTab() {
   const isHomefeed = (STUDIO_OPTIONS.publishMode || 'homefeed') === 'homefeed';
   const pm = getPlanMeta(currentPlan);
   const displayTags = isHomefeed ? getHomefeedTagsFor(item) : (item.tags || '');
-  const recLinks = (!isHomefeed && typeof getRecommendedInternalLinks === 'function')
-    ? getRecommendedInternalLinks(item.keyword, item.category, 3)
+  const recLimit = isHomefeed ? 2 : 3;
+  const recLinks = typeof getRecommendedInternalLinks === 'function'
+    ? getRecommendedInternalLinks(item.keyword, item.category, recLimit)
     : [];
 
-  const linksHtml = isHomefeed
-    ? `<div style="font-size:12px; color:#64748b;">홈판 노출용 모드에서는 '함께 읽어보면 도움 되는 글' 섹션을 출력하지 않습니다.</div>`
-    : (recLinks.length > 0
-      ? recLinks.map(p => {
-          const spacedTitle = normalizeKoreanLinkTitle(p.title);
-          return `
+  const linksHtml = recLinks.length > 0
+    ? recLinks.map(p => {
+        const spacedTitle = normalizeKoreanLinkTitle(p.title);
+        return `
         <div class="internal-link-item">
           <div style="min-width:0; flex:1;">
             <div style="font-size:12px; font-weight:800; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(spacedTitle)}">
@@ -13233,8 +13256,8 @@ function renderSeoTab() {
           </div>
         </div>
       `;
-        }).join('')
-      : `<div style="font-size:12px; color:#64748b;">현재 카테고리(${escapeHtml(item.category)})와 정확히 일치하는 관련 기발행 글이 없어 본문 하단 섹션이 자동 숨김 처리됩니다.</div>`);
+      }).join('')
+    : `<div style="font-size:12px; color:#64748b;">현재 카테고리(${escapeHtml(item.category)})와 정확히 일치하는 관련 기발행 글이 없어 본문 하단 섹션이 자동 숨김 처리됩니다.</div>`;
 
   container.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
@@ -13260,7 +13283,7 @@ function renderSeoTab() {
     </div>
     <div class="internal-link-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-        <span style="font-size:12.5px; font-weight:800; color:#0f172a;">🔗 동일 카테고리 관련 글 (검색 유입용 전용)</span>
+        <span style="font-size:12.5px; font-weight:800; color:#0f172a;">🔗 동일 카테고리 관련 글 (${isHomefeed ? '홈판 최대 2건 자동 연결' : '검색 최대 3건 자동 연결'})</span>
         <button type="button" class="select-all-link" onclick="setActiveView('published')">전체 →</button>
       </div>
       ${linksHtml}
@@ -13327,6 +13350,9 @@ function buildHomefeedAiPrompt(item, authorMemo = '') {
   const kb = RESERVE_FACT_KB[item.keyword] || null;
   const memoText = String(authorMemo || '').trim();
   const verifiedFacts = extractVerifiedFactsFromKb(item, kb);
+  const matchedRecPosts = typeof getRecommendedInternalLinks === 'function'
+    ? getRecommendedInternalLinks(item.keyword, item.category, 2)
+    : [];
 
   return `[네이버 블로그 작성 마스터 프롬프트]
 너는 모바일 가독성에 특화된 네이버 블로그 에디터야. 독자가 스크롤하면서 30초 안에 핵심만 쏙 뽑아갈 수 있게 짧고 담백하게 글을 작성해 줘.
@@ -13339,6 +13365,7 @@ function buildHomefeedAiPrompt(item, authorMemo = '') {
 - 본문 (3~4개 짧은 문단): 표에 나온 숫자를 본문에서 다시 길게 풀지 말 것. 표에 담지 못한 실전 주의사항, 예외 상황, 현장에서 걸리기 쉬운 포인트만 짧게 보충.
 - [사진 2: 실물 예시 또는 실천 방법 사진]
 - 마무리 (2~3줄): 뻔한 요약 대신 당장 챙겨야 할 한 줄 팁 + 가벼운 인사(예: ~하시길 바라요. :))로 마무리.
+- 관련 내 글 (동일 카테고리 글이 있을 때만 1~2개): 마무리 아래 '같이 보면 좋은 글'로 관련 기발행 글 링크 연결.
 - 해시태그: 핵심 검색 키워드 5개 내외.
 
 2. 줄바꿈 및 가독성 규칙 (가운데 정렬 최적화)
@@ -13357,7 +13384,7 @@ function buildHomefeedAiPrompt(item, authorMemo = '') {
 3. 말투 및 AI 티 제거
 - 실제 경험자가 지인에게 알려주듯 자연스러운 해요체(~해요, ~거든요, ~더라고요) 사용.
 - "~에 대해 알아보겠습니다", "결론적으로", "요약하자면", "매우 중요합니다" 같은 AI 특유의 교과서체·번역투 표현 절대 금지.
-- 번호 소제목(1., 2., 3., 4.), Q&A 형식(Q., A.), '참고 기준:' 출처, '함께 읽어보면 도움 되는 글' 섹션 및 마무리 이모지(👉 등) 금지.
+- 번호 소제목(1., 2., 3., 4.), Q&A 형식(Q., A.), '참고 기준:' 출처 및 마무리 이모지(👉 등) 금지.
 - [작성자 메모]에 없는 가짜 물리적 경험 절대 창작 금지.
 - [팩트 참고 데이터]에 명시된 2026·2027년 개정 기준, 나이·대상별 예외 조건, 방문/배송 주의사항을 절대 임의로 생략하거나 과거 기준으로 바꾸지 말 것.
 - 맞춤법과 띄어쓰기를 정확하게 지킬 것(예: 바래요 X -> 바라요 O).
@@ -13365,7 +13392,7 @@ function buildHomefeedAiPrompt(item, authorMemo = '') {
 [작성 요청 정보]
 - 주제/키워드: ${item.keyword}
 - 카테고리: ${item.category}
-- [작성자 메모]: ${memoText ? memoText : '(입력 없음 — 가짜 물리적 경험담 절대 창작 금지)'}${verifiedFacts.length ? `\n\n[팩트 참고 데이터 (수치·기준 추측 금지)]\n${verifiedFacts.join('\n')}` : ''}`;
+- [작성자 메모]: ${memoText ? memoText : '(입력 없음 — 가짜 물리적 경험담 절대 창작 금지)'}${verifiedFacts.length ? `\n\n[팩트 참고 데이터 (수치·기준 추측 금지)]\n${verifiedFacts.join('\n')}` : ''}${matchedRecPosts.length > 0 ? `\n\n[연결할 관련 내 글 후보]\n${matchedRecPosts.map(p => `- ${normalizeKoreanLinkTitle(p.title)} (${p.url})`).join('\n')}` : ''}`;
 }
 
 function buildSearchViewsAiPrompt(item, plan, authorMemo = '') {

@@ -2639,11 +2639,174 @@ button {
   object-fit: contain;
   display: block;
 }
+.reply-helper-box {
+  max-width: 720px;
+}
+.reply-admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+}
+.reply-admin-tip {
+  font-size: 12px;
+  color: #166534;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 220px;
+}
+.reply-admin-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.reply-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.reply-cat-btn {
+  text-align: left;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 11px;
+  padding: 12px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+.reply-cat-btn:hover {
+  border-color: #03c75a;
+  background: #f0fdf4;
+  box-shadow: 0 3px 10px rgba(3, 199, 90, 0.10);
+}
+.reply-cat-btn:active {
+  transform: translateY(1px);
+}
+.reply-cat-btn.is-active {
+  border-color: #03c75a;
+  background: #ecfdf5;
+  box-shadow: 0 0 0 3px rgba(3, 199, 90, 0.14);
+}
+.reply-cat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.reply-cat-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.reply-cat-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #047857;
+  background: #d1fae5;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.reply-cat-preview {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.45;
+}
+.reply-copied-bar {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reply-copied-bar.has-copied {
+  background: #ecfdf5;
+  border-color: #03c75a;
+}
+.reply-copied-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 220px;
+}
+.reply-custom-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reply-custom-form {
+  display: flex;
+  gap: 6px;
+}
+.reply-custom-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.reply-custom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: #1e293b;
+  font-weight: 600;
+}
+.reply-custom-chip-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+.reply-custom-chip-btn:hover {
+  color: #047857;
+}
+.reply-custom-del {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.reply-custom-del:hover {
+  color: #dc2626;
+}
 @media (max-width: 759px) {
   .author-memo-bar,
   .radar-memo-row {
     flex-direction: column;
     align-items: stretch;
+  }
+  .reply-cat-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2682,6 +2845,7 @@ button {
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="btn-reply-helper-header" class="btn-outline btn-xs" onclick="openReplyHelperModal()" style="background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; font-weight:800;" title="내 블로그 댓글 1클릭 답글 복사 + 댓글 통합관리 열기">💬 답글 1분 컷</button>
         <button type="button" id="btn-sync-header" class="btn-outline btn-xs" onclick="syncLiveBlogPosts(false)">🔄 동기화</button>
         <a href="https://lukaschoi970315.github.io/giraffe-radar/" target="_blank" rel="noopener noreferrer" class="btn-outline btn-xs" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0; font-weight:800;" title="분리된 쇼핑커넥트 전용 스튜디오 열기">🛒 쇼핑커넥트 ↗</a>
         <a href="https://lukaschoi970315.github.io/giraffe-radar/tistory.html" target="_blank" rel="noopener noreferrer" class="btn-outline btn-xs" style="background:#fff7ed; color:#9a3412; border-color:#fed7aa; font-weight:800;" title="티스토리 애드센스 스튜디오 열기">🟠 티스토리 PRO ↗</a>
@@ -3061,6 +3225,43 @@ button {
             생활·가전 글에서는 <b>[🛒 쇼핑 커넥트 문단]</b> 토글로 하단 추천 문단을 선택 삽입할 수 있고, 발행 완료 후 <b>✓</b>를 누르면 다음 롱테일 주제로 즉시 전환됩니다.
           </p>
         </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP 1-MINUTE REPLY HELPER MODAL -->
+  <div id="reply-helper-modal" class="guide-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reply-helper-modal-title"
+       onclick="if(event.target === this) closeReplyHelperModal()">
+    <div class="guide-modal-box reply-helper-box">
+      <div class="guide-modal-head">
+        <h2 id="reply-helper-modal-title" style="font-size:17px; font-weight:800;">💬 내 블로그 답글 1분 컷 (1클릭 복사 · 문장 자동 순환)</h2>
+        <button type="button" class="btn-outline btn-xs" onclick="closeReplyHelperModal()">✕ 닫기</button>
+      </div>
+
+      <div class="reply-admin-bar">
+        <div class="reply-admin-tip">
+          <b>1분 컷 순서:</b> 아래 <b>[댓글 통합관리 열기]</b>에서 <i>메뉴·글·동영상 관리 → 댓글·안부 관리</i>를 열면 글마다 들어가지 않고 한 화면에서 답글을 쭉 달 수 있어요.
+        </div>
+        <div class="reply-admin-actions">
+          <a href="https://admin.blog.naver.com/giraffemoneyroad" target="_blank" rel="noopener noreferrer" class="btn-naver btn-xs">📂 댓글 통합관리 열기 ↗</a>
+          <a href="https://blog.naver.com/giraffemoneyroad" target="_blank" rel="noopener noreferrer" class="btn-outline btn-xs">🏠 내 블로그 ↗</a>
+        </div>
+      </div>
+
+      <div id="reply-cat-grid" class="reply-cat-grid"></div>
+
+      <div id="reply-copied-bar" class="reply-copied-bar">
+        <div id="reply-copied-text" class="reply-copied-text">위 상황 버튼 중 하나를 클릭하면 자연스러운 답글이 자동 복사됩니다. 바로 네이버 답글칸에 Ctrl+V 하세요!</div>
+        <button type="button" id="btn-reply-rotate-again" class="btn-outline btn-xs" onclick="rotateLastReplyCategory()" style="display:none;">🔄 다른 문장으로 다시 복사</button>
+      </div>
+
+      <div class="reply-custom-section">
+        <div style="font-size:12px; font-weight:800; color:#334155;">✏️ 나만의 자주 쓰는 답글 (클릭 즉시 복사 · 브라우저 자동 저장)</div>
+        <form class="reply-custom-form" onsubmit="event.preventDefault(); addCustomQuickReply();">
+          <input id="reply-custom-input" type="text" class="thumb-maker-input" placeholder="예: 방문해 주셔서 감사합니다! 오늘도 행복한 하루 되세요 :)" aria-label="나만의 답글 문구 입력" />
+          <button type="submit" class="btn-green-tint btn-xs" style="white-space:nowrap;">+ 추가</button>
+        </form>
+        <div id="reply-custom-list" class="reply-custom-list"></div>
       </div>
     </div>
   </div>
@@ -25474,6 +25675,230 @@ function closeGuideModal() {
   if (modal) modal.classList.remove('open');
 }
 
+const STORAGE_CUSTOM_REPLIES_KEY = 'giraffe_custom_quick_replies_v1';
+const REPLY_HELPER_CATEGORIES = [
+  {
+    key: 'visit',
+    title: '🙏 방문·공감 감사',
+    messages: [
+      '방문해 주시고 따뜻한 댓글 남겨주셔서 감사합니다! 오늘도 좋은 하루 보내세요 :)',
+      '들러주셔서 정말 감사합니다! 공감과 댓글 덕분에 큰 힘이 되네요. 행복한 하루 되세요!',
+      '읽어주시고 댓글까지 남겨주셔서 감사해요! 편안하고 즐거운 하루 보내시길 바랍니다 :)',
+      '소중한 발걸음 감사합니다! 앞으로도 도움 되는 정보 꾸준히 정리해 보겠습니다 :)',
+      '따뜻한 댓글 남겨주셔서 감사합니다! 기분 좋은 하루 보내세요 ^^',
+      '방문과 공감 감사드립니다! 오늘도 알차고 여유로운 하루 되시길 바랄게요 :)',
+      '찾아주셔서 감사합니다! 댓글 하나하나가 늘 큰 응원이 됩니다. 좋은 하루 보내세요!',
+      '바쁘실 텐데 들러주셔서 감사해요! 늘 건강하고 즐거운 하루 보내시길 바랍니다 :)'
+    ]
+  },
+  {
+    key: 'helpful',
+    title: '😊 도움·정보 감사',
+    messages: [
+      '도움이 되셨다니 정말 다행입니다! 정리한 보람이 크네요. 좋은 하루 보내세요 :)',
+      '유익하게 읽어주셔서 감사합니다! 필요하실 때 편하게 참고해 주세요 ^^',
+      '조금이나마 도움이 되셨다면 정말 기쁩니다! 앞으로도 쉽게 정리해서 올려볼게요 :)',
+      '잘 읽어주셔서 감사합니다! 핵심만 쏙쏙 정리해 두었으니 편하게 활용하세요 :)',
+      '도움이 되셨다는 말씀에 힘이 나네요! 궁금한 점 있으시면 편하게 남겨주세요 :)',
+      '공감해 주셔서 감사합니다! 실생활에 바로 쓰실 수 있게 앞으로도 알차게 준비해 볼게요 ^^',
+      '참고가 되셨다니 다행이에요! 들러주셔서 감사하고 편안한 하루 보내세요 :)',
+      '좋게 봐주셔서 감사드립니다! 다음에도 꼭 필요한 정보로 찾아뵐게요 :)'
+    ]
+  },
+  {
+    key: 'neighbor',
+    title: '🤝 이웃 소통·인사',
+    messages: [
+      '이웃님 반갑습니다! 들러주셔서 감사하고 오늘도 기분 좋은 하루 보내세요 :)',
+      '항상 찾아와 주셔서 감사해요! 이웃님 블로그에도 조만간 놀러 가겠습니다 ^^',
+      '따뜻한 인사 남겨주셔서 감사합니다! 앞으로도 자주 소통해요 :)',
+      '이웃님 댓글 보니 정말 반갑네요! 늘 건강하시고 행복한 하루 보내세요 :)',
+      '소통해 주셔서 감사드립니다! 오늘도 웃음 가득한 하루 되시길 바랄게요 ^^',
+      '들러주셔서 감사해요! 이웃님께도 좋은 일만 가득한 하루 되셨으면 좋겠습니다 :)',
+      '반갑습니다 이웃님! 늘 응원 감사드리고 편안한 하루 보내세요 :)',
+      '자주 들러주셔서 정말 감사합니다! 앞으로도 좋은 글로 자주 인사드릴게요 :)'
+    ]
+  },
+  {
+    key: 'question',
+    title: '📌 질문·공식 기준 안내',
+    messages: [
+      '좋은 질문 감사합니다! 개인별 조건에 따라 달라질 수 있어 공식 홈페이지나 고객센터에서 최신 기준을 함께 확인해 보시면 가장 정확합니다 :)',
+      '관심 갖고 질문 남겨주셔서 감사합니다! 세부 적용 기준은 시점에 따라 변동될 수 있으니 해당 기관 공식 안내 페이지를 꼭 같이 참고해 주세요 :)',
+      '댓글 감사합니다! 말씀하신 부분은 본인 자격·실적 조건에 따라 달라질 수 있어 공식 앱이나 안내처에서 직접 조회해 보시는 걸 추천드려요 :)',
+      '꼼꼼히 읽어주셔서 감사해요! 정확한 적용 여부는 최신 공고 및 공식 고객센터 확인이 가장 안전합니다. 참고가 되셨길 바랍니다 :)',
+      '문의 남겨주셔서 감사합니다! 본문 기준 외 세부 예외 사항은 공식 홈페이지 공지사항에서 확인하시면 가장 정확하게 안내받으실 수 있어요 :)',
+      '좋은 포인트 짚어주셔서 감사합니다! 최신 변경 사항이 수시로 반영될 수 있으니 신청 전 공식 사이트 최종 기준도 함께 체크해 보세요 :)'
+    ]
+  }
+];
+
+const replyHelperRotIdx = {};
+let lastReplyCategoryKey = '';
+let lastCopiedReplyText = '';
+
+function loadCustomQuickReplies() {
+  try {
+    const raw = localStorage.getItem(STORAGE_CUSTOM_REPLIES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter(s => typeof s === 'string' && s.trim()) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustomQuickReplies(list) {
+  try {
+    localStorage.setItem(STORAGE_CUSTOM_REPLIES_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+async function copyPlainReplyText(text) {
+  const val = String(text || '');
+  if (!val) return false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(val);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = val;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.pointerEvents = 'none';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
+    document.body.removeChild(ta);
+    return Boolean(ok);
+  } catch (e) {
+    return false;
+  }
+}
+
+function renderReplyHelperModal() {
+  const grid = document.getElementById('reply-cat-grid');
+  if (grid) {
+    grid.innerHTML = REPLY_HELPER_CATEGORIES.map(cat => {
+      const idx = (replyHelperRotIdx[cat.key] || 0) % cat.messages.length;
+      const preview = cat.messages[idx];
+      const activeCls = lastReplyCategoryKey === cat.key ? ' is-active' : '';
+      return `
+        <button type="button" class="reply-cat-btn${activeCls}" onclick="copyRotatingReply('${cat.key}')">
+          <div class="reply-cat-top">
+            <span class="reply-cat-title">${escapeHtml(cat.title)}</span>
+            <span class="reply-cat-pill">다음 ${idx + 1}/${cat.messages.length}</span>
+          </div>
+          <div class="reply-cat-preview">“${escapeHtml(preview)}”</div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  const bar = document.getElementById('reply-copied-bar');
+  const txt = document.getElementById('reply-copied-text');
+  const rotBtn = document.getElementById('btn-reply-rotate-again');
+  if (bar && txt) {
+    if (lastCopiedReplyText) {
+      bar.classList.add('has-copied');
+      txt.innerHTML = `<span style="color:#047857;">✅ 클립보드 복사 완료:</span> “${escapeHtml(lastCopiedReplyText)}”`;
+    } else {
+      bar.classList.remove('has-copied');
+      txt.textContent = '위 상황 버튼 중 하나를 클릭하면 자연스러운 답글이 자동 복사됩니다. 바로 네이버 답글칸에 Ctrl+V 하세요!';
+    }
+  }
+  if (rotBtn) {
+    rotBtn.style.display = lastReplyCategoryKey ? 'inline-flex' : 'none';
+  }
+
+  const customListEl = document.getElementById('reply-custom-list');
+  if (customListEl) {
+    const items = loadCustomQuickReplies();
+    if (!items.length) {
+      customListEl.innerHTML = `<span style="font-size:11.5px; color:#94a3b8;">자주 쓰는 본인만의 인사말을 추가해 두면 클릭 한 번으로 바로 복사할 수 있어요.</span>`;
+    } else {
+      customListEl.innerHTML = items.map((msg, idx) => `
+        <span class="reply-custom-chip">
+          <button type="button" class="reply-custom-chip-btn" onclick="copyCustomQuickReply(${idx})" title="클릭 즉시 복사">📋 ${escapeHtml(msg)}</button>
+          <button type="button" class="reply-custom-del" onclick="removeCustomQuickReply(${idx})" aria-label="삭제" title="삭제">✕</button>
+        </span>
+      `).join('');
+    }
+  }
+}
+
+function openReplyHelperModal() {
+  const modal = document.getElementById('reply-helper-modal');
+  if (!modal) return;
+  renderReplyHelperModal();
+  modal.classList.add('open');
+}
+
+function closeReplyHelperModal() {
+  const modal = document.getElementById('reply-helper-modal');
+  if (modal) modal.classList.remove('open');
+}
+
+async function copyRotatingReply(catKey) {
+  const cat = REPLY_HELPER_CATEGORIES.find(c => c.key === catKey) || REPLY_HELPER_CATEGORIES[0];
+  if (!cat || !cat.messages.length) return;
+  const idx = (replyHelperRotIdx[cat.key] || 0) % cat.messages.length;
+  const msg = cat.messages[idx];
+  replyHelperRotIdx[cat.key] = (idx + 1) % cat.messages.length;
+  lastReplyCategoryKey = cat.key;
+  lastCopiedReplyText = msg;
+  await copyPlainReplyText(msg);
+  renderReplyHelperModal();
+  showToast('💬 답글 복사 완료! 네이버 답글칸에 Ctrl+V 하세요');
+}
+
+function rotateLastReplyCategory() {
+  copyRotatingReply(lastReplyCategoryKey || 'visit');
+}
+
+function addCustomQuickReply() {
+  const input = document.getElementById('reply-custom-input');
+  if (!input) return;
+  const val = String(input.value || '').trim();
+  if (!val) {
+    showToast('⚠️ 저장할 답글 문구를 입력해 주세요.');
+    return;
+  }
+  const items = loadCustomQuickReplies();
+  if (!items.includes(val)) {
+    items.unshift(val);
+    if (items.length > 20) items.length = 20;
+    saveCustomQuickReplies(items);
+  }
+  input.value = '';
+  renderReplyHelperModal();
+  showToast('✏️ 나만의 답글이 저장되었습니다.');
+}
+
+async function copyCustomQuickReply(idx) {
+  const items = loadCustomQuickReplies();
+  const msg = items[idx];
+  if (!msg) return;
+  lastReplyCategoryKey = '';
+  lastCopiedReplyText = msg;
+  await copyPlainReplyText(msg);
+  renderReplyHelperModal();
+  showToast('💬 내 답글 복사 완료! 네이버 답글칸에 Ctrl+V 하세요');
+}
+
+function removeCustomQuickReply(idx) {
+  const items = loadCustomQuickReplies();
+  if (idx < 0 || idx >= items.length) return;
+  items.splice(idx, 1);
+  saveCustomQuickReplies(items);
+  renderReplyHelperModal();
+  showToast('🗑️ 저장된 답글을 삭제했습니다.');
+}
+
 function setMobileStudioPane(mode) {
   mobileStudioPane = mode === 'photos' ? 'photos' : 'editor';
   const split = document.getElementById('studio-split-body');
@@ -28348,6 +28773,12 @@ function initApp() {
   syncPhotoControlsUI();
   updatePublishedStatsUI();
   document.addEventListener('paste', handleBodyImageHelperPaste);
+  document.addEventListener('keydown', function (e) {
+    if (e && e.key === 'Escape') {
+      closeReplyHelperModal();
+      closeGuideModal();
+    }
+  });
   window.addEventListener('hashchange', parseRouteAndApply);
   parseRouteAndApply();
 
